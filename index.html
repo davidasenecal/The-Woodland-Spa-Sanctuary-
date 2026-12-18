@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Woodland Spa Sanctuary — Delaware, OH Guest Guide</title>
-  <meta name="description" content="Guest information hub for The Woodland Spa Sanctuary, a 3BR/2.5BA Delaware, Ohio vacation home managed by Evolve." />
+  <meta name="description" content="Guest information hub for The Woodland Spa Sanctuary (Evolve #456643), a 3BR/2.5BA Delaware, Ohio vacation home." />
   <style>
     :root {
       --bg: #f3ece0;
@@ -17,9 +17,11 @@
       --accent: #244c3a;
       --accent-ink: #f4f7f5;
       --border: #dfd6c7;
+      --star: #b8860b;
       --radius: 14px;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -33,7 +35,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(243, 236, 224, 0.92);
+      background: rgba(243, 236, 224, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -66,7 +68,7 @@
       margin-bottom: 1.25rem;
     }
     .hero { text-align: center; }
-    .hero p { max-width: 62ch; margin-left: auto; margin-right: auto; }
+    .hero p { max-width: 64ch; margin-left: auto; margin-right: auto; }
     .hero img, .media-box img {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -76,7 +78,7 @@
       display: block;
     }
     h1 { margin: 1rem 0 0.5rem; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.15; }
-    h2 { margin: 0 0 0.75rem; font-size: 1.35rem; }
+    h2 { margin: 0 0 0.85rem; font-size: 1.35rem; }
     .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
     .btn {
       display: inline-block;
@@ -89,16 +91,66 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1rem;
     }
     .fact {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.9rem 1rem;
+      padding: 0.95rem 1rem;
       background: #fbf8f3;
     }
-    .fact strong { display: block; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .fact strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .pill-list li {
+      background: #fbf8f3;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.92rem;
+    }
+    .review {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: #fbf8f3;
+    }
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .stars {
+      color: var(--star);
+      letter-spacing: 0.05em;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    .review-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.5rem; }
+    .reply {
+      margin-top: 0.65rem;
+      padding-left: 0.85rem;
+      border-left: 3px solid var(--accent);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
     .video-wrap {
       position: relative;
       width: 100%;
@@ -131,6 +183,7 @@
       padding: 0 1.25rem 2.5rem;
       color: var(--muted);
       font-size: 0.9rem;
+      text-align: center;
     }
   </style>
 </head>
@@ -139,9 +192,12 @@
     <div class="nav">
       <a class="brand" href="#top">The Woodland Spa Sanctuary</a>
       <nav aria-label="Primary">
+        <a href="#sleeping">Rooms</a>
+        <a href="#amenities">Amenities</a>
         <a href="#swim-spa">Swim Spa</a>
-        <a href="#faqs">Quick FAQs</a>
         <a href="#local-area">Local Area</a>
+        <a href="#reviews">5-Star Reviews</a>
+        <a href="#faqs">FAQs</a>
       </nav>
     </div>
   </header>
@@ -149,79 +205,154 @@
   <main id="top">
     <section class="card hero">
       <img src="hero.jpg" alt="The Woodland Spa Sanctuary garden view with stone bench, patio seating, and wooded exterior in Delaware, Ohio" />
-      <h1>Welcome to The Woodland Spa Sanctuary</h1>
-      <p class="meta">3 Bedrooms · 2.5 Baths · ~2,700 sq ft · Sleeps up to 12 · Delaware, Ohio · Managed by Evolve</p>
+      <h1>Woodland Spa Sanctuary: Delaware Home w/ Swim Spa</h1>
+      <p class="meta">Evolve Property ID 456643 · 4.72 (18 reviews) · Sleeps 12 · 3 BR · 2.5 BA · ~$360/night avg</p>
       <p>
-        Settle into a wooded retreat near Delaware and the northern Columbus corridor. Bookings, calendars,
-        check-in codes, and 24/7 guest support are all handled through Evolve—this page is your quick
-        reference for property features, video walkthroughs, and nearby stops.
+        Live like a local on your next visit to the Columbus area in this 3-bedroom, 2.5-bath vacation rental in
+        Delaware, Ohio. Built for evenings with home-cooked meals, movie nights, and swim spa soaks—within easy reach
+        of the Columbus Zoo and Aquarium, ZipZone Outdoor Adventures, and Ohio State (~24 miles).
       </p>
-      <a class="btn" href="https://www.airbnb.com/rooms/53718560" target="_blank" rel="noopener noreferrer">
-        View Listing &amp; Book via Evolve
+      <a class="btn" href="https://evolve.com/vacation-rentals/456643" target="_blank" rel="noopener noreferrer">
+        View Listing &amp; Book on Evolve
       </a>
+    </section>
+
+    <section class="card" id="sleeping">
+      <h2>Sleeping Arrangements</h2>
+      <div class="grid">
+        <div class="fact"><strong>Bedroom 1</strong>King Bed</div>
+        <div class="fact"><strong>Bedroom 2</strong>Queen Bed</div>
+        <div class="fact"><strong>Bedroom 3</strong>Queen Bed</div>
+        <div class="fact"><strong>Loft (Additional Sleeping)</strong>Queen Bed + 2 Twin Beds</div>
+      </div>
+    </section>
+
+    <section class="card" id="amenities">
+      <h2>Amenities</h2>
+      <ul class="pill-list">
+        <li>Essentials</li>
+        <li>Kitchen</li>
+        <li>Private Hot Tub / Swim Spa</li>
+        <li>Wireless Internet (WiFi)</li>
+        <li>Washer</li>
+        <li>Laptop Friendly</li>
+        <li>Central Heating</li>
+        <li>Central Air Conditioning</li>
+        <li>Self Check-In</li>
+      </ul>
     </section>
 
     <section class="card" id="swim-spa">
       <h2>Swim Spa &amp; Property Guide</h2>
       <div class="grid" style="margin-bottom: 1rem;">
-        <div class="fact"><strong>Check-In / Check-Out</strong>4:00 PM check-in · 10:00 AM check-out (per Evolve booking).</div>
-        <div class="fact"><strong>Sleeping Layout</strong>3 bedrooms + loft sleeping space (verify exact headcount in Evolve).</div>
-        <div class="fact"><strong>Parking &amp; Access</strong>Step-free entry; driveway parking for up to 5 vehicles.</div>
-        <div class="fact"><strong>House Rules</strong>No smoking; no pets; follow posted spa &amp; quiet-hours guidance.</div>
+        <div class="fact"><strong>Check-In / Check-Out</strong>4:00 PM check-in · 10:00 AM check-out (confirm in Evolve app).</div>
+        <div class="fact"><strong>Swim Spa Location</strong>Inside the detached 3-car garage.</div>
+        <div class="fact"><strong>Access &amp; Codes</strong>Self check-in details and Wi-Fi credentials live in Evolve.</div>
+        <div class="fact"><strong>House Rules</strong>No smoking; no pets; reach out via Evolve for property or spa questions.</div>
       </div>
 
       <div class="media-box" style="margin-bottom: 1rem;">
         <img src="images/swim-spa.jpg" alt="Swim spa and wooded setting at The Woodland Spa Sanctuary" />
       </div>
 
-      <!-- Replace YOUTUBE_VIDEO_ID_HERE with your unlisted YouTube ID once filmed -->
+      <!-- Replace data-youtube-id with your unlisted YouTube ID once filmed -->
       <div class="video-wrap" data-youtube-id="">
         <div>
           <strong>Swim Spa Video Walkthrough (Coming Soon)</strong>
           <p class="meta" style="color:#c8d1cc;margin:0.4rem 0 0;">
-            Cover replacement planned once weather and schedule align; check your Evolve message for immediate cover/jet instructions.
+            Walkthrough video will appear here once uploaded.
           </p>
         </div>
+      </div>
+    </section>
+
+    <section class="card" id="local-area">
+      <h2>Location Details &amp; Distances</h2>
+      <div class="grid">
+        <div class="fact">
+          <strong>Nearby Attractions</strong>
+          Ohio Wesleyan University (5 miles), Columbus Zoo and Aquarium (10 miles), Tanger Outlets Columbus (14 miles), ZipZone Outdoor Adventures (16 miles).
+        </div>
+        <div class="fact">
+          <strong>Fresh Air Fun</strong>
+          Scioto Township Park And Nature Area — playground, walking trails, ponds (1 mile), Blue Limestone Park (4 miles), Dublin Bridge Park (5 miles), Shale Hollow Park (11 miles).
+        </div>
+        <div class="fact">
+          <strong>Ohio State University (23 miles)</strong>
+          Ohio Stadium, college tours, game day, sightseeing events.
+        </div>
+        <div class="fact">
+          <strong>Work in Town</strong>
+          The Scotts Miracle-Gro Company (12 miles).
+        </div>
+        <div class="fact">
+          <strong>Sports / Events</strong>
+          The Schottenstein Center (24 miles), Ohio Stadium (25 miles), Historic Crew Stadium (26 miles), Nationwide Arena (27 miles), Lower.com Field (28 miles).
+        </div>
+        <div class="fact">
+          <strong>Nearby Bites / Brews (5 miles)</strong>
+          Roop Brothers Bar, Mohio Pizza Co, Amatos, Typhoon, Opa's.
+        </div>
+        <div class="fact">
+          <strong>Coffee Shops (5 miles)</strong>
+          Ciao Cafe, Cocinamos Bakery &amp; Bistro, Coffeeology, Choffey's Coffee &amp; Confections.
+        </div>
+        <div class="fact">
+          <strong>Downtown Columbus (30 miles)</strong>
+          Columbus Museum of Art, Franklin Park Conservatory and Botanical Gardens, Short North Arts District, Greater Columbus Convention Center.
+        </div>
+        <div class="fact">
+          <strong>Airport</strong>
+          John Glenn Columbus International Airport (33 miles).
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="reviews">
+      <h2>5-Star Guest Reviews</h2>
+      <p class="meta" style="margin-top:-0.4rem;">Highlights from verified 5-star stays on Evolve &amp; Vrbo.</p>
+      <div class="grid">
+        <article class="review">
+          <div class="review-head"><span>Stephanie</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Stayed Dec 2025 · via Vrbo</div>
+          <p style="margin:0;">Everything you need for a lovely getaway! Beds are super comfortable, plenty of space for a family, close to downtown Delaware (try Ciao cappuccino and gelato), quiet and wonderful.</p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Marilyn</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Stayed Sep 2025 · via Vrbo</div>
+          <p style="margin:0;">Everything exactly as advertised. We loved our stay; our annual sibling reunion was perfect. Beautiful home, unique and eclectic.</p>
+          <div class="reply"><strong>Management Response:</strong> Glad the group was able to enjoy the home together for their reunion.</div>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Tim</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Stayed Sep 2025 · via Vrbo</div>
+          <p style="margin:0;">Great house, great location.</p>
+          <div class="reply"><strong>Management Response:</strong> Glad the home and location worked so well for the stay.</div>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Chancie</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Stayed Aug 2025 · via Vrbo</div>
+          <p style="margin:0;">Beautiful house! Comfortably slept my family, amazing showers, fast and helpful host responses.</p>
+          <div class="reply"><strong>Management Response:</strong> Glad the home fit the family well and responses were helpful.</div>
+        </article>
       </div>
     </section>
 
     <section class="card" id="faqs">
       <h2>Quick FAQs</h2>
       <details>
-        <summary>Where do I find Wi-Fi, door codes, and emergency contacts?</summary>
-        <p>All private entry codes, Wi-Fi credentials, and 24/7 support contacts live inside your Evolve reservation details and guest app.</p>
+        <summary>Where do I find Wi-Fi, door codes, and support?</summary>
+        <p>Check your Evolve reservation details and guest app for self check-in codes, Wi-Fi info, and support contacts.</p>
       </details>
       <details>
-        <summary>What kitchen and laundry basics are provided?</summary>
-        <p>Expect standard cookware, spices, Keurig coffee maker, slow cooker, linens/towels, starter toiletries, and in-unit washer/dryer.</p>
+        <summary>Can I ask questions before booking?</summary>
+        <p>Yes—use the Evolve listing page to submit dates or general property questions directly.</p>
       </details>
-      <details>
-        <summary>Are there wildlife and outdoor notes to keep in mind?</summary>
-        <p>Yes—wooded lots around Delaware regularly see deer, squirrels, raccoons, and birds. Keep trash secured and exterior doors latched.</p>
-      </details>
-    </section>
-
-    <section class="card" id="local-area">
-      <h2>Delaware &amp; Central Ohio Highlights</h2>
-      <div class="grid">
-        <div class="fact">
-          <strong>Parks &amp; Trails</strong>
-          Scioto Township Park &amp; Nature Area (~1.2 mi), Blue Limestone Park (~4.5 mi), Alum Creek State Park (~15 mi), Highbanks Metro Park (~15 mi).
-        </div>
-        <div class="fact">
-          <strong>Local Food &amp; Drinks</strong>
-          Downtown Delaware spots including Old Dog Ale House, Hamburger Inn, and Ciao Cafe, plus nearby Columbus dining.
-        </div>
-        <div class="fact">
-          <strong>Day Trips</strong>
-          Ohio Wesleyan University (~5 mi), Columbus Zoo &amp; Aquarium (~10–11 mi), Tanger Outlets (~14 mi), Downtown Columbus (~30 mi).
-        </div>
-      </div>
     </section>
   </main>
 
   <footer>
-    The Woodland Spa Sanctuary · Informational guest hub (no tracking or booking forms). Reservations managed by Evolve.
+    The Woodland Spa Sanctuary · Evolve Property ID 456643 · Delaware, OH · Static guest guide.
   </footer>
 
   <script>
