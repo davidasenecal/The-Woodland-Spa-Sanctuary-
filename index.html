@@ -386,6 +386,16 @@
       letter-spacing: 0.05em;
       margin-bottom: 0.25rem;
     }
+    .room-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 9px;
+      margin-bottom: 0.65rem;
+      display: block;
+      border: 1px solid #b8c2a6;
+      background: #d7e0d6;
+    }
     .fact a {
       color: var(--accent);
       text-decoration: underline;
@@ -506,16 +516,16 @@
     }
 
 
-    /* Full-bleed sunlit sage-ivory Events Calendar band */
+    /* Full-bleed dark forest-olive Events Calendar band */
     .cal-bleed-section {
       position: relative;
       width: 100vw;
       margin-left: calc(50% - 50vw);
       margin-right: calc(50% - 50vw);
       margin-bottom: 1.35rem;
-      background: linear-gradient(180deg, #98a87e 0%, #a5b48b 100%);
-      border-top: 1px solid #7f9165;
-      border-bottom: 1px solid #7f9165;
+      background: linear-gradient(180deg, #354229 0%, #2c3722 100%);
+      border-top: 1px solid #596946;
+      border-bottom: 1px solid #596946;
       box-shadow: var(--shadow);
       border-radius: 0;
       padding: 1.6rem 1.25rem;
@@ -523,15 +533,33 @@
     .cal-bleed-inner {
       max-width: 980px;
       margin: 0 auto;
+      text-align: center;
     }
     .cal-bleed-section h2 {
-      color: #1e3a8a;
+      color: #f5e29e;
+      text-align: center;
     }
     .cal-bleed-section .meta {
-      color: #263122;
+      color: #e6d7a8;
+      text-align: center;
     }
     .cal-bleed-section .cal-title {
-      color: #1e3a8a;
+      color: #8a5a00;
+    }
+    .cal-widget .cal-title,
+    .cal-widget .cal-month,
+    .cal-widget .cal-tag {
+      color: #7c5200;
+    }
+    .cal-widget .cal-name {
+      color: #7c5200;
+    }
+    .cal-widget .cal-day-btn.has-event {
+      border-color: #8a5a00;
+      background: #efe3bd;
+    }
+    .cal-widget .cal-day-dot {
+      background: #8a5a00;
     }
 
         /* Festivals & Events Calendar Widget */
@@ -544,10 +572,11 @@
     }
     .cal-header {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
+      justify-content: center;
+      text-align: center;
+      gap: 0.55rem;
       margin-bottom: 0.85rem;
       padding-bottom: 0.65rem;
       border-bottom: 1px solid var(--border);
@@ -556,6 +585,8 @@
       font-weight: 700;
       font-size: 0.98rem;
       color: var(--brand-green);
+      text-align: center;
+      width: 100%;
     }
     .cal-controls {
       display: flex;
@@ -931,10 +962,22 @@
     <section class="card" id="sleeping">
       <h2>Sleeping Arrangements</h2>
       <div class="grid">
-        <div class="fact"><strong>Bedroom 1</strong>King Bed</div>
-        <div class="fact"><strong>Bedroom 2</strong>Queen Bed</div>
-        <div class="fact"><strong>Bedroom 3</strong>Queen Bed</div>
-        <div class="fact"><strong>Loft (Additional Sleeping)</strong>Queen Bed + 2 Twin Beds</div>
+        <div class="fact">
+          <img class="room-photo" src="king_bed_01.jpg" alt="Bedroom 1 with king bed" onerror="this.remove();" />
+          <strong>Bedroom 1</strong>King Bed
+        </div>
+        <div class="fact">
+          <img class="room-photo" src="queen_bed_01.jpg" alt="Bedroom 2 with queen bed" onerror="this.remove();" />
+          <strong>Bedroom 2</strong>Queen Bed
+        </div>
+        <div class="fact">
+          <img class="room-photo" src="queen_bed_02.jpg" alt="Bedroom 3 with queen bed" onerror="this.remove();" />
+          <strong>Bedroom 3</strong>Queen Bed
+        </div>
+        <div class="fact">
+          <img class="room-photo" src="queen_loft_area.jpg" alt="Loft sleeping area with queen bed and additional sleeping" onerror="this.remove();" />
+          <strong>Loft (Additional Sleeping)</strong>Queen Bed + 2 Twin Beds
+        </div>
       </div>
     </section>
 
@@ -945,18 +988,9 @@
         <div class="cal-widget" id="spa-events-calendar">
         <div class="cal-header">
           <span class="cal-title" id="spa-cal-month-label">Interactive Events Calendar</span>
-          <div class="cal-controls">
-            <button type="button" class="cal-btn" id="spa-cal-prev" aria-label="Previous month">&larr;</button>
-            <button type="button" class="cal-btn" id="spa-cal-today">Today</button>
-            <button type="button" class="cal-btn" id="spa-cal-all">All</button>
-            <button type="button" class="cal-btn" id="spa-cal-next" aria-label="Next month">&rarr;</button>
-          </div>
         </div>
-        <div class="cal-toolbar">
-          <input type="search" id="spa-cal-search" class="cal-search" placeholder="Search 2026–2027 events, golf, racing, festivals..." aria-label="Search property and area events" />
-        </div>
-        <div class="cal-date-picker" aria-label="Select month, date, and year">
-          <label for="spa-pick-month">Jump to Date</label>
+        <div class="cal-date-picker" aria-label="Jump to any date">
+          <label for="spa-pick-month">Jump to any date</label>
           <select id="spa-pick-month" class="cal-date-select" aria-label="Select month"></select>
           <select id="spa-pick-day" class="cal-date-select" aria-label="Select day">
             <option value="">Any day</option>
@@ -966,6 +1000,15 @@
             <option value="2027">2027</option>
             <option value="2028">2028</option>
           </select>
+        </div>
+        <div class="cal-controls" style="justify-content:center; margin-bottom:0.85rem;">
+          <button type="button" class="cal-btn" id="spa-cal-prev" aria-label="Previous month">&larr;</button>
+          <button type="button" class="cal-btn" id="spa-cal-today">Today</button>
+          <button type="button" class="cal-btn" id="spa-cal-all">All</button>
+          <button type="button" class="cal-btn" id="spa-cal-next" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-toolbar">
+          <input type="search" id="spa-cal-search" class="cal-search" placeholder="Search 2026–2027 events, golf, racing, festivals..." aria-label="Search" />
         </div>
           <div class="cal-grid" id="spa-cal-grid" aria-label="Month grid"></div>
           <div class="cal-list" id="spa-cal-list"></div>
