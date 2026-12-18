@@ -972,29 +972,24 @@
       <h2 style="text-align:center;">Sleeping Arrangements</h2>
       <div class="grid">
         <div class="fact" style="text-align:center;">
-          <strong>Bedroom 1</strong>
-          <img class="room-photo" src="king_bed_01.jpg" alt="Bedroom 1 with king bed" onerror="this.remove();" />
-          King Bed
+          <img class="room-photo" src="king_bed_01.jpg" alt="Bedroom 1 - King Bed" onerror="this.remove();" />
+          <div style="font-weight:600;color:var(--ink);">Bedroom 1 - King Bed</div>
         </div>
         <div class="fact" style="text-align:center;">
-          <strong>Bedroom 2</strong>
-          <img class="room-photo" src="queen_bed_01.jpg" alt="Bedroom 2 with queen bed" onerror="this.remove();" />
-          Queen Bed
+          <img class="room-photo" src="queen_bed_01.jpg" alt="Bedroom 2 - Queen Bed" onerror="this.remove();" />
+          <div style="font-weight:600;color:var(--ink);">Bedroom 2 - Queen Bed</div>
         </div>
         <div class="fact" style="text-align:center;">
-          <strong>Bedroom 3</strong>
-          <img class="room-photo" src="queen_bed_02.jpg" alt="Bedroom 3 with queen bed" onerror="this.remove();" />
-          Queen Bed
+          <img class="room-photo" src="queen_bed_02.jpg" alt="Bedroom 3 - Queen Bed" onerror="this.remove();" />
+          <div style="font-weight:600;color:var(--ink);">Bedroom 3 - Queen Bed</div>
         </div>
         <div class="fact" style="text-align:center;">
-          <strong>Loft (Additional Sleeping)</strong>
-          <img class="room-photo" src="queen_loft_area.jpg" alt="Loft sleeping area with queen bed" onerror="this.remove();" />
-          Queen Bed
+          <img class="room-photo" src="queen_loft_area.jpg" alt="Loft - Queen Bed" onerror="this.remove();" />
+          <div style="font-weight:600;color:var(--ink);">Loft - Queen Bed</div>
         </div>
         <div class="fact" style="text-align:center;">
-          <strong>Loft / Twin Beds</strong>
-          <img class="room-photo" src="2twin_bed.jpg" alt="Loft / Twin Beds" onerror="this.remove();" />
-          2 Twin Beds
+          <img class="room-photo" src="2twin_bed.jpg" alt="Loft - Two Twin Beds" onerror="this.remove();" />
+          <div style="font-weight:600;color:var(--ink);">Loft - Two Twin Beds</div>
         </div>
       </div>
     </section>
@@ -1413,6 +1408,22 @@
         bookingDropdown.classList.remove("open");
         bookingBtn?.setAttribute("aria-expanded", "false");
       }
+    });
+    bookingDropdown?.querySelectorAll(".booking-menu a").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (!href) return;
+        const isAndroid = /Android/i.test(navigator.userAgent || "");
+        if (isAndroid) {
+          e.preventDefault();
+          const win = window.open(href, "_blank", "noopener,noreferrer");
+          if (!win) {
+            window.location.assign(href);
+          }
+          bookingDropdown.classList.remove("open");
+          bookingBtn?.setAttribute("aria-expanded", "false");
+        }
+      });
     });
 
     // Festivals & Events Calendar Widget (30-mile radius from 2241 Klondike Rd, Delaware, OH)
