@@ -204,19 +204,19 @@
     }
     .hero-content h1 {
       margin: 0 0 0.55rem;
-      font-size: clamp(1.02rem, 3.6vw, 1.4rem);
+      font-size: clamp(1.05rem, 3.8vw, 1.42rem);
       font-weight: 600;
       line-height: 1.3;
       letter-spacing: -0.01em;
       color: #f8f0df;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
     }
     .hero-meta {
       margin: 0 0 0.95rem;
-      font-size: clamp(0.76rem, 3.1vw, 0.96rem);
+      font-size: clamp(0.8rem, 3.1vw, 0.96rem);
       font-weight: 500;
       color: #d8c6a5;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
     }
     .hero-desc {
       margin: 0.65rem auto 1.35rem;
@@ -276,6 +276,63 @@
     .btn[href*="airbnb.com"],
     .btn[href*="evolve.com/vacation-rentals/456643"] {
       border-radius: 999px;
+    }
+    .booking-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .booking-dropbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 0;
+      padding: 0.85rem 1.65rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .booking-dropbtn:hover,
+    .booking-dropdown.open .booking-dropbtn {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .booking-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 220px;
+      background: #223027;
+      border: 1px solid #8ea389;
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      padding: 0.45rem;
+      z-index: 50;
+      text-align: left;
+    }
+    .booking-dropdown.open .booking-menu {
+      display: block;
+    }
+    .booking-menu a {
+      display: block;
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      color: #f5e29e;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.94rem;
+    }
+    .booking-menu a:hover {
+      background: #3b482e;
+      color: #fff0b8;
     }
     .btn:hover {
       background: var(--accent-hover);
@@ -535,6 +592,34 @@
       color: var(--ink);
       font: inherit;
       font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .cal-date-picker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #b8c2a6;
+      background: #f4f1e6;
+    }
+    .cal-date-picker label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-right: 0.15rem;
+    }
+    .cal-date-select {
+      padding: 0.36rem 0.55rem;
+      border: 1px solid #b8c2a6;
+      border-radius: 0;
+      background: #fbfaf5;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.86rem;
       cursor: pointer;
     }
     .cal-tag {
@@ -821,16 +906,23 @@
   <!-- High-contrast Hero details underneath navigation -->
   <section class="hero-content-wrap">
     <div class="hero-content">
-      <span class="hero-eyebrow">Delaware, Ohio · Evolve #456643</span>
+      <span class="hero-eyebrow">Delaware, Ohio</span>
       <h1>Delaware Vacation Home with Private Swim Spa</h1>
-      <p class="hero-meta">4.72 (18 reviews) · Sleeps 12 · 3 BR · 2.5 BA · ~$360/night avg</p>
+      <p class="hero-meta">4.72 (118+ reviews) · Sleeps 12 · 3 BR · 2.5 BA · ~$360/night avg</p>
       <p class="hero-desc">
         <span class="hero-desc-inner">A quiet woodland retreat near Columbus with an on-site original art gallery, spacious gathering areas, and a private swim spa. Ideal for family trips, reunions, and unhurried weekends.</span>
       </p>
       <div class="hero-cta-panel">
-        <a class="btn" href="https://evolve.com/vacation-rentals/456643" target="_blank" rel="noopener noreferrer">
-          View Listing &amp; Book on Evolve
-        </a>
+        <div class="booking-dropdown" id="booking-dropdown">
+          <button type="button" class="booking-dropbtn" aria-expanded="false" aria-haspopup="true">
+            View listing and book on: <span aria-hidden="true">▾</span>
+          </button>
+          <div class="booking-menu" role="menu">
+            <a href="https://www.airbnb.com/" target="_blank" rel="noopener noreferrer" role="menuitem">Airbnb</a>
+            <a href="https://www.vrbo.com/" target="_blank" rel="noopener noreferrer" role="menuitem">Vrbo</a>
+            <a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer" role="menuitem">Booking.com</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -849,7 +941,7 @@
     <section class="cal-bleed-section" id="events-calendar-section">
       <div class="cal-bleed-inner">
         <h2>Events Calendar</h2>
-        <p class="meta" style="margin-top:-0.4rem;">Browse 2026–2027 local, regional, and major national/international events by date or keyword.</p>
+        <p class="meta" style="margin-top:-0.4rem;">Browse all 2026–2027 events by date or keyword.</p>
         <div class="cal-widget" id="spa-events-calendar">
         <div class="cal-header">
           <span class="cal-title" id="spa-cal-month-label">Interactive Events Calendar</span>
@@ -862,10 +954,17 @@
         </div>
         <div class="cal-toolbar">
           <input type="search" id="spa-cal-search" class="cal-search" placeholder="Search 2026–2027 events, golf, racing, festivals..." aria-label="Search property and area events" />
-          <select id="spa-cal-scope" class="cal-scope" aria-label="Filter events by scope">
-            <option value="all">All Events</option>
-            <option value="local">Local &amp; Regional</option>
-            <option value="national">National &amp; International</option>
+        </div>
+        <div class="cal-date-picker" aria-label="Select month, date, and year">
+          <label for="spa-pick-month">Jump to Date</label>
+          <select id="spa-pick-month" class="cal-date-select" aria-label="Select month"></select>
+          <select id="spa-pick-day" class="cal-date-select" aria-label="Select day">
+            <option value="">Any day</option>
+          </select>
+          <select id="spa-pick-year" class="cal-date-select" aria-label="Select year">
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
           </select>
         </div>
           <div class="cal-grid" id="spa-cal-grid" aria-label="Month grid"></div>
@@ -973,11 +1072,6 @@
           </div>
           <div class="cal-toolbar">
             <input type="search" id="cal-search-local" class="cal-search" placeholder="Search events, venues, or dates..." aria-label="Search events" />
-            <select id="cal-scope-local" class="cal-scope" aria-label="Filter events by scope">
-              <option value="all">All Scopes</option>
-              <option value="local">Local &amp; Regional</option>
-              <option value="national">National &amp; International</option>
-            </select>
           </div>
           <div class="cal-list" id="cal-list-local"></div>
           <p class="cal-note">
@@ -1417,7 +1511,7 @@
 
     <section class="card" id="reviews">
       <h2>This is what our Guests have to say</h2>
-      <p class="meta" style="margin-top:-0.4rem;">Verified 5-star guest reviews from Evolve &amp; Vrbo stays.</p>
+      <p class="meta" style="margin-top:-0.4rem;">118+ guest reviews across platforms · Verified 5-star highlights from Evolve &amp; Vrbo stays.</p>
       <div class="grid">
         <article class="review">
           <div class="review-head"><span>Stephanie</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
@@ -1517,7 +1611,7 @@
   </main>
 
   <footer>
-    The Woodland Spa Sanctuary · Evolve Property ID 456643 · Delaware, OH · Static guest guide.
+    The Woodland Spa Sanctuary · Delaware, OH · Static guest guide.
   </footer>
 
   <script>
@@ -1574,6 +1668,20 @@
       if (localDropdown && !localDropdown.contains(e.target)) {
         localDropdown.classList.remove("open");
         localDropBtn?.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    const bookingDropdown = document.getElementById("booking-dropdown");
+    const bookingBtn = bookingDropdown?.querySelector(".booking-dropbtn");
+    bookingBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = bookingDropdown.classList.toggle("open");
+      bookingBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.addEventListener("click", (e) => {
+      if (bookingDropdown && !bookingDropdown.contains(e.target)) {
+        bookingDropdown.classList.remove("open");
+        bookingBtn?.setAttribute("aria-expanded", "false");
       }
     });
 
@@ -1770,14 +1878,11 @@
     function renderCalendar() {
       if (!calList || !calLabel) return;
       const query = (calSearch?.value || "").trim().toLowerCase();
-      const scope = calScope?.value || "all";
-
       const items = LOCAL_EVENTS.filter((e) => {
         const monthMatch = calShowAll || query || (e.month === calMonth && e.year === calYear);
-        const scopeMatch = scope === "all" || e.scope === scope;
         const hay = `${e.title} ${e.location} ${e.desc} ${MONTH_NAMES[e.month]} ${e.day} ${e.year}`.toLowerCase();
         const searchMatch = !query || hay.includes(query);
-        return monthMatch && scopeMatch && searchMatch;
+        return monthMatch && searchMatch;
       });
 
       calLabel.textContent = query
@@ -1799,7 +1904,6 @@
           </div>
           <div class="cal-info">
             <a class="cal-name" href="${ev.url}" target="_blank" rel="noopener noreferrer">${ev.title}</a>
-            <span class="cal-tag">${ev.scope === "national" ? "National / Int'l" : "Local"}</span>
             <span class="cal-meta">${ev.location} · ${ev.desc}</span>
           </div>
         </div>
@@ -1807,7 +1911,6 @@
     }
 
     calSearch?.addEventListener("input", renderCalendar);
-    calScope?.addEventListener("change", renderCalendar);
 
     document.getElementById("cal-prev")?.addEventListener("click", () => {
       calShowAll = false;
@@ -1850,12 +1953,43 @@
     const spaLabelEl = document.getElementById("spa-cal-month-label");
     const spaSearchEl = document.getElementById("spa-cal-search");
     const spaScopeEl = document.getElementById("spa-cal-scope");
+    const spaPickMonthEl = document.getElementById("spa-pick-month");
+    const spaPickDayEl = document.getElementById("spa-pick-day");
+    const spaPickYearEl = document.getElementById("spa-pick-year");
 
     const nowReal = new Date();
     let spaMonth = nowReal.getMonth();
     let spaYear = nowReal.getFullYear();
     let spaShowAll = false;
     let spaSelectedDay = nowReal.getDate();
+
+    if (spaPickMonthEl) {
+      spaPickMonthEl.innerHTML = MONTH_NAMES.map(
+        (name, idx) => `<option value="${idx}">${name}</option>`
+      ).join("");
+    }
+
+    function syncDatePickerControls() {
+      if (spaPickMonthEl) spaPickMonthEl.value = String(spaMonth);
+      if (spaPickYearEl) {
+        if (!Array.from(spaPickYearEl.options).some((o) => Number(o.value) === spaYear)) {
+          const opt = document.createElement("option");
+          opt.value = String(spaYear);
+          opt.textContent = String(spaYear);
+          spaPickYearEl.appendChild(opt);
+        }
+        spaPickYearEl.value = String(spaYear);
+      }
+      if (spaPickDayEl) {
+        const daysInM = new Date(spaYear, spaMonth + 1, 0).getDate();
+        const opts = ['<option value="">Any day</option>'];
+        for (let d = 1; d <= daysInM; d++) {
+          opts.push(`<option value="${d}">${d}</option>`);
+        }
+        spaPickDayEl.innerHTML = opts.join("");
+        spaPickDayEl.value = spaSelectedDay !== null ? String(spaSelectedDay) : "";
+      }
+    }
 
     function getEventDaysInMonth(ev, month, year) {
       if (ev.year !== year) return [];
@@ -1890,8 +2024,6 @@
     function renderSpaCalendar() {
       if (!spaGridEl || !spaListEl || !spaLabelEl) return;
       const q = (spaSearchEl?.value || "").trim().toLowerCase();
-      const scope = spaScopeEl?.value || "all";
-
       const dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
       const firstDay = new Date(spaYear, spaMonth, 1).getDay();
       const daysInMonth = new Date(spaYear, spaMonth + 1, 0).getDate();
@@ -1919,6 +2051,7 @@
         gridHtml += `<button type="button" class="cal-day-btn${hasEv ? " has-event" : ""}${isToday ? " today" : ""}${sel ? " selected" : ""}" data-day="${d}">${d}${hasEv ? '<span class="cal-day-dot" aria-hidden="true"></span>' : ""}</button>`;
       }
       spaGridEl.innerHTML = gridHtml;
+      syncDatePickerControls();
 
       spaGridEl.querySelectorAll(".cal-day-btn[data-day]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1930,10 +2063,9 @@
       });
 
       const items = LOCAL_EVENTS.filter((e) => {
-        const scopeOk = scope === "all" || e.scope === scope;
         const hay = `${e.title} ${e.location} ${e.desc} ${MONTH_NAMES[e.month]} ${e.day} ${e.year}`.toLowerCase();
         const searchOk = !q || hay.includes(q);
-        if (!scopeOk || !searchOk) return false;
+        if (!searchOk) return false;
         if (q) return true;
         if (spaShowAll) return true;
         if (spaSelectedDay !== null) {
@@ -1970,7 +2102,6 @@
           </div>
           <div class="cal-info">
             <a class="cal-name" href="${ev.url}" target="_blank" rel="noopener noreferrer">${ev.title}</a>
-            <span class="cal-tag">${ev.scope === "national" ? "National / Int'l" : "Local"}</span>
             <span class="cal-meta">${ev.location} · ${ev.desc}</span>
           </div>
         </div>
@@ -2004,8 +2135,26 @@
       spaSelectedDay = null;
       renderSpaCalendar();
     });
+    spaPickMonthEl?.addEventListener("change", () => {
+      spaMonth = Number(spaPickMonthEl.value);
+      const maxD = new Date(spaYear, spaMonth + 1, 0).getDate();
+      if (spaSelectedDay !== null && spaSelectedDay > maxD) spaSelectedDay = maxD;
+      spaShowAll = false;
+      renderSpaCalendar();
+    });
+    spaPickDayEl?.addEventListener("change", () => {
+      spaSelectedDay = spaPickDayEl.value === "" ? null : Number(spaPickDayEl.value);
+      spaShowAll = false;
+      renderSpaCalendar();
+    });
+    spaPickYearEl?.addEventListener("change", () => {
+      spaYear = Number(spaPickYearEl.value);
+      const maxD = new Date(spaYear, spaMonth + 1, 0).getDate();
+      if (spaSelectedDay !== null && spaSelectedDay > maxD) spaSelectedDay = maxD;
+      spaShowAll = false;
+      renderSpaCalendar();
+    });
     spaSearchEl?.addEventListener("input", renderSpaCalendar);
-    spaScopeEl?.addEventListener("change", renderSpaCalendar);
     renderSpaCalendar();
 
     if (reviewCards.length > INITIAL_REVIEWS && toggleReviewsBtn) {
