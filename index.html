@@ -122,6 +122,89 @@
     .fact a:hover {
       color: var(--ink);
     }
+
+    /* Spaced Local Area / Attractions layout with mini thumbnails */
+    .area-group {
+      margin-top: 1.5rem;
+    }
+    .area-group:first-of-type {
+      margin-top: 0.5rem;
+    }
+    .area-group-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .place-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+    .place-card {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fbf8f3;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .place-card:hover {
+      border-color: var(--accent);
+    }
+    .place-thumb {
+      flex: 0 0 56px;
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e9e0cf;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .place-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .place-body {
+      min-width: 0;
+      flex: 1;
+    }
+    .place-name {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    a.place-name {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    a.place-name:hover {
+      color: var(--ink);
+    }
+    .place-meta {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.18rem;
+      line-height: 1.3;
+    }
+
     .pill-list {
       display: flex;
       flex-wrap: wrap;
@@ -208,6 +291,7 @@
     @media (max-width: 430px) {
       .card { padding: 1.15rem; }
       h2 { font-size: 0.98rem; }
+      .place-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -292,72 +376,284 @@
 
     <section class="card" id="local-area">
       <h2>Location Details &amp; Distances</h2>
-      <div class="grid">
-        <div class="fact">
-          <strong>Nearby Attractions</strong>
-          <a href="https://www.owu.edu/" target="_blank" rel="noopener noreferrer">Ohio Wesleyan University</a> (5 miles),
-          <a href="https://www.columbuszoo.org/" target="_blank" rel="noopener noreferrer">Columbus Zoo and Aquarium</a> (10 miles),
-          <a href="https://zipzonetours.com/" target="_blank" rel="noopener noreferrer">ZipZone Outdoor Adventures</a> (16 miles).
+
+      <!-- Nearby Attractions -->
+      <div class="area-group">
+        <div class="area-group-title">Nearby Attractions</div>
+        <div class="place-grid">
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/owu.jpg" alt="Ohio Wesleyan University" onerror="this.remove();this.parentElement.textContent='🎓';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.owu.edu/" target="_blank" rel="noopener noreferrer">Ohio Wesleyan University</a>
+              <span class="place-meta">5 miles · Historic campus</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/columbus-zoo.jpg" alt="Columbus Zoo and Aquarium" onerror="this.remove();this.parentElement.textContent='🦁';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.columbuszoo.org/" target="_blank" rel="noopener noreferrer">Columbus Zoo and Aquarium</a>
+              <span class="place-meta">10 miles · Wildlife &amp; aquarium</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/zipzone.jpg" alt="ZipZone Outdoor Adventures" onerror="this.remove();this.parentElement.textContent='🌲';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://zipzonetours.com/" target="_blank" rel="noopener noreferrer">ZipZone Outdoor Adventures</a>
+              <span class="place-meta">16 miles · Zipline canopy tours</span>
+            </div>
+          </div>
         </div>
-        <div class="fact">
-          <strong>Shopping</strong>
-          <a href="https://www.tanger.com/columbus" target="_blank" rel="noopener noreferrer">Tanger Outlets Columbus</a> (14 miles).
+      </div>
+
+      <!-- Shopping -->
+      <div class="area-group">
+        <div class="area-group-title">Shopping</div>
+        <div class="place-grid">
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/tanger-outlets.jpg" alt="Tanger Outlets Columbus" onerror="this.remove();this.parentElement.textContent='🛍️';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.tanger.com/columbus" target="_blank" rel="noopener noreferrer">Tanger Outlets Columbus</a>
+              <span class="place-meta">14 miles · Outlet mall</span>
+            </div>
+          </div>
         </div>
-        <div class="fact">
-          <strong>Fresh Air Fun</strong>
-          <a href="https://www.sciototownship.com/" target="_blank" rel="noopener noreferrer">Scioto Township Park And Nature Area</a> — playground, walking trails, ponds (1 mile),
-          <a href="https://www.delawareohio.net/" target="_blank" rel="noopener noreferrer">Blue Limestone Park</a> (4 miles),
-          <a href="https://bridgepark.com/" target="_blank" rel="noopener noreferrer">Dublin Bridge Park</a> (5 miles),
-          <a href="https://preservationparks.com/parks/shale-hollow/" target="_blank" rel="noopener noreferrer">Shale Hollow Park</a> (11 miles).
+      </div>
+
+      <!-- Fresh Air Fun -->
+      <div class="area-group">
+        <div class="area-group-title">Fresh Air Fun &amp; Parks</div>
+        <div class="place-grid">
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/scioto-park.jpg" alt="Scioto Township Park And Nature Area" onerror="this.remove();this.parentElement.textContent='🌿';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.sciototownship.com/" target="_blank" rel="noopener noreferrer">Scioto Township Park &amp; Nature Area</a>
+              <span class="place-meta">1 mile · Playground, trails, ponds</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/blue-limestone.jpg" alt="Blue Limestone Park" onerror="this.remove();this.parentElement.textContent='🏞️';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.delawareohio.net/" target="_blank" rel="noopener noreferrer">Blue Limestone Park</a>
+              <span class="place-meta">4 miles · Quarry lake &amp; trails</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/bridge-park.jpg" alt="Dublin Bridge Park" onerror="this.remove();this.parentElement.textContent='🌉';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://bridgepark.com/" target="_blank" rel="noopener noreferrer">Dublin Bridge Park</a>
+              <span class="place-meta">5 miles · Riverfront &amp; dining</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/shale-hollow.jpg" alt="Shale Hollow Park" onerror="this.remove();this.parentElement.textContent='🥾';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://preservationparks.com/parks/shale-hollow/" target="_blank" rel="noopener noreferrer">Shale Hollow Park</a>
+              <span class="place-meta">11 miles · Creek trails &amp; nature center</span>
+            </div>
+          </div>
         </div>
-        <div class="fact">
-          <strong>Ohio State University (23 miles)</strong>
-          <a href="https://www.osu.edu/" target="_blank" rel="noopener noreferrer">The Ohio State University</a> —
-          <a href="https://ohiostatebuckeyes.com/" target="_blank" rel="noopener noreferrer">Ohio Stadium</a>, college tours, game day, sightseeing events.
+      </div>
+
+      <!-- Bars & Live Music -->
+      <div class="area-group">
+        <div class="area-group-title">Bars &amp; Live Music</div>
+        <div class="place-grid">
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/roop-brothers.jpg" alt="Roop Brothers Bar" onerror="this.remove();this.parentElement.textContent='🎸';" /></div>
+            <div class="place-body">
+              <span class="place-name">Roop Brothers Bar</span>
+              <span class="place-meta">5 miles · Live music (drinks only, no food)</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/henmick.jpg" alt="Henmick Farm & Brewery" onerror="this.remove();this.parentElement.textContent='🍺';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.henmick.com/home" target="_blank" rel="noopener noreferrer">Henmick Farm &amp; Brewery</a>
+              <span class="place-meta">Taproom, live music &amp; events</span>
+            </div>
+          </div>
         </div>
-        <div class="fact">
-          <strong>Work in Town</strong>
-          <a href="https://scottsmiraclegro.com/" target="_blank" rel="noopener noreferrer">The Scotts Miracle-Gro Company</a> (12 miles).
+      </div>
+
+      <!-- Nearby Bites / Brews -->
+      <div class="area-group">
+        <div class="area-group-title">Nearby Bites &amp; Brews</div>
+        <div class="place-grid">
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/mohio.jpg" alt="Mohio Pizza Co" onerror="this.remove();this.parentElement.textContent='🍕';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.mohiopizza.com/" target="_blank" rel="noopener noreferrer">Mohio Pizza Co</a>
+              <span class="place-meta">5 miles · Delaware</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/amatos.jpg" alt="Amatos" onerror="this.remove();this.parentElement.textContent='🔥';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.amatoswoodfiredpizza.com/" target="_blank" rel="noopener noreferrer">Amatos</a>
+              <span class="place-meta">5 miles · Wood-fired pizza</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/typhoon.jpg" alt="Typhoon" onerror="this.remove();this.parentElement.textContent='🍜';" /></div>
+            <div class="place-body">
+              <span class="place-name">Typhoon</span>
+              <span class="place-meta">5 miles · Delaware</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/opas.jpg" alt="Opa's" onerror="this.remove();this.parentElement.textContent='🥙';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.opasdelaware.com/" target="_blank" rel="noopener noreferrer">Opa's</a>
+              <span class="place-meta">5 miles · Delaware</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/rosebuds.jpg" alt="Rosebud's" onerror="this.remove();this.parentElement.textContent='🍽️';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.missrosebuds.com/" target="_blank" rel="noopener noreferrer">Rosebud's</a>
+              <span class="place-meta">Delaware · Local favorite</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/bennys.jpg" alt="Benny's Pizza" onerror="this.remove();this.parentElement.textContent='🍕';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://bennyspizza.com/" target="_blank" rel="noopener noreferrer">Benny's Pizza</a>
+              <span class="place-meta">Marysville, OH</span>
+            </div>
+          </div>
         </div>
-        <div class="fact">
-          <strong>Sports / Events</strong>
-          <a href="https://www.schottensteincenter.com/" target="_blank" rel="noopener noreferrer">The Schottenstein Center</a> (24 miles),
-          <a href="https://ohiostatebuckeyes.com/" target="_blank" rel="noopener noreferrer">Ohio Stadium</a> (25 miles),
-          <a href="https://www.historiccrewstadium.com/" target="_blank" rel="noopener noreferrer">Historic Crew Stadium</a> (26 miles),
-          <a href="https://www.nationwidearena.com/" target="_blank" rel="noopener noreferrer">Nationwide Arena</a> (27 miles),
-          <a href="https://lowerfieldcbus.com/" target="_blank" rel="noopener noreferrer">Lower.com Field</a> (28 miles).
+      </div>
+
+      <!-- Coffee Shops -->
+      <div class="area-group">
+        <div class="area-group-title">Coffee Shops (5 miles)</div>
+        <div class="place-grid">
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/ciao.jpg" alt="Ciao Cafe" onerror="this.remove();this.parentElement.textContent='☕';" /></div>
+            <div class="place-body">
+              <span class="place-name">Ciao Cafe</span>
+              <span class="place-meta">5 miles · Cappuccino &amp; gelato</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/cocinamos.jpg" alt="Cocinamos Bakery & Bistro" onerror="this.remove();this.parentElement.textContent='🥐';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.cocinamosbakery.com/" target="_blank" rel="noopener noreferrer">Cocinamos Bakery &amp; Bistro</a>
+              <span class="place-meta">5 miles · Bakery &amp; cafe</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/coffeeology.jpg" alt="Coffeeology" onerror="this.remove();this.parentElement.textContent='☕';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.coffeeologyoh.com/" target="_blank" rel="noopener noreferrer">Coffeeology</a>
+              <span class="place-meta">5 miles · Delaware</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/choffeys.jpg" alt="Choffey's Coffee & Confections" onerror="this.remove();this.parentElement.textContent='🍫';" /></div>
+            <div class="place-body">
+              <span class="place-name">Choffey's Coffee &amp; Confections</span>
+              <span class="place-meta">5 miles · Coffee &amp; sweets</span>
+            </div>
+          </div>
         </div>
-        <div class="fact">
-          <strong>Bars &amp; Live Music</strong>
-          Roop Brothers Bar (5 miles — drinks only, no food served) &amp;
-          <a href="https://www.henmick.com/home" target="_blank" rel="noopener noreferrer">Henmick Farm &amp; Brewery</a> (live music, taproom &amp; events).
+      </div>
+
+      <!-- Campus, Work & Sports -->
+      <div class="area-group">
+        <div class="area-group-title">Campus, Work &amp; Sports / Events</div>
+        <div class="place-grid">
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/scotts.jpg" alt="The Scotts Miracle-Gro Company" onerror="this.remove();this.parentElement.textContent='🌱';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://scottsmiraclegro.com/" target="_blank" rel="noopener noreferrer">The Scotts Miracle-Gro Co.</a>
+              <span class="place-meta">12 miles · Work in town</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/osu.jpg" alt="The Ohio State University" onerror="this.remove();this.parentElement.textContent='🏟️';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.osu.edu/" target="_blank" rel="noopener noreferrer">The Ohio State University</a>
+              <span class="place-meta">23 miles · Tours &amp; game day</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/schottenstein.jpg" alt="The Schottenstein Center" onerror="this.remove();this.parentElement.textContent='🏀';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.schottensteincenter.com/" target="_blank" rel="noopener noreferrer">The Schottenstein Center</a>
+              <span class="place-meta">24 miles · Concerts &amp; sports</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/ohio-stadium.jpg" alt="Ohio Stadium" onerror="this.remove();this.parentElement.textContent='🏈';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://ohiostatebuckeyes.com/" target="_blank" rel="noopener noreferrer">Ohio Stadium</a>
+              <span class="place-meta">25 miles · The Horseshoe</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/historic-crew.jpg" alt="Historic Crew Stadium" onerror="this.remove();this.parentElement.textContent='⚽';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.historiccrewstadium.com/" target="_blank" rel="noopener noreferrer">Historic Crew Stadium</a>
+              <span class="place-meta">26 miles · Events &amp; concerts</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/nationwide.jpg" alt="Nationwide Arena" onerror="this.remove();this.parentElement.textContent='🏒';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.nationwidearena.com/" target="_blank" rel="noopener noreferrer">Nationwide Arena</a>
+              <span class="place-meta">27 miles · Blue Jackets &amp; shows</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/lower-field.jpg" alt="Lower.com Field" onerror="this.remove();this.parentElement.textContent='⚽';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://lowerfieldcbus.com/" target="_blank" rel="noopener noreferrer">Lower.com Field</a>
+              <span class="place-meta">28 miles · Columbus Crew</span>
+            </div>
+          </div>
         </div>
-        <div class="fact">
-          <strong>Nearby Bites / Brews</strong>
-          <a href="https://www.mohiopizza.com/" target="_blank" rel="noopener noreferrer">Mohio Pizza Co</a> (5 miles),
-          <a href="https://www.amatoswoodfiredpizza.com/" target="_blank" rel="noopener noreferrer">Amatos</a> (5 miles),
-          Typhoon (5 miles),
-          <a href="https://www.opasdelaware.com/" target="_blank" rel="noopener noreferrer">Opa's</a> (5 miles),
-          <a href="https://www.missrosebuds.com/" target="_blank" rel="noopener noreferrer">Rosebud's</a> (Delaware),
-          <a href="https://bennyspizza.com/" target="_blank" rel="noopener noreferrer">Benny's Pizza</a> (Marysville).
-        </div>
-        <div class="fact">
-          <strong>Coffee Shops (5 miles)</strong>
-          Ciao Cafe,
-          <a href="https://www.cocinamosbakery.com/" target="_blank" rel="noopener noreferrer">Cocinamos Bakery &amp; Bistro</a>,
-          <a href="https://www.coffeeologyoh.com/" target="_blank" rel="noopener noreferrer">Coffeeology</a>,
-          Choffey's Coffee &amp; Confections.
-        </div>
-        <div class="fact">
-          <strong>Downtown Columbus (30 miles)</strong>
-          <a href="https://www.columbusmuseum.org/" target="_blank" rel="noopener noreferrer">Columbus Museum of Art</a>,
-          <a href="https://www.fpconservatory.org/" target="_blank" rel="noopener noreferrer">Franklin Park Conservatory and Botanical Gardens</a>,
-          <a href="https://shortnorth.org/" target="_blank" rel="noopener noreferrer">Short North Arts District</a>,
-          <a href="https://columbusconventions.com/" target="_blank" rel="noopener noreferrer">Greater Columbus Convention Center</a>.
-        </div>
-        <div class="fact">
-          <strong>Airport</strong>
-          <a href="https://flycolumbus.com/" target="_blank" rel="noopener noreferrer">John Glenn Columbus International Airport</a> (33 miles).
+      </div>
+
+      <!-- Downtown Columbus & Airport -->
+      <div class="area-group">
+        <div class="area-group-title">Downtown Columbus (30 miles) &amp; Airport</div>
+        <div class="place-grid">
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/cma.jpg" alt="Columbus Museum of Art" onerror="this.remove();this.parentElement.textContent='🖼️';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.columbusmuseum.org/" target="_blank" rel="noopener noreferrer">Columbus Museum of Art</a>
+              <span class="place-meta">30 miles · Downtown</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/franklin-park.jpg" alt="Franklin Park Conservatory" onerror="this.remove();this.parentElement.textContent='🌺';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.fpconservatory.org/" target="_blank" rel="noopener noreferrer">Franklin Park Conservatory</a>
+              <span class="place-meta">30 miles · Botanical gardens</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/short-north.jpg" alt="Short North Arts District" onerror="this.remove();this.parentElement.textContent='🎨';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://shortnorth.org/" target="_blank" rel="noopener noreferrer">Short North Arts District</a>
+              <span class="place-meta">30 miles · Galleries &amp; dining</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/convention-center.jpg" alt="Greater Columbus Convention Center" onerror="this.remove();this.parentElement.textContent='🏛️';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://columbusconventions.com/" target="_blank" rel="noopener noreferrer">Greater Columbus Convention Ctr</a>
+              <span class="place-meta">30 miles · Downtown</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb"><img src="images/cmh-airport.jpg" alt="John Glenn Columbus International Airport" onerror="this.remove();this.parentElement.textContent='✈️';" /></div>
+            <div class="place-body">
+              <a class="place-name" href="https://flycolumbus.com/" target="_blank" rel="noopener noreferrer">John Glenn Int'l Airport (CMH)</a>
+              <span class="place-meta">33 miles · Columbus airport</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
