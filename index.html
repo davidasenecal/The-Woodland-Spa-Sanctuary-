@@ -34,7 +34,7 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       background: rgba(243, 236, 224, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
@@ -55,10 +55,64 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      align-items: center;
       gap: 0.25rem 1rem;
     }
     nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
     nav a:hover { color: var(--ink); }
+
+    /* Header Dropdown Submenu */
+    .nav-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .nav-dropbtn {
+      background: none;
+      border: none;
+      padding: 0.15rem 0.2rem;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-dropbtn:hover,
+    .nav-dropdown.open .nav-dropbtn {
+      color: var(--ink);
+    }
+    .nav-dropmenu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.4rem);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(29, 36, 32, 0.12);
+      padding: 0.35rem;
+      z-index: 30;
+      text-align: left;
+    }
+    .nav-dropdown.open .nav-dropmenu {
+      display: block;
+    }
+    .nav-dropmenu a {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .nav-dropmenu a:hover {
+      background: #fbf8f3;
+      color: var(--accent);
+    }
+
     main { max-width: 980px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
     .card {
       background: var(--surface);
@@ -123,12 +177,49 @@
       color: var(--ink);
     }
 
+    /* Local Area category picker bar */
+    .area-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 0.85rem;
+      margin: 0.25rem 0 1.1rem;
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fbf8f3;
+    }
+    .area-controls label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .area-select {
+      flex: 1;
+      min-width: 210px;
+      padding: 0.55rem 0.75rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+    .area-select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
     /* Spaced Local Area / Attractions layout with mini thumbnails */
     .area-group {
-      margin-top: 1.5rem;
+      margin-top: 1.25rem;
     }
-    .area-group:first-of-type {
-      margin-top: 0.5rem;
+    .area-group.hidden {
+      display: none;
     }
     .area-group-title {
       font-size: 0.82rem;
@@ -292,6 +383,7 @@
       .card { padding: 1.15rem; }
       h2 { font-size: 0.98rem; }
       .place-grid { grid-template-columns: 1fr; }
+      .area-controls { flex-direction: column; align-items: stretch; }
     }
   </style>
 </head>
@@ -303,7 +395,22 @@
         <a href="#sleeping">Rooms</a>
         <a href="#amenities">Amenities</a>
         <a href="#swim-spa">Swim Spa</a>
-        <a href="#local-area">Local Area</a>
+        <div class="nav-dropdown" id="local-dropdown">
+          <button type="button" class="nav-dropbtn" aria-expanded="false" aria-haspopup="true">
+            Local Area <span aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropmenu" role="menu">
+            <a href="#local-area" data-filter="attractions" role="menuitem">Nearby Attractions</a>
+            <a href="#local-area" data-filter="shopping" role="menuitem">Shopping</a>
+            <a href="#local-area" data-filter="parks" role="menuitem">Fresh Air Fun &amp; Parks</a>
+            <a href="#local-area" data-filter="bars" role="menuitem">Bars &amp; Live Music</a>
+            <a href="#local-area" data-filter="food" role="menuitem">Nearby Bites &amp; Brews</a>
+            <a href="#local-area" data-filter="coffee" role="menuitem">Coffee Shops</a>
+            <a href="#local-area" data-filter="campus" role="menuitem">Campus, Work &amp; Sports</a>
+            <a href="#local-area" data-filter="downtown" role="menuitem">Downtown Columbus &amp; Airport</a>
+            <a href="#local-area" data-filter="all" role="menuitem">Show All Places</a>
+          </div>
+        </div>
         <a href="#reviews">5-Star Reviews</a>
         <a href="#faqs">FAQs</a>
       </nav>
@@ -376,10 +483,25 @@
 
     <section class="card" id="local-area">
       <h2>Location Details &amp; Distances</h2>
-      <p class="meta" style="margin-top:-0.4rem; margin-bottom:1.1rem;">Approximate driving distances from 2241 Klondike Road, Delaware, OH 43015.</p>
+      <p class="meta" style="margin-top:-0.4rem; margin-bottom:0.85rem;">Approximate driving distances from 2241 Klondike Road, Delaware, OH 43015.</p>
+
+      <div class="area-controls">
+        <label for="area-select">Browse Category</label>
+        <select id="area-select" class="area-select" aria-label="Filter local attractions and businesses by category">
+          <option value="attractions">Nearby Attractions</option>
+          <option value="shopping">Shopping</option>
+          <option value="parks">Fresh Air Fun &amp; Parks</option>
+          <option value="bars">Bars &amp; Live Music</option>
+          <option value="food">Nearby Bites &amp; Brews</option>
+          <option value="coffee">Coffee Shops</option>
+          <option value="campus">Campus, Work &amp; Sports / Events</option>
+          <option value="downtown">Downtown Columbus &amp; Airport</option>
+          <option value="all">Show All Categories</option>
+        </select>
+      </div>
 
       <!-- Nearby Attractions -->
-      <div class="area-group">
+      <div class="area-group" data-category="attractions">
         <div class="area-group-title">Nearby Attractions</div>
         <div class="place-grid">
           <div class="place-card">
@@ -407,7 +529,7 @@
       </div>
 
       <!-- Shopping -->
-      <div class="area-group">
+      <div class="area-group hidden" data-category="shopping">
         <div class="area-group-title">Shopping</div>
         <div class="place-grid">
           <div class="place-card">
@@ -421,7 +543,7 @@
       </div>
 
       <!-- Fresh Air Fun -->
-      <div class="area-group">
+      <div class="area-group hidden" data-category="parks">
         <div class="area-group-title">Fresh Air Fun &amp; Parks</div>
         <div class="place-grid">
           <div class="place-card">
@@ -456,7 +578,7 @@
       </div>
 
       <!-- Bars & Live Music -->
-      <div class="area-group">
+      <div class="area-group hidden" data-category="bars">
         <div class="area-group-title">Bars &amp; Live Music</div>
         <div class="place-grid">
           <div class="place-card">
@@ -477,7 +599,7 @@
       </div>
 
       <!-- Nearby Bites / Brews -->
-      <div class="area-group">
+      <div class="area-group hidden" data-category="food">
         <div class="area-group-title">Nearby Bites &amp; Brews</div>
         <div class="place-grid">
           <div class="place-card">
@@ -526,7 +648,7 @@
       </div>
 
       <!-- Coffee Shops -->
-      <div class="area-group">
+      <div class="area-group hidden" data-category="coffee">
         <div class="area-group-title">Coffee Shops</div>
         <div class="place-grid">
           <div class="place-card">
@@ -561,7 +683,7 @@
       </div>
 
       <!-- Campus, Work & Sports -->
-      <div class="area-group">
+      <div class="area-group hidden" data-category="campus">
         <div class="area-group-title">Campus, Work &amp; Sports / Events</div>
         <div class="place-grid">
           <div class="place-card">
@@ -624,7 +746,7 @@
       </div>
 
       <!-- Downtown Columbus & Airport -->
-      <div class="area-group">
+      <div class="area-group hidden" data-category="downtown">
         <div class="area-group-title">Downtown Columbus &amp; Airport</div>
         <div class="place-grid">
           <div class="place-card">
@@ -769,6 +891,7 @@
   </footer>
 
   <script>
+    // Video embed loader
     const wrap = document.querySelector(".video-wrap");
     const vid = wrap?.dataset.youtubeId?.trim();
     if (vid) {
@@ -780,6 +903,49 @@
       iframe.allowFullscreen = true;
       wrap.replaceChildren(iframe);
     }
+
+    // Local Area category dropdown filter + Header submenu
+    const areaSelect = document.getElementById("area-select");
+    const areaGroups = document.querySelectorAll(".area-group");
+    const localDropdown = document.getElementById("local-dropdown");
+    const localDropBtn = localDropdown?.querySelector(".nav-dropbtn");
+    const localMenuLinks = localDropdown?.querySelectorAll(".nav-dropmenu a") || [];
+
+    function applyAreaFilter(category) {
+      areaGroups.forEach((group) => {
+        const match = category === "all" || group.dataset.category === category;
+        group.classList.toggle("hidden", !match);
+      });
+      if (areaSelect && areaSelect.value !== category) {
+        areaSelect.value = category;
+      }
+    }
+
+    areaSelect?.addEventListener("change", (e) => {
+      applyAreaFilter(e.target.value);
+    });
+
+    localDropBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = localDropdown.classList.toggle("open");
+      localDropBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    localMenuLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        const filter = link.dataset.filter || "all";
+        applyAreaFilter(filter);
+        localDropdown.classList.remove("open");
+        localDropBtn?.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (localDropdown && !localDropdown.contains(e.target)) {
+        localDropdown.classList.remove("open");
+        localDropBtn?.setAttribute("aria-expanded", "false");
+      }
+    });
   </script>
 </body>
 </html>
