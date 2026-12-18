@@ -627,32 +627,40 @@
     }
     .cal-date-picker {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
-      gap: 0.45rem;
+      justify-content: center;
+      gap: 0.32rem;
       margin-bottom: 0.85rem;
-      padding: 0.5rem 0.65rem;
+      padding: 0.45rem 0.5rem;
       border: 1px solid #b8c2a6;
       background: #f4f1e6;
+      overflow-x: auto;
     }
     .cal-date-picker label {
-      font-size: 0.76rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       color: var(--muted);
-      margin-right: 0.15rem;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .cal-date-select {
-      padding: 0.36rem 0.55rem;
+      padding: 0.32rem 0.38rem;
       border: 1px solid #b8c2a6;
       border-radius: 0;
       background: #fbfaf5;
       color: var(--ink);
       font: inherit;
-      font-size: 0.86rem;
+      font-size: 0.78rem;
       cursor: pointer;
+      min-width: 0;
+      flex: 0 1 auto;
     }
+    #spa-pick-month { max-width: 6.4rem; }
+    #spa-pick-day { max-width: 4.9rem; }
+    #spa-pick-year { max-width: 4.3rem; }
     .cal-tag {
       display: inline-block;
       margin-left: 0.4rem;
@@ -960,23 +968,27 @@
 
   <main>
     <section class="card" id="sleeping">
-      <h2>Sleeping Arrangements</h2>
+      <h2 style="text-align:center;">Sleeping Arrangements</h2>
       <div class="grid">
-        <div class="fact">
+        <div class="fact" style="text-align:center;">
+          <strong>Bedroom 1</strong>
           <img class="room-photo" src="king_bed_01.jpg" alt="Bedroom 1 with king bed" onerror="this.remove();" />
-          <strong>Bedroom 1</strong>King Bed
+          King Bed
         </div>
-        <div class="fact">
+        <div class="fact" style="text-align:center;">
+          <strong>Bedroom 2</strong>
           <img class="room-photo" src="queen_bed_01.jpg" alt="Bedroom 2 with queen bed" onerror="this.remove();" />
-          <strong>Bedroom 2</strong>Queen Bed
+          Queen Bed
         </div>
-        <div class="fact">
+        <div class="fact" style="text-align:center;">
+          <strong>Bedroom 3</strong>
           <img class="room-photo" src="queen_bed_02.jpg" alt="Bedroom 3 with queen bed" onerror="this.remove();" />
-          <strong>Bedroom 3</strong>Queen Bed
+          Queen Bed
         </div>
-        <div class="fact">
+        <div class="fact" style="text-align:center;">
+          <strong>Loft (Additional Sleeping)</strong>
           <img class="room-photo" src="queen_loft_area.jpg" alt="Loft sleeping area with queen bed and additional sleeping" onerror="this.remove();" />
-          <strong>Loft (Additional Sleeping)</strong>Queen Bed + 2 Twin Beds
+          Queen Bed + 2 Twin Beds
         </div>
       </div>
     </section>
