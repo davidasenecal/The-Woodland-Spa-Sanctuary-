@@ -58,6 +58,8 @@
       padding: 1.5rem;
       margin-bottom: 1.25rem;
     }
+    .hero { text-align: center; }
+    .hero p { max-width: 62ch; margin-left: auto; margin-right: auto; }
     .hero img, .media-box img {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -119,4 +121,114 @@
     footer {
       max-width: 980px;
       margin: 0 auto;
-      padding
+      padding: 0 1.25rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top">The Woodland Spa Sanctuary</a>
+      <nav aria-label="Primary">
+        <a href="#swim-spa">Swim Spa</a>
+        <a href="#faqs">Quick FAQs</a>
+        <a href="#local-area">Local Area</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="card hero">
+      <img src="hero.jpg" alt="The Woodland Spa Sanctuary garden view with stone bench, patio seating, and wooded exterior in Delaware, Ohio" />
+      <h1>Welcome to The Woodland Spa Sanctuary</h1>
+      <p class="meta">3 Bedrooms · 2.5 Baths · ~2,700 sq ft · Sleeps up to 12 · Delaware, Ohio · Managed by Evolve</p>
+      <p>
+        Settle into a wooded retreat near Delaware and the northern Columbus corridor. Bookings, calendars,
+        check-in codes, and 24/7 guest support are all handled through Evolve—this page is your quick
+        reference for property features, video walkthroughs, and nearby stops.
+      </p>
+      <a class="btn" href="https://www.airbnb.com/rooms/53718560" target="_blank" rel="noopener noreferrer">
+        View Listing &amp; Book via Evolve
+      </a>
+    </section>
+
+    <section class="card" id="swim-spa">
+      <h2>Swim Spa &amp; Property Guide</h2>
+      <div class="grid" style="margin-bottom: 1rem;">
+        <div class="fact"><strong>Check-In / Check-Out</strong>4:00 PM check-in · 10:00 AM check-out (per Evolve booking).</div>
+        <div class="fact"><strong>Sleeping Layout</strong>3 bedrooms + loft sleeping space (verify exact headcount in Evolve).</div>
+        <div class="fact"><strong>Parking &amp; Access</strong>Step-free entry; driveway parking for up to 5 vehicles.</div>
+        <div class="fact"><strong>House Rules</strong>No smoking; no pets; follow posted spa &amp; quiet-hours guidance.</div>
+      </div>
+
+      <div class="media-box" style="margin-bottom: 1rem;">
+        <img src="images/swim-spa.jpg" alt="Swim spa and wooded setting at The Woodland Spa Sanctuary" />
+      </div>
+
+      <!-- Replace YOUTUBE_VIDEO_ID_HERE with your unlisted YouTube ID once filmed -->
+      <div class="video-wrap" data-youtube-id="">
+        <div>
+          <strong>Swim Spa Video Walkthrough (Coming Soon)</strong>
+          <p class="meta" style="color:#c8d1cc;margin:0.4rem 0 0;">
+            Cover replacement planned once weather and schedule align; check your Evolve message for immediate cover/jet instructions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="faqs">
+      <h2>Quick FAQs</h2>
+      <details>
+        <summary>Where do I find Wi-Fi, door codes, and emergency contacts?</summary>
+        <p>All private entry codes, Wi-Fi credentials, and 24/7 support contacts live inside your Evolve reservation details and guest app.</p>
+      </details>
+      <details>
+        <summary>What kitchen and laundry basics are provided?</summary>
+        <p>Expect standard cookware, spices, Keurig coffee maker, slow cooker, linens/towels, starter toiletries, and in-unit washer/dryer.</p>
+      </details>
+      <details>
+        <summary>Are there wildlife and outdoor notes to keep in mind?</summary>
+        <p>Yes—wooded lots around Delaware regularly see deer, squirrels, raccoons, and birds. Keep trash secured and exterior doors latched.</p>
+      </details>
+    </section>
+
+    <section class="card" id="local-area">
+      <h2>Delaware &amp; Central Ohio Highlights</h2>
+      <div class="grid">
+        <div class="fact">
+          <strong>Parks &amp; Trails</strong>
+          Scioto Township Park &amp; Nature Area (~1.2 mi), Blue Limestone Park (~4.5 mi), Alum Creek State Park (~15 mi), Highbanks Metro Park (~15 mi).
+        </div>
+        <div class="fact">
+          <strong>Local Food &amp; Drinks</strong>
+          Downtown Delaware spots including Old Dog Ale House, Hamburger Inn, and Ciao Cafe, plus nearby Columbus dining.
+        </div>
+        <div class="fact">
+          <strong>Day Trips</strong>
+          Ohio Wesleyan University (~5 mi), Columbus Zoo &amp; Aquarium (~10–11 mi), Tanger Outlets (~14 mi), Downtown Columbus (~30 mi).
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    The Woodland Spa Sanctuary · Informational guest hub (no tracking or booking forms). Reservations managed by Evolve.
+  </footer>
+
+  <script>
+    const wrap = document.querySelector(".video-wrap");
+    const vid = wrap?.dataset.youtubeId?.trim();
+    if (vid) {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}`;
+      iframe.title = "Swim Spa Walkthrough";
+      iframe.loading = "lazy";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      wrap.replaceChildren(iframe);
+    }
+  </script>
+</body>
+</html>
