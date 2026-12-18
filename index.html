@@ -1410,19 +1410,39 @@
       }
     });
     bookingDropdown?.querySelectorAll(".booking-menu a").forEach((link) => {
+      const href = link.getAttribute("href");
+      if (!href) return;
+      const isAndroid = /Android/i.test(navigator.userAgent || "");
+      // On Android, Chrome/Custom Tabs often reuse or keep the current tab for certain
+      // domains (e.g., Evolve, Booking.com) when relying on target="_blank" inside menus.
+      // Use a named window + direct gesture launch with a safe fallback.
+      if (isAndroid) {
+        link.removeAttribute("target");
+      }
       link.addEventListener("click", (e) => {
-        const href = link.getAttribute("href");
-        if (!href) return;
-        const isAndroid = /Android/i.test(navigator.userAgent || "");
-        if (isAndroid) {
-          e.preventDefault();
-          const win = window.open(href, "_blank", "noopener,noreferrer");
-          if (!win) {
-            window.location.assign(href);
-          }
-          bookingDropdown.classList.remove("open");
-          bookingBtn?.setAttribute("aria-expanded", "false");
+        if (!isAndroid) return;
+        e.preventDefault();
+        const host = (link.hostname || "").toLowerCase();
+        const prefersNewWindow = /evolve\.com|booking\.com/.test(host);
+        const winName = prefersNewWindow ? "woodland_booking_ext" : "_blank";
+        let opened = null;
+        try {
+          opened = window.open(href, winName, "noopener,noreferrer");
+        } catch (_) {
+          opened = null;
         }
+        if (!opened) {
+          const tempA = document.createElement("a");
+          tempA.href = href;
+          tempA.target = "_blank";
+          tempA.rel = "noopener noreferrer";
+          tempA.style.display = "none";
+          document.body.appendChild(tempA);
+          tempA.click();
+          tempA.remove();
+        }
+        bookingDropdown.classList.remove("open");
+        bookingBtn?.setAttribute("aria-expanded", "false");
       });
     });
 
