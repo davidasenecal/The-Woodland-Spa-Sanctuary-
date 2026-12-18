@@ -3,331 +3,225 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Woodland Spa Sanctuary — Guest Guide</title>
+  <title>The Woodland Spa Sanctuary — Delaware, OH Guest Guide</title>
+  <meta name="description" content="Guest information hub for The Woodland Spa Sanctuary, a 3BR/2.5BA Delaware, Ohio vacation home managed by Evolve." />
   <style>
     :root {
-      --bg: #f7f6f2;
+      --bg: #f6f5f1;
       --surface: #ffffff;
-      --text: #1c1d1f;
-      --muted: #5a5f66;
-      --accent: #2f5d50;
-      --accent-hover: #24493f;
-      --border: #e3e1da;
-      --radius: 12px;
-      --max: 920px;
+      --ink: #1d2420;
+      --muted: #56615b;
+      --accent: #244c3a;
+      --accent-ink: #f4f7f5;
+      --border: #dfe4e0;
+      --radius: 14px;
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.55;
     }
-
     header {
-      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 245, 241, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 1.25rem 1rem;
     }
-    .nav-wrap {
-      max-width: var(--max);
+    .nav {
+      max-width: 980px;
       margin: 0 auto;
+      padding: 0.9rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
-    .brand {
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: -0.01em;
-    }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 1rem;
-      font-size: 0.95rem;
-    }
-    nav a:hover { color: var(--text); }
-
-    main {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 1.5rem 1rem 3rem;
-    }
-
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 2rem;
-    }
-    .hero img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-      display: block;
-      background: #e9e7e0;
-    }
-    .hero-body {
-      padding: 1.5rem;
-    }
-    .hero h1 {
-      margin: 0 0 0.5rem;
-      font-size: 1.75rem;
-      line-height: 1.2;
-    }
-    .hero p {
-      margin: 0 0 1.25rem;
-      color: var(--muted);
-    }
-
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.65rem 1.1rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .btn:hover { background: var(--accent-hover); }
-
-    section { margin-bottom: 2.25rem; }
-    h2 {
-      font-size: 1.35rem;
-      margin: 0 0 1rem;
-      letter-spacing: -0.01em;
-    }
-
+    .brand { font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 1rem; font-size: 0.95rem; }
+    nav a:hover { color: var(--ink); }
+    main { max-width: 980px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.25rem;
-      margin-bottom: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
     }
-    .card h3 {
-      margin: 0 0 0.5rem;
-      font-size: 1.1rem;
+    .hero img, .media-box img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #e8ece9;
+      display: block;
     }
-    .card p, .card li { color: var(--muted); }
-    .card ul, .card ol {
-      margin: 0.5rem 0 0;
-      padding-left: 1.25rem;
+    h1 { margin: 1rem 0 0.5rem; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.15; }
+    h2 { margin: 0 0 0.75rem; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      padding: 0.75rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 600;
     }
-
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
     }
-
-    .feature-img {
-      width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      display: block;
-      background: #e9e7e0;
+    .fact {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      background: #fafaf7;
     }
-
-    .video-placeholder {
-      background: #f0efe9;
-      border: 1px dashed #c8c4b8;
-      border-radius: 8px;
-      padding: 1.25rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 1rem;
-    }
-
-    /* Click-to-load YouTube wrapper */
-    .yt-lite {
+    .fact strong { display: block; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .video-wrap {
       position: relative;
-      aspect-ratio: 16 / 9;
-      background: #111;
-      border-radius: 8px;
-      overflow: hidden;
-      cursor: pointer;
-      margin-top: 0.75rem;
-    }
-    .yt-lite img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.88;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #141916;
+      color: #e7ece9;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1.25rem;
     }
-    .yt-lite::after {
-      content: "▶ Play Video";
+    .video-wrap iframe {
       position: absolute;
-      inset: 50% auto auto 50%;
-      transform: translate(-50%, -50%);
-      background: rgba(0,0,0,0.75);
-      color: #fff;
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .yt-lite iframe {
+      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
     }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      background: #e6efec;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      margin-bottom: 0.5rem;
-    }
-
-    footer {
+    details {
       border-top: 1px solid var(--border);
-      padding: 1.5rem 1rem;
-      text-align: center;
+      padding: 0.85rem 0;
+    }
+    details:last-of-type { border-bottom: 1px solid var(--border); }
+    summary { cursor: pointer; font-weight: 600; }
+    footer {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 1.25rem 2.5rem;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="nav-wrap">
-      <div class="brand">The Woodland Spa Sanctuary</div>
-      <nav>
+    <div class="nav">
+      <a class="brand" href="#top">The Woodland Spa Sanctuary</a>
+      <nav aria-label="Primary">
         <a href="#swim-spa">Swim Spa</a>
         <a href="#faqs">Quick FAQs</a>
-        <a href="#local">Local Area</a>
+        <a href="#local-area">Local Area</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- Hero -->
-    <div class="hero">
-      <img src="images/hero.jpg" alt="The Woodland Spa Sanctuary exterior" />
-      <div class="hero-body">
-        <h1>Welcome to The Woodland Spa Sanctuary</h1>
-        <p>
-          Live like a local on your next visit to the Columbus area when you stay at this
-          3-bedroom, 2.5-bath vacation rental in Delaware. Check your Evolve guest app for
-          private entry codes and Wi-Fi.
-        </p>
-        <!-- Replace # with her actual Evolve listing URL -->
-        <a class="btn" href="#" target="_blank" rel="noopener noreferrer">View Listing on Evolve</a>
-      </div>
-    </div>
-
-    <!-- Swim Spa Section -->
-    <section id="swim-spa">
-      <h2>Swim Spa Guide</h2>
-      <div class="card">
-        <span class="tag">Most Asked</span>
-        <img class="feature-img" src="images/swim-spa.jpg" alt="Swim spa location and exterior" />
-        <h3>Where It Is &amp; How to Use It</h3>
-        <ol>
-          <li><strong>Location:</strong> Add brief directions from the main back door or patio.</li>
-          <li><strong>Opening the cover:</strong> Unlatch the side clips and fold the cover back gently.</li>
-          <li><strong>Controls:</strong> Note which button turns on jets, lights, and adjusts temperature.</li>
-          <li><strong>When finished:</strong> Lower jets to standby, replace the cover, and re-latch.</li>
-        </ol>
-
-        <div class="video-placeholder">
-          Video walkthrough coming soon — check back for a quick step-by-step clip.
-        </div>
-
-        <!--
-          WHEN READY: Delete the .video-placeholder div above, uncomment below,
-          and replace VIDEO_ID with your Unlisted YouTube ID.
-        <div class="yt-lite" data-id="VIDEO_ID" role="button" tabindex="0" aria-label="Play swim spa walkthrough video">
-          <img src="https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg" alt="Swim spa video thumbnail" loading="lazy" />
-        </div>
-        -->
-      </div>
+  <main id="top">
+    <section class="card hero">
+      <img src="images/hero.jpg" alt="The Woodland Spa Sanctuary exterior in Delaware, Ohio" />
+      <h1>Welcome to The Woodland Spa Sanctuary</h1>
+      <p class="meta">3 Bedrooms · 2.5 Baths · ~2,700 sq ft · Sleeps up to 12 · Delaware, Ohio · Managed by Evolve</p>
+      <p>
+        Settle into a wooded retreat near Delaware and the northern Columbus corridor. Bookings, calendars,
+        check-in codes, and 24/7 guest support are all handled through Evolve—this page is your quick
+        reference for property features, video walkthroughs, and nearby stops.
+      </p>
+      <a class="btn" href="https://www.airbnb.com/rooms/53718560" target="_blank" rel="noopener noreferrer">
+        View Listing &amp; Book via Evolve
+      </a>
     </section>
 
-    <!-- Other Property FAQs -->
-    <section id="faqs">
-      <h2>Property FAQs</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Thermostat &amp; Climate</h3>
-          <p>Short note on where the thermostat is located and recommended temp ranges.</p>
-        </div>
+    <section class="card" id="swim-spa">
+      <h2>Swim Spa &amp; Property Guide</h2>
+      <div class="grid" style="margin-bottom: 1rem;">
+        <div class="fact"><strong>Check-In / Check-Out</strong>4:00 PM check-in · 10:00 AM check-out (per Evolve booking).</div>
+        <div class="fact"><strong>Sleeping Layout</strong>3 bedrooms + loft sleeping space (verify exact headcount in Evolve).</div>
+        <div class="fact"><strong>Parking &amp; Access</strong>Step-free entry; driveway parking for up to 5 vehicles.</div>
+        <div class="fact"><strong>House Rules</strong>No smoking; no pets; follow posted spa &amp; quiet-hours guidance.</div>
+      </div>
 
-        <div class="card">
-          <h3>Parking &amp; Trash</h3>
-          <p>Where to park vehicles comfortably and what day/where bins go out.</p>
-        </div>
+      <div class="media-box" style="margin-bottom: 1rem;">
+        <img src="images/swim-spa.jpg" alt="Swim spa and wooded setting at The Woodland Spa Sanctuary" />
+      </div>
 
-        <div class="card">
-          <h3>Kitchen &amp; Coffee</h3>
-          <p>Quick note on the coffee maker type, dishwasher, or any kitchen quirks.</p>
+      <!-- Replace YOUTUBE_VIDEO_ID_HERE with your unlisted YouTube ID once filmed -->
+      <div class="video-wrap" data-youtube-id="">
+        <div>
+          <strong>Swim Spa Video Walkthrough (Coming Soon)</strong>
+          <p class="meta" style="color:#c8d1cc;margin:0.4rem 0 0;">
+            Cover replacement planned once weather and schedule align; check your Evolve message for immediate cover/jet instructions.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Local Attractions & Events -->
-    <section id="local">
-      <h2>Local Attractions &amp; Events</h2>
+    <section class="card" id="faqs">
+      <h2>Quick FAQs</h2>
+      <details>
+        <summary>Where do I find Wi-Fi, door codes, and emergency contacts?</summary>
+        <p>All private entry codes, Wi-Fi credentials, and 24/7 support contacts live inside your Evolve reservation details and guest app.</p>
+      </details>
+      <details>
+        <summary>What kitchen and laundry basics are provided?</summary>
+        <p>Expect standard cookware, spices, Keurig coffee maker, slow cooker, linens/towels, starter toiletries, and in-unit washer/dryer.</p>
+      </details>
+      <details>
+        <summary>Are there wildlife and outdoor notes to keep in mind?</summary>
+        <p>Yes—wooded lots around Delaware regularly see deer, squirrels, raccoons, and birds. Keep trash secured and exterior doors latched.</p>
+      </details>
+    </section>
+
+    <section class="card" id="local-area">
+      <h2>Delaware &amp; Central Ohio Highlights</h2>
       <div class="grid">
-        <div class="card">
-          <h3>Food &amp; Coffee</h3>
-          <ul>
-            <li><strong>Spot Name 1</strong> — brief note on what makes it great</li>
-            <li><strong>Spot Name 2</strong> — brief note</li>
-          </ul>
+        <div class="fact">
+          <strong>Parks &amp; Trails</strong>
+          Scioto Township Park &amp; Nature Area (~1.2 mi), Blue Limestone Park (~4.5 mi), Alum Creek State Park (~15 mi), Highbanks Metro Park (~15 mi).
         </div>
-        <div class="card">
-          <h3>Things to Do &amp; Events</h3>
-          <p>Check local Delaware &amp; Central Ohio calendars for current festivals, markets, and live events.</p>
-          <a class="btn" href="#" target="_blank" rel="noopener noreferrer">Town Events Calendar</a>
+        <div class="fact">
+          <strong>Local Food &amp; Drinks</strong>
+          Downtown Delaware spots including Old Dog Ale House, Hamburger Inn, and Ciao Cafe, plus nearby Columbus dining.
+        </div>
+        <div class="fact">
+          <strong>Day Trips</strong>
+          Ohio Wesleyan University (~5 mi), Columbus Zoo &amp; Aquarium (~10–11 mi), Tanger Outlets (~14 mi), Downtown Columbus (~30 mi).
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    For reservations, check-in codes, Wi-Fi passwords, and house rules, please refer to the Evolve guest app.
+    The Woodland Spa Sanctuary · Informational guest hub (no tracking or booking forms). Reservations managed by Evolve.
   </footer>
 
-  <!-- Click-to-load handler for YouTube privacy-enhanced embeds -->
   <script>
-    document.querySelectorAll('.yt-lite').forEach(el => {
-      const loadVideo = () => {
-        const id = el.dataset.id;
-        if (!id || id === 'VIDEO_ID') return;
-        const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        iframe.allowFullscreen = true;
-        el.innerHTML = '';
-        el.appendChild(iframe);
-      };
-      el.addEventListener('click', loadVideo, { once: true });
-      el.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          loadVideo();
-        }
-      }, { once: true });
-    });
+    const wrap = document.querySelector(".video-wrap");
+    const vid = wrap?.dataset.youtubeId?.trim();
+    if (vid) {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}`;
+      iframe.title = "Swim Spa Walkthrough";
+      iframe.loading = "lazy";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      wrap.replaceChildren(iframe);
+    }
   </script>
 </body>
 </html>
