@@ -381,7 +381,7 @@
     .fact strong {
       display: block;
       font-size: 0.78rem;
-      color: var(--muted);
+      color: #8b4528;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin-bottom: 0.25rem;
@@ -923,7 +923,6 @@
             Local Attractions <span aria-hidden="true">▾</span>
           </button>
           <div class="nav-dropmenu" role="menu">
-            <a href="#local-area" data-filter="festivals" role="menuitem">Festivals &amp; Events</a>
             <a href="#local-area" data-filter="attractions" role="menuitem">Nearby Attractions</a>
             <a href="#local-area" data-filter="shopping" role="menuitem">Shopping</a>
             <a href="#local-area" data-filter="parks" role="menuitem">Fresh Air Fun &amp; Parks</a>
@@ -1100,7 +1099,6 @@
       <div class="area-controls">
         <label for="area-select">Browse Category</label>
         <select id="area-select" class="area-select" aria-label="Filter local attractions and businesses by category">
-          <option value="festivals">Festivals &amp; Events</option>
           <option value="attractions">Nearby Attractions</option>
           <option value="shopping">Shopping</option>
           <option value="parks">Fresh Air Fun &amp; Parks</option>
@@ -1109,34 +1107,12 @@
           <option value="coffee">Coffee Shops</option>
           <option value="campus">Campus, Work &amp; Sports / Events</option>
           <option value="downtown">Downtown Columbus &amp; Airport</option>
+          <option value="airports">Local Airports</option>
           <option value="national">National &amp; International Events</option>
           <option value="all">Show All Categories</option>
         </select>
       </div>
-
-      <!-- Festivals & Events -->
-      <div class="area-group hidden" data-category="festivals">
-        <div class="area-group-title">Festivals &amp; Events (within ~30 miles)</div>
-        <div class="cal-widget" id="events-calendar-local">
-          <div class="cal-header">
-            <span class="cal-title" id="cal-month-label-local">Upcoming Local Events</span>
-            <div class="cal-controls">
-              <button type="button" class="cal-btn" id="cal-prev-local" aria-label="Previous month">&larr;</button>
-              <button type="button" class="cal-btn" id="cal-all-local">All</button>
-              <button type="button" class="cal-btn" id="cal-next-local" aria-label="Next month">&rarr;</button>
-            </div>
-          </div>
-          <div class="cal-toolbar">
-            <input type="search" id="cal-search-local" class="cal-search" placeholder="Search events, venues, or dates..." aria-label="Search events" />
-          </div>
-          <div class="cal-list" id="cal-list-local"></div>
-          <p class="cal-note">
-            To update events, edit the <code>LOCAL_EVENTS</code> list in <code>index.html</code> (or connect a public Google Calendar ICS/JSON feed).
-          </p>
-        </div>
-      </div>
-
-      <!-- Nearby Attractions -->
+<!-- Nearby Attractions -->
       <div class="area-group" data-category="attractions">
         <div class="area-group-title">Nearby Attractions</div>
         <div class="place-grid">
@@ -1302,27 +1278,7 @@
         <button type="button" class="cal-btn" id="toggle-reviews" aria-expanded="false">Show All 13 Reviews</button>
       </div>
     </section>
-
-    <section class="card" id="airports">
-      <h2>Local Airports</h2>
-      <p class="meta" style="margin-top:-0.4rem;">Estimated driving distances and times from Delaware, OH.</p>
-      <div class="grid">
-        <div class="fact">
-          <strong>Delaware Municipal Airport (KDLZ / Jim Moore Field)</strong>
-          ~3 mi SW · ~8–12 min drive · <a href="https://www.airnav.com/airport/KDLZ" target="_blank" rel="noopener noreferrer">AirNav / Info</a>
-        </div>
-        <div class="fact">
-          <strong>John Glenn Columbus Int'l (CMH)</strong>
-          ~28–33 mi SE · ~35–50 min drive · <a href="https://flycolumbus.com/" target="_blank" rel="noopener noreferrer">flycolumbus.com</a>
-        </div>
-        <div class="fact">
-          <strong>Rickenbacker Int'l Airport (LCK)</strong>
-          ~38 mi SE · ~55 min drive · <a href="https://www.rome2rio.com/s/Delaware-OH-USA/Columbus-Rickenbacker-Apt-Airport-LCK" target="_blank" rel="noopener noreferrer">Route Info</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="card" id="faqs">
+<section class="card" id="faqs">
       <h2>Quick FAQs</h2>
       <details>
         <summary>Where do I find Wi-Fi, door codes, and support?</summary>
