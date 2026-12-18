@@ -449,12 +449,41 @@
     }
 
 
-    /* Festivals & Events Calendar Widget */
+    /* Full-bleed sunlit sage-ivory Events Calendar band */
+    .cal-bleed-section {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      margin-bottom: 1.35rem;
+      background: linear-gradient(180deg, #98a87e 0%, #a5b48b 100%);
+      border-top: 1px solid #7f9165;
+      border-bottom: 1px solid #7f9165;
+      box-shadow: var(--shadow);
+      border-radius: 0;
+      padding: 1.6rem 1.25rem;
+    }
+    .cal-bleed-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .cal-bleed-section h2 {
+      color: #1e3a8a;
+    }
+    .cal-bleed-section .meta {
+      color: #263122;
+    }
+    .cal-bleed-section .cal-title {
+      color: #1e3a8a;
+    }
+
+        /* Festivals & Events Calendar Widget */
     .cal-widget {
       border: 1px solid #b8c2a6;
       border-radius: 12px;
-      background: var(--surface-soft);
+      background: #fbfaf5;
       padding: 1rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
     .cal-header {
       display: flex;
@@ -473,8 +502,52 @@
     }
     .cal-controls {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.35rem;
+    }
+    .cal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .cal-search {
+      flex: 1 1 200px;
+      min-width: 170px;
+      padding: 0.42rem 0.68rem;
+      border: 1px solid #b8c2a6;
+      border-radius: 0;
+      background: #f4f1e6;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.88rem;
+    }
+    .cal-search:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .cal-scope {
+      padding: 0.42rem 0.65rem;
+      border: 1px solid #b8c2a6;
+      border-radius: 0;
+      background: #f4f1e6;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .cal-tag {
+      display: inline-block;
+      margin-left: 0.4rem;
+      padding: 0.08rem 0.42rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-green);
+      background: var(--surface-soft);
+      border: 1px solid #b8c2a6;
     }
     .cal-btn {
       padding: 0.28rem 0.6rem;
@@ -490,6 +563,60 @@
     .cal-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.25rem;
+      margin-bottom: 0.85rem;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 0.2rem 0;
+    }
+    .cal-day-btn {
+      border: 1px solid #b8c2a6;
+      background: #f4f1e6;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.1rem;
+      cursor: pointer;
+      position: relative;
+      border-radius: 0;
+    }
+    .cal-day-btn.muted {
+      color: #8b968c;
+      background: #ece9dc;
+    }
+    .cal-day-btn.has-event {
+      border-color: var(--brand-green);
+      background: #dce7d8;
+    }
+    .cal-day-btn.today {
+      box-shadow: inset 0 0 0 2px var(--star);
+      font-weight: 700;
+    }
+    .cal-day-btn.selected {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .cal-day-dot {
+      display: block;
+      width: 5px;
+      height: 5px;
+      margin: 2px auto 0;
+      background: var(--brand-green);
+    }
+    .cal-day-btn.selected .cal-day-dot {
+      background: var(--accent-ink);
     }
     .cal-list {
       display: grid;
@@ -719,6 +846,34 @@
       </div>
     </section>
 
+    <section class="cal-bleed-section" id="events-calendar-section">
+      <div class="cal-bleed-inner">
+        <h2>Events Calendar</h2>
+        <p class="meta" style="margin-top:-0.4rem;">Browse 2026–2027 local, regional, and major national/international events by date or keyword.</p>
+        <div class="cal-widget" id="spa-events-calendar">
+        <div class="cal-header">
+          <span class="cal-title" id="spa-cal-month-label">Interactive Events Calendar</span>
+          <div class="cal-controls">
+            <button type="button" class="cal-btn" id="spa-cal-prev" aria-label="Previous month">&larr;</button>
+            <button type="button" class="cal-btn" id="spa-cal-today">Today</button>
+            <button type="button" class="cal-btn" id="spa-cal-all">All</button>
+            <button type="button" class="cal-btn" id="spa-cal-next" aria-label="Next month">&rarr;</button>
+          </div>
+        </div>
+        <div class="cal-toolbar">
+          <input type="search" id="spa-cal-search" class="cal-search" placeholder="Search 2026–2027 events, golf, racing, festivals..." aria-label="Search property and area events" />
+          <select id="spa-cal-scope" class="cal-scope" aria-label="Filter events by scope">
+            <option value="all">All Events</option>
+            <option value="local">Local &amp; Regional</option>
+            <option value="national">National &amp; International</option>
+          </select>
+        </div>
+          <div class="cal-grid" id="spa-cal-grid" aria-label="Month grid"></div>
+          <div class="cal-list" id="spa-cal-list"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="card" id="amenities">
       <h2>Amenities</h2>
       <div class="grid" style="grid-template-columns: 1fr; gap:1rem;">
@@ -766,33 +921,20 @@
     <section class="card" id="gallery">
       <h2>On-Site Original Art Gallery</h2>
       <p class="meta" style="margin-top:-0.4rem;">Original fine art curated throughout the home and outdoor living spaces.</p>
-      <div class="grid">
-        <div class="fact"><strong>The Collection</strong>Original paintings and works on view throughout the property—bringing a gallery atmosphere to your stay.</div>
-        <div class="fact"><strong>Artist Portfolio</strong>Explore more works online at <a href="https://davidasenecal.square.site/the-woodland-spa-sanctuary" target="_blank" rel="noopener noreferrer">davidasenecal.square.site/the-woodland-spa-sanctuary</a>.</div>
+      <div class="fact">
+        <strong>The Collection &amp; Artist Portfolio</strong>
+        Original paintings and works on view throughout the property—bringing a gallery atmosphere to your stay. Explore more works online at <a href="https://davidasenecal.square.site/the-woodland-spa-sanctuary" target="_blank" rel="noopener noreferrer">davidasenecal.square.site/the-woodland-spa-sanctuary</a>.
       </div>
     </section>
 
     <section class="card" id="swim-spa">
       <h2>Swim Spa &amp; Property Guide</h2>
-      <div class="grid" style="margin-bottom: 1rem;">
+
+      <div class="grid">
         <div class="fact"><strong>Check-In / Check-Out</strong>4:00 PM check-in · 10:00 AM check-out (confirm in Evolve app).</div>
         <div class="fact"><strong>Swim Spa Location</strong>Inside the detached 3-car garage.</div>
         <div class="fact"><strong>Access &amp; Codes</strong>Self check-in details and Wi-Fi credentials live in Evolve.</div>
         <div class="fact"><strong>House Rules</strong>No smoking; no pets; reach out via Evolve for property or spa questions.</div>
-      </div>
-
-      <div class="media-box" style="margin-bottom: 1rem;">
-        <img src="images/swim-spa.jpg" alt="Swim spa and wooded setting at The Woodland Spa Sanctuary" />
-      </div>
-
-      <!-- Replace data-youtube-id with your unlisted YouTube ID once filmed -->
-      <div class="video-wrap" data-youtube-id="">
-        <div>
-          <strong>Swim Spa Video Walkthrough (Coming Soon)</strong>
-          <p class="meta" style="color:#c8d1cc;margin:0.4rem 0 0;">
-            Walkthrough video will appear here once uploaded.
-          </p>
-        </div>
       </div>
     </section>
 
@@ -820,16 +962,24 @@
       <!-- Festivals & Events -->
       <div class="area-group hidden" data-category="festivals">
         <div class="area-group-title">Festivals &amp; Events (within ~30 miles)</div>
-        <div class="cal-widget" id="events-calendar">
+        <div class="cal-widget" id="events-calendar-local">
           <div class="cal-header">
-            <span class="cal-title" id="cal-month-label">Upcoming Local Events</span>
+            <span class="cal-title" id="cal-month-label-local">Upcoming Local Events</span>
             <div class="cal-controls">
-              <button type="button" class="cal-btn" id="cal-prev" aria-label="Previous month">&larr;</button>
-              <button type="button" class="cal-btn" id="cal-all">All</button>
-              <button type="button" class="cal-btn" id="cal-next" aria-label="Next month">&rarr;</button>
+              <button type="button" class="cal-btn" id="cal-prev-local" aria-label="Previous month">&larr;</button>
+              <button type="button" class="cal-btn" id="cal-all-local">All</button>
+              <button type="button" class="cal-btn" id="cal-next-local" aria-label="Next month">&rarr;</button>
             </div>
           </div>
-          <div class="cal-list" id="cal-list"></div>
+          <div class="cal-toolbar">
+            <input type="search" id="cal-search-local" class="cal-search" placeholder="Search events, venues, or dates..." aria-label="Search events" />
+            <select id="cal-scope-local" class="cal-scope" aria-label="Filter events by scope">
+              <option value="all">All Scopes</option>
+              <option value="local">Local &amp; Regional</option>
+              <option value="national">National &amp; International</option>
+            </select>
+          </div>
+          <div class="cal-list" id="cal-list-local"></div>
           <p class="cal-note">
             To update events, edit the <code>LOCAL_EVENTS</code> list in <code>index.html</code> (or connect a public Google Calendar ICS/JSON feed).
           </p>
@@ -1122,7 +1272,6 @@
           </div>
         </div>
       </div>
-    </section>
 
       <!-- National & International Events -->
       <div class="area-group hidden" data-category="national">
@@ -1263,16 +1412,6 @@
           </div>
         </div>
       </div>
-        <div class="grid" style="margin-top:0.95rem;">
-          <div class="fact">
-            <strong>Memorial Tournament (2027)</strong>
-            Practice May 31–Jun 2 (from $25; Salute to Service Jun 2; Honoree Ceremony 1:30 PM); rounds Jun 3–6. Off-site parking via Columbus Zoo shuttles, 6th Tee &amp; Ashbaugh lots.
-          </div>
-          <div class="fact">
-            <strong>Little Brown Jug</strong>
-            81st running at Delaware County Fairgrounds with a $1,000,000 purse; major draw for guests staying near Delaware.
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1445,6 +1584,7 @@
         month: 11, // 0 = Jan, 11 = Dec
         day: "18–20",
         year: 2026,
+        scope: "local",
         title: "Christkindlmarkt",
         location: "Dublin, OH (~16 mi)",
         url: "https://visitdublinohio.com/",
@@ -1454,6 +1594,7 @@
         month: 11,
         day: "19",
         year: 2026,
+        scope: "local",
         title: "Downtown Delaware First Friday / Holiday Walk",
         location: "Downtown Delaware (~5 mi)",
         url: "https://www.mainstreetdelaware.com/",
@@ -1463,6 +1604,7 @@
         month: 11,
         day: "26",
         year: 2026,
+        scope: "local",
         title: "Wildlights at Columbus Zoo",
         location: "Powell, OH (~10 mi)",
         url: "https://www.columbuszoo.org/",
@@ -1472,6 +1614,7 @@
         month: 0,
         day: "02",
         year: 2027,
+        scope: "local",
         title: "First Friday in Downtown Delaware",
         location: "Downtown Delaware (~5 mi)",
         url: "https://www.mainstreetdelaware.com/",
@@ -1481,6 +1624,7 @@
         month: 0,
         day: "09–10",
         year: 2027,
+        scope: "local",
         title: "Columbus Winter Events & Conservatory Exhibits",
         location: "Downtown Columbus (~30 mi)",
         url: "https://www.fpconservatory.org/",
@@ -1490,15 +1634,17 @@
         month: 4,
         day: "31–Jun 6",
         year: 2027,
+        scope: "national",
         title: "The Memorial Tournament presented by Workday",
         location: "Muirfield Village, Dublin, OH (~15 mi)",
         url: "https://www.thememorialtournament.com/",
-        desc: "PGA Tour Signature Event ($20M purse). Practice May 31–Jun 2; rounds Jun 3–6; Honoree Ceremony Jun 2 at 1:30 PM."
+        desc: "PGA Tour Signature Event ($20M purse). Practice May 31–Jun 2 (from $25; Salute to Service Jun 2; Honoree Ceremony 1:30 PM); rounds Jun 3–6. Shuttles from Columbus Zoo, 6th Tee & Ashbaugh lots."
       },
       {
         month: 7,
         day: "06–08",
         year: 2027,
+        scope: "local",
         title: "Dublin Irish Festival",
         location: "Coffman Park, Dublin, OH (~16 mi)",
         url: "https://dublinirishfestival.org/",
@@ -1508,15 +1654,17 @@
         month: 8,
         day: "23",
         year: 2027,
+        scope: "national",
         title: "Little Brown Jug (81st Harness Racing Showcase)",
         location: "Delaware County Fairgrounds, OH (~6 mi)",
         url: "https://www.littlebrownjug.com/",
-        desc: "Major national & international harness racing event ($1M purse)."
+        desc: "81st running at Delaware County Fairgrounds ($1,000,000 purse); major draw for guests staying near Delaware."
       },
       {
         month: 2,
         day: "4–7",
         year: 2027,
+        scope: "national",
         title: "Arnold Sports Festival",
         location: "Columbus Convention Ctr & Expo (~25–30 min)",
         url: "https://www.arnoldsports.com/",
@@ -1526,6 +1674,7 @@
         month: 3,
         day: "2–4",
         year: 2027,
+        scope: "national",
         title: "NCAA Women's Final Four",
         location: "Nationwide Arena, Columbus (~30 min)",
         url: "https://ncaa.com/",
@@ -1535,6 +1684,7 @@
         month: 4,
         day: "13–16",
         year: 2027,
+        scope: "national",
         title: "Sonic Temple Art & Music Festival",
         location: "Columbus, OH",
         url: "https://sonictemplefestival.com/",
@@ -1544,6 +1694,7 @@
         month: 4,
         day: "15–16",
         year: 2027,
+        scope: "local",
         title: "Delaware Arts Festival",
         location: "Downtown Delaware, OH (~5 mi)",
         url: "https://www.delawareartsfestival.org/",
@@ -1553,6 +1704,7 @@
         month: 5,
         day: "Early Jun",
         year: 2027,
+        scope: "national",
         title: "Columbus Arts Festival",
         location: "Downtown Columbus Riverfront",
         url: "https://www.columbusartsfestival.org/",
@@ -1562,6 +1714,7 @@
         month: 5,
         day: "Mid Jun",
         year: 2027,
+        scope: "national",
         title: "Origins Game Fair",
         location: "Columbus, OH",
         url: "https://originsgamefair.com/",
@@ -1571,6 +1724,7 @@
         month: 6,
         day: "28–Aug 8",
         year: 2027,
+        scope: "local",
         title: "Ohio State Fair",
         location: "Ohio Expo Center, Columbus",
         url: "https://www.ohiostatefair.com/",
@@ -1580,6 +1734,7 @@
         month: 7,
         day: "Early Aug",
         year: 2027,
+        scope: "national",
         title: "Pelotonia",
         location: "Columbus & Central Ohio",
         url: "https://www.pelotonia.org/",
@@ -1589,6 +1744,7 @@
         month: 8,
         day: "24–Oct 23",
         year: 2027,
+        scope: "national",
         title: "All American Quarter Horse Congress",
         location: "Ohio Expo Center, Columbus",
         url: "https://www.quartercongress.com/",
@@ -1608,19 +1764,30 @@
 
     const calLabel = document.getElementById("cal-month-label");
     const calList = document.getElementById("cal-list");
+    const calSearch = document.getElementById("cal-search");
+    const calScope = document.getElementById("cal-scope");
 
     function renderCalendar() {
       if (!calList || !calLabel) return;
-      const items = calShowAll
-        ? LOCAL_EVENTS
-        : LOCAL_EVENTS.filter((e) => e.month === calMonth && e.year === calYear);
+      const query = (calSearch?.value || "").trim().toLowerCase();
+      const scope = calScope?.value || "all";
 
-      calLabel.textContent = calShowAll
-        ? "Upcoming Local Events (All Dates)"
-        : `${MONTH_NAMES[calMonth]} ${calYear}`;
+      const items = LOCAL_EVENTS.filter((e) => {
+        const monthMatch = calShowAll || query || (e.month === calMonth && e.year === calYear);
+        const scopeMatch = scope === "all" || e.scope === scope;
+        const hay = `${e.title} ${e.location} ${e.desc} ${MONTH_NAMES[e.month]} ${e.day} ${e.year}`.toLowerCase();
+        const searchMatch = !query || hay.includes(query);
+        return monthMatch && scopeMatch && searchMatch;
+      });
+
+      calLabel.textContent = query
+        ? `Search Results (${items.length})`
+        : calShowAll
+          ? "Upcoming Events (All Dates)"
+          : `${MONTH_NAMES[calMonth]} ${calYear}`;
 
       if (!items.length) {
-        calList.innerHTML = `<div class="cal-event"><div class="cal-info"><span class="cal-meta">No events listed for ${MONTH_NAMES[calMonth]} ${calYear} yet. Click <strong>All</strong> to view other upcoming dates.</span></div></div>`;
+        calList.innerHTML = `<div class="cal-event"><div class="cal-info"><span class="cal-meta">No matching events found. Clear your search or click <strong>All</strong>.</span></div></div>`;
         return;
       }
 
@@ -1632,11 +1799,15 @@
           </div>
           <div class="cal-info">
             <a class="cal-name" href="${ev.url}" target="_blank" rel="noopener noreferrer">${ev.title}</a>
+            <span class="cal-tag">${ev.scope === "national" ? "National / Int'l" : "Local"}</span>
             <span class="cal-meta">${ev.location} · ${ev.desc}</span>
           </div>
         </div>
       `).join("");
     }
+
+    calSearch?.addEventListener("input", renderCalendar);
+    calScope?.addEventListener("change", renderCalendar);
 
     document.getElementById("cal-prev")?.addEventListener("click", () => {
       calShowAll = false;
@@ -1672,6 +1843,170 @@
         toggleReviewsBtn.setAttribute("aria-expanded", String(reviewsExpanded));
       }
     }
+
+    // Real-time 7-day month grid + searchable Events Calendar mapped to local & national events
+    const spaGridEl = document.getElementById("spa-cal-grid");
+    const spaListEl = document.getElementById("spa-cal-list");
+    const spaLabelEl = document.getElementById("spa-cal-month-label");
+    const spaSearchEl = document.getElementById("spa-cal-search");
+    const spaScopeEl = document.getElementById("spa-cal-scope");
+
+    const nowReal = new Date();
+    let spaMonth = nowReal.getMonth();
+    let spaYear = nowReal.getFullYear();
+    let spaShowAll = false;
+    let spaSelectedDay = nowReal.getDate();
+
+    function getEventDaysInMonth(ev, month, year) {
+      if (ev.year !== year) return [];
+      const raw = String(ev.day).trim();
+      const rangeMatch = raw.match(/^(\d+)\s*[–-]\s*([A-Za-z]+\s+)?(\d+)$/);
+      if (rangeMatch) {
+        const start = parseInt(rangeMatch[1], 10);
+        const crossMonth = Boolean(rangeMatch[2]);
+        const end = crossMonth ? new Date(year, month + 1, 0).getDate() : parseInt(rangeMatch[3], 10);
+        if (ev.month === month) {
+          const days = [];
+          for (let d = start; d <= end; d++) days.push(d);
+          return days;
+        }
+        if (crossMonth && (ev.month + 1) % 12 === month) {
+          const endNext = parseInt(rangeMatch[3], 10);
+          const days = [];
+          for (let d = 1; d <= endNext; d++) days.push(d);
+          return days;
+        }
+        return [];
+      }
+      const singleMatch = raw.match(/^(\d+)$/);
+      if (singleMatch && ev.month === month) {
+        return [parseInt(singleMatch[1], 10)];
+      }
+      if (ev.month === month && /early/i.test(raw)) return [1, 2, 3, 4, 5, 6, 7];
+      if (ev.month === month && /mid/i.test(raw)) return [12, 13, 14, 15, 16, 17, 18];
+      return [];
+    }
+
+    function renderSpaCalendar() {
+      if (!spaGridEl || !spaListEl || !spaLabelEl) return;
+      const q = (spaSearchEl?.value || "").trim().toLowerCase();
+      const scope = spaScopeEl?.value || "all";
+
+      const dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const firstDay = new Date(spaYear, spaMonth, 1).getDay();
+      const daysInMonth = new Date(spaYear, spaMonth + 1, 0).getDate();
+
+      const dayToEvents = new Map();
+      LOCAL_EVENTS.forEach((ev) => {
+        const matchedDays = getEventDaysInMonth(ev, spaMonth, spaYear);
+        matchedDays.forEach((d) => {
+          if (!dayToEvents.has(d)) dayToEvents.set(d, []);
+          dayToEvents.get(d).push(ev);
+        });
+      });
+
+      const isCurrentRealMonth = spaYear === nowReal.getFullYear() && spaMonth === nowReal.getMonth();
+      const todayDay = nowReal.getDate();
+
+      let gridHtml = dow.map((d) => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < firstDay; i++) {
+        gridHtml += `<div class="cal-day-btn muted" aria-hidden="true">·</div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const hasEv = dayToEvents.has(d);
+        const isToday = isCurrentRealMonth && d === todayDay;
+        const sel = spaSelectedDay === d && !spaShowAll && !q;
+        gridHtml += `<button type="button" class="cal-day-btn${hasEv ? " has-event" : ""}${isToday ? " today" : ""}${sel ? " selected" : ""}" data-day="${d}">${d}${hasEv ? '<span class="cal-day-dot" aria-hidden="true"></span>' : ""}</button>`;
+      }
+      spaGridEl.innerHTML = gridHtml;
+
+      spaGridEl.querySelectorAll(".cal-day-btn[data-day]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const clicked = parseInt(btn.dataset.day, 10);
+          spaSelectedDay = spaSelectedDay === clicked ? null : clicked;
+          spaShowAll = false;
+          renderSpaCalendar();
+        });
+      });
+
+      const items = LOCAL_EVENTS.filter((e) => {
+        const scopeOk = scope === "all" || e.scope === scope;
+        const hay = `${e.title} ${e.location} ${e.desc} ${MONTH_NAMES[e.month]} ${e.day} ${e.year}`.toLowerCase();
+        const searchOk = !q || hay.includes(q);
+        if (!scopeOk || !searchOk) return false;
+        if (q) return true;
+        if (spaShowAll) return true;
+        if (spaSelectedDay !== null) {
+          return getEventDaysInMonth(e, spaMonth, spaYear).includes(spaSelectedDay);
+        }
+        return getEventDaysInMonth(e, spaMonth, spaYear).length > 0;
+      });
+
+      const weekdayName = spaSelectedDay !== null
+        ? dow[new Date(spaYear, spaMonth, spaSelectedDay).getDay()]
+        : "";
+
+      spaLabelEl.textContent = q
+        ? `Matching Events (${items.length})`
+        : spaShowAll
+          ? `All Mapped Events · ${MONTH_NAMES[spaMonth]} ${spaYear}`
+          : spaSelectedDay !== null
+            ? `${weekdayName}, ${MONTH_SHORT[spaMonth]} ${spaSelectedDay}, ${spaYear}`
+            : `${MONTH_NAMES[spaMonth]} ${spaYear}`;
+
+      if (!items.length) {
+        const hint = spaSelectedDay !== null
+          ? `No events mapped to ${weekdayName}, ${MONTH_SHORT[spaMonth]} ${spaSelectedDay}. Click a highlighted date in ${MONTH_NAMES[spaMonth]} or <strong>All</strong>.`
+          : `No events mapped in ${MONTH_NAMES[spaMonth]} ${spaYear}. Use <strong>&rarr;</strong> to step months or click <strong>All</strong>.`;
+        spaListEl.innerHTML = `<div class="cal-event"><div class="cal-info"><span class="cal-meta">${hint}</span></div></div>`;
+        return;
+      }
+
+      spaListEl.innerHTML = items.map((ev) => `
+        <div class="cal-event">
+          <div class="cal-date-badge">
+            <span class="cal-month">${MONTH_SHORT[ev.month]}</span>
+            <span class="cal-day">${ev.day}</span>
+          </div>
+          <div class="cal-info">
+            <a class="cal-name" href="${ev.url}" target="_blank" rel="noopener noreferrer">${ev.title}</a>
+            <span class="cal-tag">${ev.scope === "national" ? "National / Int'l" : "Local"}</span>
+            <span class="cal-meta">${ev.location} · ${ev.desc}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("spa-cal-prev")?.addEventListener("click", () => {
+      spaShowAll = false;
+      spaSelectedDay = null;
+      spaMonth--;
+      if (spaMonth < 0) { spaMonth = 11; spaYear--; }
+      renderSpaCalendar();
+    });
+    document.getElementById("spa-cal-today")?.addEventListener("click", () => {
+      const t = new Date();
+      spaMonth = t.getMonth();
+      spaYear = t.getFullYear();
+      spaSelectedDay = t.getDate();
+      spaShowAll = false;
+      renderSpaCalendar();
+    });
+    document.getElementById("spa-cal-next")?.addEventListener("click", () => {
+      spaShowAll = false;
+      spaSelectedDay = null;
+      spaMonth++;
+      if (spaMonth > 11) { spaMonth = 0; spaYear++; }
+      renderSpaCalendar();
+    });
+    document.getElementById("spa-cal-all")?.addEventListener("click", () => {
+      spaShowAll = true;
+      spaSelectedDay = null;
+      renderSpaCalendar();
+    });
+    spaSearchEl?.addEventListener("input", renderSpaCalendar);
+    spaScopeEl?.addEventListener("change", renderSpaCalendar);
+    renderSpaCalendar();
 
     if (reviewCards.length > INITIAL_REVIEWS && toggleReviewsBtn) {
       syncReviews();
