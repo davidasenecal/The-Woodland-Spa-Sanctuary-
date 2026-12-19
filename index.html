@@ -1263,6 +1263,7 @@
       .notranslate { unicode-bidi: isolate; }
   
     /* Kids 2x2 Woodland & Garden Quiz Game */
+    .kids-game-card[hidden] { display: none !important; }
     .kids-game-card {
       background: #f4f1e6;
       border: 2px solid #72887d;
@@ -2234,7 +2235,7 @@
       </div>
     </section>
 
-<section class="kids-game-card" id="kids-quiz-game" aria-label="Kids Game! 2 by 2 wildlife and garden quiz game">
+<section class="kids-game-card" id="kids-quiz-game" aria-label="Kids Game! 2 by 2 wildlife and garden quiz game" hidden>
       <h2 style="margin:0 0 0.45rem;color:#1f4535;">Kids Game!</h2>
       <div class="kids-game-topbar">
         <p class="meta" style="margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tap any of the 4 square sections to take a quiz.</p>
@@ -2403,7 +2404,15 @@
         localDropdown.classList.remove("open");
         localDropBtn?.setAttribute("aria-expanded", "false");
         if (href === "#kids-quiz-game") {
-          scrollToSectionBelowHeader(document.getElementById("kids-quiz-game"));
+          const gameSection = document.getElementById("kids-quiz-game");
+          if (gameSection) {
+            gameSection.hidden = false;
+            gameSection.classList.add("active-game");
+            if (typeof window.buildKidsQuizRound === "function") {
+              window.buildKidsQuizRound();
+            }
+            scrollToSectionBelowHeader(gameSection);
+          }
           return;
         }
         const filter = link.dataset.filter || "all";
@@ -3554,8 +3563,16 @@
         });
       }
 
+      window.buildKidsQuizRound = buildRound;
       newRoundBtn?.addEventListener("click", buildRound);
-      closeBtn?.addEventListener("click", () => { panel.hidden = true; });
+      closeBtn?.addEventListener("click", () => {
+        panel.hidden = true;
+        const gameSection = document.getElementById("kids-quiz-game");
+        if (gameSection) {
+          gameSection.hidden = true;
+          gameSection.classList.remove("active-game");
+        }
+      });
       buildRound();
     })();
 
