@@ -38,14 +38,21 @@
       overflow-x: clip;
     }
 
+    .top-brand-band {
+      width: 100%;
+      background: #72887d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+    }
     /* Sticky glass header */
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(230, 236, 229, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      z-index: 300;
+      background: rgba(230, 236, 229, 0.98);
       border-bottom: 1px solid rgba(27, 34, 30, 0.14);
       box-shadow: 0 10px 24px rgba(18, 25, 21, 0.24);
       padding-bottom: 0;
@@ -229,7 +236,7 @@
       border-radius: 12px;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
       padding: 0.4rem 0.4rem 0.9rem;
-      z-index: 60;
+      z-index: 500;
       text-align: left;
     }
     html[dir="rtl"] .nav-dropmenu {
@@ -250,7 +257,13 @@
         padding-bottom: 0.55rem;
       }
     }
-    .nav-dropdown.open .nav-dropmenu { display: block; }
+    .nav-dropdown.open .nav-dropmenu {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      transform: translateZ(0);
+    }
     .nav-dropmenu a {
       display: block;
       padding: 0.5rem 0.8rem;
@@ -1761,19 +1774,23 @@
     </div>
   </div>
   <div id="google_translate_element" aria-hidden="true"></div>
-  <!-- Full-width Hero Image at very top -->
-  <div class="hero-image-band" id="top">
+  <!-- Logo banner & bordering botanical dividers above hero image -->
+  <div class="top-brand-band" id="top">
+    <div class="botanical-divider" aria-hidden="true"></div>
+      <a class="brand" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary"><img class="brand-logo" src="logo_header.jpg" alt="The Woodland Spa Sanctuary" /></a>
+      <div class="botanical-divider" aria-hidden="true"></div>
+  </div>
+
+<!-- Full-width Hero Image at very top -->
+  <div class="hero-image-band" id="hero-photo">
     <img class="hero-bg" src="hero.jpg" alt="The Woodland Spa Sanctuary garden view with stone bench, patio seating, and wooded exterior in Delaware, Ohio" onerror="this.closest('.hero-image-band').style.display='none';" />
   </div>
 
   <!-- Navigation & Header underneath hero image -->
   <header>
     <div class="nav">
-      <div class="botanical-divider" aria-hidden="true"></div>
-      <a class="brand" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary"><img class="brand-logo" src="logo_header.jpg" alt="The Woodland Spa Sanctuary" /></a>
-      <div class="botanical-divider" aria-hidden="true"></div>
       <nav aria-label="Primary">
-        <a href="#top">Photos</a>
+        <a href="#hero-photo">Photos</a>
         <a href="#sleeping">Rooms</a>
         <a href="#amenities">Amenities</a>
         <div class="nav-dropdown" id="local-dropdown">
@@ -3010,6 +3027,19 @@
     }
 
     let lastDropdownToggleAt = 0;
+    let suppressNextOutsideClose = false;
+
+    function syncLocalMenuInlineDisplay(isOpen) {
+      const menu = localDropdown?.querySelector(".nav-dropmenu");
+      if (!menu) return;
+      if (isOpen) {
+        menu.style.display = "block";
+        positionNavDropmenu();
+        requestAnimationFrame(positionNavDropmenu);
+      } else {
+        menu.style.display = "";
+      }
+    }
 
     function setLocalDropdownOpen(shouldOpen) {
       if (!localDropdown || !localDropBtn) return;
@@ -3021,10 +3051,7 @@
       }
       localDropdown.classList.toggle("open", shouldOpen);
       localDropBtn.setAttribute("aria-expanded", String(shouldOpen));
-      if (shouldOpen) {
-        positionNavDropmenu();
-        requestAnimationFrame(positionNavDropmenu);
-      }
+      syncLocalMenuInlineDisplay(shouldOpen);
     }
 
     function handleLocalDropdownTrigger(e) {
@@ -3036,13 +3063,15 @@
         }
       }
       const now = Date.now();
-      if (now - lastDropdownToggleAt < 320) return;
+      if (now - lastDropdownToggleAt < 350) return;
       lastDropdownToggleAt = now;
+      suppressNextOutsideClose = true;
+      setTimeout(() => { suppressNextOutsideClose = false; }, 450);
       const isOpen = localDropdown?.classList.contains("open");
       setLocalDropdownOpen(!isOpen);
     }
 
-    localDropBtn?.addEventListener("pointerdown", (e) => {
+    localDropBtn?.addEventListener("pointerup", (e) => {
       if (e.pointerType === "touch" || e.pointerType === "pen") {
         handleLocalDropdownTrigger(e);
       }
@@ -3112,7 +3141,7 @@
     });
 
     function handleOutsideNavClick(e) {
-      if (Date.now() - lastDropdownToggleAt < 350) return;
+      if (suppressNextOutsideClose || Date.now() - lastDropdownToggleAt < 400) return;
       if (localDropdown && !localDropdown.contains(e.target)) {
         setLocalDropdownOpen(false);
       }
