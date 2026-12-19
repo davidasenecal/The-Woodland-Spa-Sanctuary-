@@ -99,7 +99,6 @@
       padding: 0;
       display: block;
       background-color: #72887d;
-      background-image: url("botanical.png");
       background-repeat: repeat-x;
       background-position: center;
       background-size: auto 100%;
@@ -283,19 +282,19 @@
 
     /* Full-width clean Hero image + high-contrast content band underneath */
     .hero-image-band {
-      width: 100%;
+      width: 100% !important;
+      max-width: 100% !important;
       background: #1d2420;
       overflow: hidden;
     }
     .hero-bg {
-      width: 100%;
-      max-width: 100%;
-      height: auto;
-      max-height: clamp(260px, 56vh, 540px);
-      object-fit: contain;
-      object-position: center;
-      display: block;
-      margin: 0 auto;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: clamp(260px, 52vh, 540px) !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      display: block !important;
+      margin: 0 !important;
     }
     .hero-content-wrap {
       width: 100%;
@@ -402,7 +401,6 @@
       padding: 0;
       display: block;
       background-color: #72887d;
-      background-image: url("botanical.png");
       background-repeat: repeat-x;
       background-position: center;
       background-size: auto 100%;
@@ -1109,12 +1107,7 @@
       max-width: 100%;
       overflow: visible;
     }
-    header .botanical-divider {
-      width: 100%;
-      margin: 0;
-    }
-    main .botanical-divider.botanical-band,
-    main .section-divider,
+main .section-divider,
     main .cal-bleed-section {
       width: calc(100% + 2.5rem);
       max-width: none;
@@ -1759,9 +1752,11 @@
         max-height: 200px;
       }
       .hero-bg {
-        height: auto;
-        max-height: clamp(340px, 54vh, 560px);
-        object-fit: contain;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: clamp(340px, 54vh, 560px) !important;
+        object-fit: cover !important;
+        object-position: center !important;
       }
       main,
       .cal-bleed-inner,
@@ -1822,10 +1817,9 @@
     </div>
   </div>
   <div id="google_translate_element" aria-hidden="true"></div>
-  <!-- Logo banner & top botanical divider above hero image -->
+  <!-- Logo banner above hero image -->
   <div class="top-brand-band" id="top">
-    <div class="botanical-divider" aria-hidden="true"></div>
-      <a class="brand" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary"><img class="brand-logo" src="logo_header.jpg?v=20261219" alt="The Woodland Spa Sanctuary" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='logo_header.jpg';}" /></a>
+    <a class="brand" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary"><img class="brand-logo" src="logo_header.jpg" alt="The Woodland Spa Sanctuary" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><span class="brand-fallback" style="display:none;font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.6rem,4.5vw,2.6rem);font-weight:700;color:#fff8cf;padding:1.25rem 1rem;line-height:1.15;text-align:center;">The Woodland Spa Sanctuary</span></a>
   </div>
 
 <!-- Full-width Hero Image at very top -->
@@ -1873,7 +1867,7 @@
   <!-- High-contrast Hero details underneath navigation -->
   <section class="hero-content-wrap">
     <div class="hero-content">
-      <h1>Woodland Retreat &amp; Private Swim Spa<br>In Delaware, Ohio</h1>
+      <h1>Woodland Retreat &amp; Private Swim Spa <br>In Delaware, Ohio</h1>
       <p class="hero-meta">4.72 (118+ reviews) · Sleeps 12 · 3 BR · 2.5 BA</p>
       <p class="hero-desc" style="max-width: 68ch;">
         <span class="hero-desc-inner" style="max-width: 68ch; text-wrap: balance;">A luxurious woodland getaway near Columbus, Ohio with a private swim spa, fire pit, koi pond, peaceful garden setting, and an on-site art gallery.</span>
@@ -1895,7 +1889,6 @@
   </section>
 
   <main>
-    <div class="botanical-divider botanical-band" aria-hidden="true"></div>
     <div class="section-divider" style="margin-top:0;border-top:0;"><h2>Sleeping Arrangements</h2></div>
     <section class="card" id="sleeping">
       <div class="grid">
