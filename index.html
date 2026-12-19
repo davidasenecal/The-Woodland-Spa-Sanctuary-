@@ -823,6 +823,61 @@
       transform: none;
     }
 
+  
+    @media (max-width: 640px) {
+      .below-avail-nav-inner {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 10px;
+      }
+      .below-avail-nav-inner > a,
+      .below-avail-nav-inner .nav-dropbtn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        padding: 9px 8px;
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+      .below-avail-nav-inner .nav-dropdown {
+        width: 100%;
+      }
+      .below-avail-nav-inner .nav-dropmenu {
+        left: 0;
+        right: 0;
+        transform: none;
+        min-width: 0;
+        width: 100%;
+      }
+    }
+
+  
+    .below-avail-nav-inner > a,
+    .below-avail-nav-inner .nav-dropbtn,
+    .cal-btn,
+    .book-now-btn,
+    .below-hero-book-btn,
+    .avail-submit,
+    .lang-switcher-btn {
+      background: #ffffff !important;
+      border-radius: 4px !important;
+    }
+    .book-now-btn,
+    .below-hero-book-btn,
+    .avail-submit {
+      color: var(--green) !important;
+      border: 1px solid var(--green) !important;
+    }
+    @media (max-width: 640px) {
+      .below-avail-nav-inner > a,
+      .below-avail-nav-inner .nav-dropbtn {
+        background: #ffffff !important;
+        border-radius: 4px !important;
+      }
+    }
+
   </style>
 </head>
 <body id="top">
@@ -898,8 +953,8 @@
   <nav class="below-avail-nav" aria-label="Section navigation">
     <div class="below-avail-nav-inner">
       
-        <a href="#sanctuary">The Sanctuary</a>
         <a href="#sleeping">Rooms</a>
+        <a href="#sanctuary">The Sanctuary</a>
         <a href="#amenities">Amenities</a>
         <div class="nav-dropdown" id="local-dropdown">
           <button type="button" class="nav-dropbtn" aria-expanded="false" aria-haspopup="true">
@@ -933,36 +988,11 @@
   </nav>
 
 
-  <section class="sanctuary-showcase" id="sanctuary">
-    <div class="floral-mark" aria-hidden="true"><img class="floral-mark-img" src="./floral_01.jpg" alt="" aria-hidden="true" onerror="this.style.display='none';" /></div>
-    <p class="sanctuary-kicker">An Unrivaled Escape</p>
-    <h2>EXPERIENCE THE SANCTUARY</h2>
-    <div class="showcase-grid">
-      <article class="showcase-card">
-        <img src="hero.jpg" alt="Indoor Swim Spa in a warm cedar room" />
-        <h3>Indoor Swim Spa</h3>
-        <p>Year-round relaxation and hydrotherapy inside the detached 3-car garage.</p>
-      </article>
-      <article class="showcase-card">
-        <img src="hero.jpg" alt="Private Koi Pond surrounded by stone and greenery" />
-        <h3>Private Koi Pond</h3>
-        <p>A serene aquatic garden to reflect, unwind, and connect with nature.</p>
-      </article>
-      <article class="showcase-card">
-        <img src="hero.jpg" alt="Wooded patio with dining and lounge seating" />
-        <h3>Wooded Patio</h3>
-        <p>Expansive outdoor dining, fire pit, and lush tree canopy views.</p>
-      </article>
-    </div>
-  </section>
-
-<main>
-    <div class="botanical-divider botanical-band" aria-hidden="true"></div>
-    <div id="sleeping" style="scroll-margin-top: calc(var(--header-h) + 18px);">
-    <div class="sleeping-editorial-header" aria-label="Sleeping Arrangements">
+  <div id="sleeping" style="scroll-margin-top: calc(var(--header-h) + 18px);">
+    <div class="sleeping-editorial-header" aria-label="Rest & Restore">
       <div class="floral-mark" aria-hidden="true"><img class="floral-mark-img" src="./floral_01.jpg" alt="" aria-hidden="true" onerror="this.style.display='none';" /></div>
       <p class="sanctuary-kicker">An Unrivaled Escape</p>
-      <h2>SLEEPING ARRANGEMENTS</h2>
+      <h2>REST &amp; RESTORE</h2>
     </div>
     <section class="card" id="sleeping-rooms">
       <div class="grid">
@@ -989,6 +1019,33 @@
       </div>
     </section>
     </div>
+
+<main>
+    <section class="sanctuary-showcase" id="sanctuary">
+    <div class="floral-mark" aria-hidden="true"><img class="floral-mark-img" src="./floral_01.jpg" alt="" aria-hidden="true" onerror="this.style.display='none';" /></div>
+    <p class="sanctuary-kicker">An Unrivaled Escape</p>
+    <h2>EXPERIENCE THE SANCTUARY</h2>
+    <div class="showcase-grid">
+      <article class="showcase-card">
+        <img src="hero.jpg" alt="Indoor Swim Spa in a warm cedar room" />
+        <h3>Indoor Swim Spa</h3>
+        <p>Year-round relaxation and hydrotherapy inside the detached 3-car garage.</p>
+      </article>
+      <article class="showcase-card">
+        <img src="hero.jpg" alt="Private Koi Pond surrounded by stone and greenery" />
+        <h3>Private Koi Pond</h3>
+        <p>A serene aquatic garden to reflect, unwind, and connect with nature.</p>
+      </article>
+      <article class="showcase-card">
+        <img src="hero.jpg" alt="Wooded patio with dining and lounge seating" />
+        <h3>Wooded Patio</h3>
+        <p>Expansive outdoor dining, fire pit, and lush tree canopy views.</p>
+      </article>
+    </div>
+  </section>
+
+    <div class="botanical-divider botanical-band" aria-hidden="true"></div>
+    
 
     <section class="cal-bleed-section" id="events-calendar-section">
       <div class="section-divider"><h2>Events Calendar</h2></div>
