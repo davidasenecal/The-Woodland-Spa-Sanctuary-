@@ -1745,6 +1745,45 @@
       width: 100%;
     }
 
+
+    /* Responsive layout tuning for Dell laptops (Inspiron FHD, 1024px–1536px CSS viewports) */
+    @media (min-width: 1024px) {
+      .brand-logo {
+        max-height: 200px;
+      }
+      .hero-bg {
+        height: clamp(320px, 46vh, 480px);
+      }
+      main,
+      .cal-bleed-inner,
+      footer {
+        max-width: 1120px;
+      }
+      .nav-dropmenu {
+        max-width: min(420px, calc(100vw - 2rem));
+      }
+    }
+    @media (min-width: 1280px) {
+      main,
+      .cal-bleed-inner,
+      footer {
+        max-width: 1220px;
+      }
+      .card {
+        padding: 1.85rem 2rem;
+      }
+      .place-grid {
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      }
+    }
+    @media (min-width: 1440px) {
+      main,
+      .cal-bleed-inner,
+      footer {
+        max-width: 1280px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1774,11 +1813,10 @@
     </div>
   </div>
   <div id="google_translate_element" aria-hidden="true"></div>
-  <!-- Logo banner & bordering botanical dividers above hero image -->
+  <!-- Logo banner & top botanical divider above hero image -->
   <div class="top-brand-band" id="top">
     <div class="botanical-divider" aria-hidden="true"></div>
       <a class="brand" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary"><img class="brand-logo" src="logo_header.jpg" alt="The Woodland Spa Sanctuary" /></a>
-      <div class="botanical-divider" aria-hidden="true"></div>
   </div>
 
 <!-- Full-width Hero Image at very top -->
