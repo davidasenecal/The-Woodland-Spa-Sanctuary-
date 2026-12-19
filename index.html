@@ -639,6 +639,66 @@
       }
     }
 
+  
+    .site-header .header-inner {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px clamp(16px, 4vw, 40px);
+    }
+    .site-header .brand-dock {
+      width: 100%;
+      max-width: 960px;
+      justify-content: center;
+      margin: 0 auto;
+    }
+    .site-header .brand-dock img {
+      width: 100%;
+      max-width: 960px;
+      height: auto;
+      max-height: 132px;
+      object-fit: contain;
+    }
+    .site-header .header-actions.below-logo-lang {
+      position: static;
+      transform: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    .site-header .lang-switcher .lang-menu {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+    }
+    .below-hero-book-wrap {
+      max-width: 1080px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .below-hero-book-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 28px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(23, 37, 29, 0.16);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .below-hero-book-btn:hover {
+      background: var(--green-hover);
+      transform: translateY(-1px);
+    }
+
   </style>
 </head>
 <body id="top">
@@ -649,9 +709,7 @@
       <a class="brand-dock" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary">
         <img src="./logo_header.jpg" alt="The Woodland Spa Sanctuary" width="210" height="62" onerror="this.style.opacity='0.35';this.dataset.loadError='1';" />
       </a>
-      
-      <div class="header-actions">
-        <a class="book-now-btn" href="https://evolve.com/vacation-rentals/456643" target="_blank" rel="noopener noreferrer">Book Now</a>
+      <div class="header-actions below-logo-lang">
         <div class="lang-switcher" id="lang-switcher" aria-label="Language selector">
           <button type="button" class="lang-switcher-btn" id="lang-switcher-btn" aria-expanded="false" aria-haspopup="listbox">
             <span class="lang-flag" id="lang-current-flag" aria-hidden="true">🇺🇸</span>
@@ -677,6 +735,8 @@
           </div>
         </div>
       </div>
+      
+      
     </div>
   </header>
 
@@ -687,6 +747,10 @@
       <p class="hero-desc">A private Delaware, Ohio sanctuary featuring an indoor swim spa, koi pond, and wooded patio—just minutes from Columbus.</p>
     </div>
   </section>
+
+  <div class="below-hero-book-wrap">
+    <a class="below-hero-book-btn" href="https://evolve.com/vacation-rentals/456643" target="_blank" rel="noopener noreferrer">Book Now</a>
+  </div>
 
   <div class="availability-wrap">
     <div class="availability-card">
@@ -705,13 +769,15 @@
         <button type="submit" class="avail-submit">Check Availability</button>
       </form>
       <div class="avail-status" id="avail-status">
-        <span>Book &amp; pay directly on:</span>
-        <span class="avail-links">
-          <a href="https://evolve.com/vacation-rentals/456643" target="_blank" rel="noopener noreferrer">Evolve</a> ·
-          <a href="https://airbnb.com/rooms/53718560" target="_blank" rel="noopener noreferrer">Airbnb</a> ·
-          <a href="https://vrbo.com/9636354ha" target="_blank" rel="noopener noreferrer">Vrbo</a> ·
-          <a href="https://booking.com/hotel/us/large-family-home-with-patios-grill-and-fire-pit.en.html" target="_blank" rel="noopener noreferrer">Booking.com</a>
-        </span>
+        <label class="avail-field" style="flex:1 1 280px;max-width:420px;margin:0;">
+          <select id="avail-platform-select" aria-label="Book and pay directly on">
+            <option value="">Book &amp; pay directly on…</option>
+            <option value="https://evolve.com/vacation-rentals/456643">Evolve</option>
+            <option value="https://airbnb.com/rooms/53718560">Airbnb</option>
+            <option value="https://vrbo.com/9636354ha">Vrbo</option>
+            <option value="https://booking.com/hotel/us/large-family-home-with-patios-grill-and-fire-pit.en.html">Booking.com</option>
+          </select>
+        </label>
       </div>
     </div>
   </div>
@@ -4198,5 +4264,30 @@
   
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+<script>
+    (function() {
+      const sel = document.getElementById("avail-platform-select");
+      sel?.addEventListener("change", () => {
+        const href = sel.value;
+        if (!href) return;
+        const isAndroid = /Android/i.test(navigator.userAgent || "");
+        const host = (() => { try { return new URL(href).hostname.toLowerCase(); } catch (_) { return ""; } })();
+        const winName = (isAndroid && /evolve\.com|booking\.com/.test(host)) ? "woodland_booking_ext" : "_blank";
+        let opened = null;
+        try { opened = window.open(href, winName, "noopener,noreferrer"); } catch (_) { opened = null; }
+        if (!opened) {
+          const a = document.createElement("a");
+          a.href = href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+        sel.value = "";
+      });
+    })();
+</script>
 </body>
 </html>
