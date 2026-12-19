@@ -64,9 +64,20 @@
       color: var(--brand-green);
       padding: 0 1.25rem;
     }
+    .botanical-divider {
+      width: 100%;
+      height: 28px;
+      background-color: #e6ece5;
+      background-image: url("botanical_01.png");
+      background-repeat: repeat-x;
+      background-position: center;
+      background-size: auto 100%;
+      border-top: 1px solid rgba(45, 106, 79, 0.22);
+      border-bottom: 1px solid rgba(45, 106, 79, 0.25);
+    }
     nav {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       width: 100%;
       max-width: none;
       margin-top: 0;
@@ -76,6 +87,17 @@
       border-radius: 0;
       box-shadow: none;
       overflow: visible;
+    }
+    nav > a[href="#reviews"] {
+      background: #3b482e;
+      color: #f5e29e;
+      font-size: clamp(0.68rem, 2.15vw, 0.88rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    nav > a[href="#reviews"]:hover {
+      background: #4b5b3a;
+      color: #fff0b8;
     }
     nav > a,
     nav > .nav-dropdown {
@@ -94,20 +116,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.25rem;
-      padding: 0.56rem 0.45rem;
+      gap: 0.18rem;
+      padding: 0.76rem 0.28rem;
       border: 0;
       background: #3b482e;
       color: #f5e29e;
       text-decoration: none;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: clamp(0.72rem, 2.35vw, 0.92rem);
       font-weight: 500;
       line-height: 1.2;
+      letter-spacing: -0.015em;
       white-space: nowrap;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
+
     nav > a:hover,
     .nav-dropbtn:hover,
     .nav-dropdown.open .nav-dropbtn {
@@ -116,12 +140,28 @@
     }
     @media (min-width: 780px) {
       nav {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
+      nav > a[href="#reviews"],
+      nav > :not([href="#reviews"]),
+      nav > .nav-dropdown {
+        grid-column: auto !important;
+      }
+      nav > a[href="#reviews"] {
+        background: #3b482e;
+        color: #f5e29e;
+        font-size: 0.92rem;
+        letter-spacing: -0.01em;
+      }
+      nav > a[href="#reviews"]:hover {
+        background: #4b5b3a;
+        color: #fff0b8;
       }
       nav > a,
       .nav-dropbtn {
-        padding: 0.6rem 0.5rem;
-        font-size: 0.86rem;
+        padding: 0.82rem 0.6rem;
+        font-size: 0.94rem;
+        letter-spacing: normal;
       }
     }
 
@@ -310,15 +350,15 @@
     .booking-dropbtn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.55rem;
       background: var(--accent);
       color: var(--accent-ink);
       border: 0;
-      padding: 0.85rem 1.65rem;
+      padding: 1.05rem 2.05rem;
       border-radius: 999px;
       font-family: inherit;
       font-weight: 600;
-      font-size: 0.96rem;
+      font-size: 1.08rem;
       letter-spacing: 0.01em;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
       cursor: pointer;
@@ -558,6 +598,7 @@
     /* Full-bleed dark forest-olive Events Calendar band */
     .cal-bleed-section {
       position: relative;
+      scroll-margin-top: calc(var(--header-h, 190px) + 16px);
       width: 100vw;
       margin-left: calc(50% - 50vw);
       margin-right: calc(50% - 50vw);
@@ -713,13 +754,13 @@
       border: 1px solid #b8c2a6;
     }
     .cal-btn {
-      padding: 0.28rem 0.6rem;
+      padding: 0.52rem 0.95rem;
       border: 1px solid #b8c2a6;
       border-radius: 0;
       background: #f4f1e6;
       color: var(--ink);
       font: inherit;
-      font-size: 0.82rem;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -932,10 +973,16 @@
       font-size: 0.9rem;
       text-align: center;
     }
+    @media (max-width: 680px) {
+      #reviews .grid { grid-template-columns: 1fr !important; }
+    }
     @media (max-width: 480px) {
       nav > a, .nav-dropbtn {
-        padding: 0.52rem 0.35rem;
-        font-size: 0.82rem;
+        padding: 0.74rem 0.22rem;
+        font-size: 0.71rem;
+      }
+      nav > a[href="#reviews"] {
+        font-size: 0.67rem;
       }
       .hero-bg { height: 260px; }
       .hero-content { padding: 1.65rem 1.15rem 1.9rem; }
@@ -958,13 +1005,12 @@
     <div class="nav">
       <a class="brand" href="#top">The Woodland Spa Sanctuary</a>
       <nav aria-label="Primary">
-        <a href="#reviews">5-Star Reviews</a>
+        <a href="#top">Photos</a>
+        <a href="#sleeping">Rooms</a>
         <a href="#amenities">Amenities</a>
-        <a href="#gallery">Art Gallery</a>
-        <a href="#faqs">FAQs</a>
         <div class="nav-dropdown" id="local-dropdown">
           <button type="button" class="nav-dropbtn" aria-expanded="false" aria-haspopup="true">
-            Local Attractions <span aria-hidden="true">▾</span>
+            Attractions <span aria-hidden="true">▾</span>
           </button>
           <div class="nav-dropmenu" role="menu">
             <a href="#local-area" data-filter="attractions" role="menuitem">Nearby Attractions</a>
@@ -980,8 +1026,12 @@
             <a href="#local-area" data-filter="all" role="menuitem">Show All Places</a>
           </div>
         </div>
-        <a href="#sleeping">Rooms</a>
+        <a href="#events-calendar-section">Events</a>
+        <a href="#gallery">Art Gallery</a>
+        <a href="#reviews">Five Star Reviews</a>
+        <a href="#faqs">FAQs</a>
       </nav>
+      <div class="botanical-divider" aria-hidden="true"></div>
     </div>
   </header>
 
@@ -1554,7 +1604,7 @@
 <div class="section-divider"><h2>Guest Reviews</h2></div>
     <section class="card" id="reviews">
       <p class="meta" style="margin-top:-0.4rem;">118+ guest reviews across platforms · Verified 5-star highlights from Evolve &amp; Vrbo stays.</p>
-      <div class="grid">
+      <div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
         <article class="review">
           <div class="review-head"><span>Stephanie</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
           <div class="review-sub">Stayed Dec 2025 · via Vrbo</div>
@@ -1591,51 +1641,9 @@
           <p style="margin:0;">Wonderful home, exactly as listed. Great communication with property owner. Would stay here again.</p>
           <div class="reply"><strong>Management Response:</strong> Thank you Nicole for your positive feedback! Hope to see you again in the future!</div>
         </article>
-        <article class="review">
-          <div class="review-head"><span>Laura</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
-          <div class="review-title">Fabulous Girls Weekend</div>
-          <div class="review-sub">Stayed Feb 2025 · via Vrbo</div>
-          <p style="margin:0;">The house was perfect for a weekend getaway for 4 girlfriends. The kitchen was well appointed and the bedrooms were perfect and beds very comfortable. The swim spa was divine. We will definitely come back.</p>
-        </article>
-        <article class="review">
-          <div class="review-head"><span>LESTER</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
-          <div class="review-title">Wedding weekend Delaware</div>
-          <div class="review-sub">Stayed Jan 2025 · via Vrbo</div>
-          <p style="margin:0;">The house was great location for our needs. Communication with the host was very easy and the response was timely and friendly. We will definitely use this property if we return to the area.</p>
-        </article>
-        <article class="review">
-          <div class="review-head"><span>Allison</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
-          <div class="review-title">Fantastic stay that offers the best of rural and urban in Cbus</div>
-          <div class="review-sub">Stayed Dec 2024 · via Vrbo</div>
-          <p style="margin:0;">I cannot say enough about how amazing our stay was. Romina (and the management company) were helpful and made everything so wonderful. Romina found out we were traveling with my children, including one who is still of the age for Santa, and left christmas decorations up which just helped nail the vibe I was hoping for while visiting my hometown. This is the first time I've stayed in a VRBO where everything was 100% accurate to the listing and pictures. I will absolutely be staying again if available the next time we come up.</p>
-        </article>
-        <article class="review">
-          <div class="review-head"><span>Rachel</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
-          <div class="review-title">Nice House</div>
-          <div class="review-sub">Stayed Aug 2024 · via Vrbo</div>
-          <p style="margin:0;">The house is very spacious and nice, beautiful nature surrounding the property. The hot tub was a great bonus!</p>
-        </article>
-        <article class="review">
-          <div class="review-head"><span>Tina</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
-          <div class="review-title">Zoo trip</div>
-          <div class="review-sub">Stayed Aug 2024 · via Vrbo</div>
-          <p style="margin:0;">Had an amazing time.</p>
-        </article>
-        <article class="review">
-          <div class="review-head"><span>Lisa</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
-          <div class="review-title">Colorful and Artistic</div>
-          <div class="review-sub">Stayed Feb 2024 · via Vrbo</div>
-          <p style="margin:0;">The home and outdoor living areas were adorned with art and was beautiful in every way. The bathrooms were luxurious! The swimming hot tub was perfect for relaxation. We had a wonderful weekend there and look forward to a return trip.</p>
-        </article>
-        <article class="review">
-          <div class="review-head"><span>Tia</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
-          <div class="review-title">Beautiful house! Very nice host! Best rental I've been in, especially the hot tub!!!!!</div>
-          <div class="review-sub">Stayed Jan 2022</div>
-          <p style="margin:0;">Don't think twice just book it!</p>
-        </article>
       </div>
       <div style="margin-top:1rem;text-align:center;">
-        <button type="button" class="cal-btn" id="toggle-reviews" aria-expanded="false">Show All 13 Reviews</button>
+        <button type="button" class="cal-btn" id="toggle-reviews" aria-expanded="false">Show All 6 Reviews</button>
       </div>
     </section>
 <div class="section-divider"><h2>Quick FAQs</h2></div>
@@ -2049,7 +2057,7 @@
     // Show first 4 reviews by default to keep mobile scrolling light
     const reviewCards = Array.from(document.querySelectorAll("#reviews .review"));
     const toggleReviewsBtn = document.getElementById("toggle-reviews");
-    const INITIAL_REVIEWS = 4;
+    const INITIAL_REVIEWS = 6;
     let reviewsExpanded = false;
 
     function syncReviews() {
