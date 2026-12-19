@@ -699,6 +699,30 @@
       transform: translateY(-1px);
     }
 
+  
+    .below-avail-nav-inner .nav-lang-slot {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .below-avail-nav-inner .lang-switcher-btn {
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .below-avail-nav-inner .lang-switcher-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
   </style>
 </head>
 <body id="top">
@@ -709,32 +733,7 @@
       <a class="brand-dock" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary">
         <img src="./logo_header.jpg" alt="The Woodland Spa Sanctuary" width="210" height="62" onerror="this.style.opacity='0.35';this.dataset.loadError='1';" />
       </a>
-      <div class="header-actions below-logo-lang">
-        <div class="lang-switcher" id="lang-switcher" aria-label="Language selector">
-          <button type="button" class="lang-switcher-btn" id="lang-switcher-btn" aria-expanded="false" aria-haspopup="listbox">
-            <span class="lang-flag" id="lang-current-flag" aria-hidden="true">🇺🇸</span>
-            <span id="lang-current-label">EN</span>
-            <span aria-hidden="true">▾</span>
-          </button>
-          <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Choose language">
-            <button type="button" class="lang-option active" data-lang="en" data-flag="🇺🇸" data-short="EN" role="option"><span class="lang-flag">🇺🇸</span><span>English</span></button>
-            <button type="button" class="lang-option" data-lang="es" data-flag="🇲🇽" data-short="ES" role="option"><span class="lang-flag">🇲🇽</span><span>Español (MX)</span></button>
-            <button type="button" class="lang-option" data-lang="fr" data-flag="🇫🇷" data-short="FR" role="option"><span class="lang-flag">🇫🇷</span><span>Français</span></button>
-            <button type="button" class="lang-option" data-lang="de" data-flag="🇩🇪" data-short="DE" role="option"><span class="lang-flag">🇩🇪</span><span>Deutsch</span></button>
-            <button type="button" class="lang-option" data-lang="it" data-flag="🇮🇹" data-short="IT" role="option"><span class="lang-flag">🇮🇹</span><span>Italiano</span></button>
-            <button type="button" class="lang-option" data-lang="pt" data-flag="🇧🇷" data-short="PT" role="option"><span class="lang-flag">🇧🇷</span><span>Português</span></button>
-            <button type="button" class="lang-option" data-lang="zh-CN" data-flag="🇨🇳" data-short="中文" role="option"><span class="lang-flag">🇨🇳</span><span>中文</span></button>
-            <button type="button" class="lang-option" data-lang="ja" data-flag="🇯🇵" data-short="日本語" role="option"><span class="lang-flag">🇯🇵</span><span>日本語</span></button>
-            <button type="button" class="lang-option" data-lang="uk" data-flag="🇺🇦" data-short="UK" role="option"><span class="lang-flag">🇺🇦</span><span>Українська</span></button>
-            <button type="button" class="lang-option" data-lang="hi" data-flag="🇮🇳" data-short="HI" role="option"><span class="lang-flag">🇮🇳</span><span>हिन्दी</span></button>
-            <button type="button" class="lang-option" data-lang="bn" data-flag="🇮🇳" data-short="BN" role="option"><span class="lang-flag">🇮🇳</span><span>বাংলা</span></button>
-            <button type="button" class="lang-option" data-lang="ko" data-flag="🇰🇷" data-short="KO" role="option"><span class="lang-flag">🇰🇷</span><span>한국어</span></button>
-            <button type="button" class="lang-option" data-lang="ar" data-flag="🇸🇦" data-short="AR" role="option"><span class="lang-flag">🇸🇦</span><span>العربية</span></button>
-            <button type="button" class="lang-option" data-lang="tl" data-flag="🇵🇭" data-short="TL" role="option"><span class="lang-flag">🇵🇭</span><span>Tagalog</span></button>
-            <button type="button" class="lang-option" data-lang="vi" data-flag="🇻🇳" data-short="VI" role="option"><span class="lang-flag">🇻🇳</span><span>Tiếng Việt</span></button>
           </div>
-        </div>
-      </div>
       
       
     </div>
@@ -768,10 +767,11 @@
         </label>
         <button type="submit" class="avail-submit">Check Availability</button>
       </form>
-      <div class="avail-status" id="avail-status">
-        <label class="avail-field" style="flex:1 1 280px;max-width:420px;margin:0;">
-          <select id="avail-platform-select" aria-label="Book and pay directly on">
-            <option value="">Book &amp; pay directly on…</option>
+      <div class="avail-status" id="avail-status" hidden style="display:none;">
+        <span id="avail-summary"></span>
+        <label class="avail-field" id="avail-platform-wrap" style="flex:1 1 280px;max-width:420px;margin:0;">
+          <select id="avail-platform-select" aria-label="Choose booking platform">
+            <option value="">Choose a booking platform…</option>
             <option value="https://evolve.com/vacation-rentals/456643">Evolve</option>
             <option value="https://airbnb.com/rooms/53718560">Airbnb</option>
             <option value="https://vrbo.com/9636354ha">Vrbo</option>
@@ -813,6 +813,30 @@
         <a href="#gallery">Art Gallery</a>
         <a href="#reviews">Reviews</a>
         <a href="#faqs">FAQs</a>
+        <div class="nav-lang-slot"><div class="lang-switcher" id="lang-switcher" aria-label="Language selector">
+          <button type="button" class="lang-switcher-btn" id="lang-switcher-btn" aria-expanded="false" aria-haspopup="listbox">
+            <span class="lang-flag" id="lang-current-flag" aria-hidden="true">🇺🇸</span>
+            <span id="lang-current-label">EN</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Choose language">
+            <button type="button" class="lang-option active" data-lang="en" data-flag="🇺🇸" data-short="EN" role="option"><span class="lang-flag">🇺🇸</span><span>English</span></button>
+            <button type="button" class="lang-option" data-lang="es" data-flag="🇲🇽" data-short="ES" role="option"><span class="lang-flag">🇲🇽</span><span>Español (MX)</span></button>
+            <button type="button" class="lang-option" data-lang="fr" data-flag="🇫🇷" data-short="FR" role="option"><span class="lang-flag">🇫🇷</span><span>Français</span></button>
+            <button type="button" class="lang-option" data-lang="de" data-flag="🇩🇪" data-short="DE" role="option"><span class="lang-flag">🇩🇪</span><span>Deutsch</span></button>
+            <button type="button" class="lang-option" data-lang="it" data-flag="🇮🇹" data-short="IT" role="option"><span class="lang-flag">🇮🇹</span><span>Italiano</span></button>
+            <button type="button" class="lang-option" data-lang="pt" data-flag="🇧🇷" data-short="PT" role="option"><span class="lang-flag">🇧🇷</span><span>Português</span></button>
+            <button type="button" class="lang-option" data-lang="zh-CN" data-flag="🇨🇳" data-short="中文" role="option"><span class="lang-flag">🇨🇳</span><span>中文</span></button>
+            <button type="button" class="lang-option" data-lang="ja" data-flag="🇯🇵" data-short="日本語" role="option"><span class="lang-flag">🇯🇵</span><span>日本語</span></button>
+            <button type="button" class="lang-option" data-lang="uk" data-flag="🇺🇦" data-short="UK" role="option"><span class="lang-flag">🇺🇦</span><span>Українська</span></button>
+            <button type="button" class="lang-option" data-lang="hi" data-flag="🇮🇳" data-short="HI" role="option"><span class="lang-flag">🇮🇳</span><span>हिन्दी</span></button>
+            <button type="button" class="lang-option" data-lang="bn" data-flag="🇮🇳" data-short="BN" role="option"><span class="lang-flag">🇮🇳</span><span>বাংলা</span></button>
+            <button type="button" class="lang-option" data-lang="ko" data-flag="🇰🇷" data-short="KO" role="option"><span class="lang-flag">🇰🇷</span><span>한국어</span></button>
+            <button type="button" class="lang-option" data-lang="ar" data-flag="🇸🇦" data-short="AR" role="option"><span class="lang-flag">🇸🇦</span><span>العربية</span></button>
+            <button type="button" class="lang-option" data-lang="tl" data-flag="🇵🇭" data-short="TL" role="option"><span class="lang-flag">🇵🇭</span><span>Tagalog</span></button>
+            <button type="button" class="lang-option" data-lang="vi" data-flag="🇻🇳" data-short="VI" role="option"><span class="lang-flag">🇻🇳</span><span>Tiếng Việt</span></button>
+          </div>
+        </div></div>
       
     </div>
   </nav>
@@ -1957,16 +1981,38 @@
     (function() {
       const form = document.getElementById("avail-form");
       const status = document.getElementById("avail-status");
+      const summary = document.getElementById("avail-summary");
+      const select = document.getElementById("avail-platform-select");
+
       form?.addEventListener("submit", (e) => {
         e.preventDefault();
         const ci = document.getElementById("avail-checkin")?.value;
         const co = document.getElementById("avail-checkout")?.value;
         const g = document.getElementById("avail-guests")?.value || "Guests";
+        if (!status) return;
+
         if (ci && co && co <= ci) {
-          status.innerHTML = `<span style="color:#8b4528;font-weight:600;">Check-out must be after check-in.</span>`;
+          status.hidden = false;
+          status.style.display = "flex";
+          if (summary) {
+            summary.innerHTML = `<span style="color:#8b4528;font-weight:600;">Check-out must be after check-in.</span>`;
+          }
+          if (select) {
+            select.value = "";
+            select.parentElement.style.display = "none";
+          }
           return;
         }
-        status.innerHTML = `<span>Dates selected: <strong>${ci || "TBD"} → ${co || "TBD"}</strong> (${g}).</span> <span class="avail-links"><a href="https://www.evolve.com/vacation-rentals/456643" target="_blank" rel="noopener noreferrer">Open Evolve Calendar →</a></span>`;
+
+        if (summary) {
+          summary.innerHTML = `<span>Dates selected: <strong>${ci || "TBD"} → ${co || "TBD"}</strong> (${g}). Choose where to book:</span>`;
+        }
+        if (select) {
+          select.value = "";
+          select.parentElement.style.display = "flex";
+        }
+        status.hidden = false;
+        status.style.display = "flex";
       });
     })();
 
