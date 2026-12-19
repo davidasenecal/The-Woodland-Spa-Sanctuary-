@@ -4310,28 +4310,54 @@
   
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+
 <script>
     (function() {
       const sel = document.getElementById("avail-platform-select");
-      sel?.addEventListener("change", () => {
-        const href = sel.value;
-        if (!href) return;
-        const isAndroid = /Android/i.test(navigator.userAgent || "");
-        const host = (() => { try { return new URL(href).hostname.toLowerCase(); } catch (_) { return ""; } })();
-        const winName = (isAndroid && /evolve\.com|booking\.com/.test(host)) ? "woodland_booking_ext" : "_blank";
-        let opened = null;
-        try { opened = window.open(href, winName, "noopener,noreferrer"); } catch (_) { opened = null; }
-        if (!opened) {
+      const status = document.getElementById("avail-status");
+      if (!sel) return;
+
+      let fallbackLink = document.getElementById("avail-direct-link");
+      if (!fallbackLink && status) {
+        fallbackLink = document.createElement("a");
+        fallbackLink.id = "avail-direct-link";
+        fallbackLink.target = "_blank";
+        fallbackLink.rel = "noopener noreferrer";
+        fallbackLink.style.cssText = "display:none;color:var(--green);font-weight:700;text-decoration:underline;";
+        status.appendChild(fallbackLink);
+      }
+
+      function openInNewWindow(href, label) {
+        let win = null;
+        try {
+          win = window.open(href, "_blank", "noopener,noreferrer");
+        } catch (_) {
+          win = null;
+        }
+        if (!win) {
           const a = document.createElement("a");
           a.href = href;
           a.target = "_blank";
           a.rel = "noopener noreferrer";
-          a.style.display = "none";
+          a.style.position = "fixed";
+          a.style.left = "-9999px";
           document.body.appendChild(a);
-          a.click();
-          a.remove();
+          a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+          setTimeout(() => a.remove(), 250);
         }
-        sel.value = "";
+        if (fallbackLink) {
+          fallbackLink.href = href;
+          fallbackLink.textContent = `Open ${label} in new window →`;
+          fallbackLink.style.display = "inline-flex";
+        }
+      }
+
+      sel.addEventListener("change", () => {
+        const href = sel.value;
+        if (!href) return;
+        const label = sel.options[sel.selectedIndex]?.textContent?.trim() || "booking site";
+        openInNewWindow(href, label);
+        setTimeout(() => { sel.value = ""; }, 120);
       });
     })();
 </script>
