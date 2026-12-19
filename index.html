@@ -1400,13 +1400,17 @@
       text-align: left;
       padding: 0.65rem 0.85rem;
       border-radius: 10px;
-      border: 1px solid #b8c2a6;
+      border: 2px solid #1b221e;
       background: #f4f1e6;
       color: var(--ink);
       font: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       cursor: pointer;
+      box-shadow: 2px 2px 0 #1b221e;
     }
     .kids-quiz-opt:hover { border-color: #1f4535; background: #e8efe5; }
     .kids-quiz-opt.correct { background: #d6ead9; border-color: #1f4535; color: #173428; }
@@ -2233,7 +2237,7 @@
 <section class="kids-game-card" id="kids-quiz-game" aria-label="Kids Game! 2 by 2 wildlife and garden quiz game">
       <h2 style="margin:0 0 0.45rem;color:#1f4535;">Kids Game!</h2>
       <div class="kids-game-topbar">
-        <p class="meta" style="margin:0;">Ages 7–12 · Tap any of the 4 square sections to take a quiz and learn what lives &amp; grows around the sanctuary.</p>
+        <p class="meta" style="margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tap any of the 4 square sections to take a quiz.</p>
         <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
           <span class="kids-game-score" id="kids-score-badge">Score: 0 / 4</span>
           <button type="button" class="cal-btn" id="kids-new-round">New Round</button>
@@ -2244,7 +2248,7 @@
 
       <div class="kids-quiz-panel" id="kids-quiz-panel" hidden>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-          <strong id="kids-quiz-topic" style="color:#1f4535;font-size:1rem;"></strong>
+          <strong id="kids-quiz-topic" style="color:#1f4535;font-size:0.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></strong>
           <button type="button" class="cal-btn" id="kids-quiz-close" style="padding:0.28rem 0.65rem;font-size:0.82rem;">Close</button>
         </div>
         <p id="kids-quiz-question" style="margin:0.55rem 0 0;font-weight:600;"></p>
@@ -3181,7 +3185,7 @@
       if (!board || !panel) return;
 
       const SVG_ART = {
-        hawk: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Realistic comic hawk">
+        hawk: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic comic hawk">
           <defs>
             <linearGradient id="skyHawk" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#dce8e2"/>
@@ -3212,7 +3216,7 @@
           <path d="M112 184 L106 204 M126 184 L132 204" stroke="#e8b241" stroke-width="4.5" stroke-linecap="round"/>
           <path d="M106 204 L96 212 M106 204 L108 214 M132 204 L124 214 M132 204 L142 212" stroke="#1b221e" stroke-width="3" stroke-linecap="round"/>
         </svg>`,
-        deer: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Realistic comic doe and fawn">
+        deer: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic comic doe and fawn">
           <defs>
             <linearGradient id="coatDoe" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#c9935b"/>
@@ -3239,7 +3243,7 @@
           <circle cx="40" cy="158" r="14" fill="#cf9c68" stroke="#1b221e" stroke-width="2.6"/>
           <circle cx="35" cy="156" r="2.5" fill="#1b221e"/>
         </svg>`,
-        plants: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Banana leaves, rose, and pink and blue hydrangeas">
+        plants: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Banana leaves, rose, and pink and blue hydrangeas">
           <rect x="0" y="0" width="240" height="240" fill="#eef4ee"/>
           <path d="M0 204 Q120 192 240 206 L240 240 L0 240 Z" fill="#89a88a" stroke="#1b221e" stroke-width="2.5"/>
           <!-- Banana plant leaf -->
@@ -3264,7 +3268,7 @@
           <path d="M150 94 Q166 74 182 94 Q174 114 166 114 Q158 114 150 94 Z" fill="#f0899f" stroke="#1b221e" stroke-width="2"/>
           <path d="M158 94 Q166 84 174 94" fill="none" stroke="#1b221e" stroke-width="2"/>
         </svg>`,
-        koi: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Realistic comic koi fish in pond">
+        koi: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic comic koi fish in pond">
           <defs>
             <linearGradient id="pondWater" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#c6dedd"/>
@@ -3283,7 +3287,7 @@
           <!-- Lily pad -->
           <path d="M168 48 A26 26 0 1 0 194 64 L172 56 Z" fill="#4f8564" stroke="#1b221e" stroke-width="2.4"/>
         </svg>`,
-        woodland: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Realistic comic raccoon, opossum, and red-headed woodpecker">
+        woodland: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic comic raccoon, opossum, and red-headed woodpecker">
           <rect x="0" y="0" width="240" height="240" fill="#ece6d6"/>
           <path d="M0 190 Q120 176 240 192 L240 240 L0 240 Z" fill="#95ad92" stroke="#1b221e" stroke-width="2.5"/>
           <!-- Tree trunk with red-headed woodpecker -->
@@ -3313,7 +3317,7 @@
             art: SVG_ART.hawk,
             q: "How do hawks usually spot small prey from high up in the trees?",
             opts: [
-              "Sharp eyesight and diving from a perch",
+              "Sharp eyes & swooping",
               "By barking like dogs",
               "By hiding underground all day"
             ],
@@ -3327,7 +3331,7 @@
             art: SVG_ART.hawk,
             q: "What helps hawks ride warm air currents without flapping constantly?",
             opts: [
-              "Wide wings and tail feathers for steering",
+              "Broad wings & tail",
               "Flippers on their back",
               "Carrying balloons"
             ],
@@ -3343,7 +3347,7 @@
             art: SVG_ART.deer,
             q: "Why do young fawns have white spots on their coats?",
             opts: [
-              "Spots blend with dappled sunlight on the forest floor",
+              "Sun-dappled forest camo",
               "Spots glow in the dark like flashlights",
               "Spots help them swim like whales"
             ],
@@ -3357,7 +3361,7 @@
             art: SVG_ART.deer,
             q: "When are deer most often spotted around the yard?",
             opts: [
-              "Early morning and around dusk",
+              "Dawn & dusk",
               "Only at midnight with sirens",
               "Inside the microwave"
             ],
@@ -3373,7 +3377,7 @@
             art: SVG_ART.plants,
             q: "What can change bigleaf hydrangea blooms between pink and blue?",
             opts: [
-              "Soil acidity (pH) and aluminum availability",
+              "Soil pH & aluminum",
               "Painting the leaves with crayons",
               "Turning on the porch light"
             ],
@@ -3385,7 +3389,7 @@
             title: "Garden Survivors",
             subtitle: "Tropical leaves & blooms",
             art: SVG_ART.plants,
-            q: "Which plant in the garden has huge paddle-like leaves that can tear in strong wind?",
+            q: "Which plant has huge paddle leaves?",
             opts: [
               "Banana plant",
               "Cactus needle",
@@ -3403,7 +3407,7 @@
             art: SVG_ART.koi,
             q: "How do koi fish survive freezing Ohio winters in a pond?",
             opts: [
-              "They slow down in deeper, unfrozen water and eat very little",
+              "Slow down in deep water",
               "They grow legs and walk to Florida",
               "They turn into ice cubes until spring"
             ],
@@ -3466,9 +3470,10 @@
       function renderBoard() {
         board.innerHTML = currentRound.map((item, idx) => {
           const isSolved = solvedIds.has(item.id);
+          const label = `Quiz #${idx + 1}`;
           return `
-            <button type="button" class="kids-quad-btn${isSolved ? " solved" : ""}" data-idx="${idx}" aria-label="${item.title} quiz">
-              <span class="kids-quad-badge">${isSolved ? "✓ Done" : "Quiz"}</span>
+            <button type="button" class="kids-quad-btn${isSolved ? " solved" : ""}" data-idx="${idx}" aria-label="${label}: ${item.title}">
+              <span class="kids-quad-badge">${isSolved ? `✓ ${label}` : label}</span>
               <span class="kids-quad-art">${item.art}</span>
               <span class="kids-quad-title"><span class="notranslate">${item.title}</span></span>
               <span class="kids-quad-sub">${item.subtitle}</span>
@@ -3485,7 +3490,7 @@
         const item = currentRound[idx];
         if (!item) return;
         panel.hidden = false;
-        topicEl.innerHTML = `<span class="notranslate">${item.title}</span> — ${item.subtitle}`;
+        topicEl.innerHTML = `Quiz #${idx + 1} · <span class="notranslate">${item.title}</span>`;
         questionEl.textContent = item.q;
         factEl.hidden = true;
         factEl.textContent = "";
