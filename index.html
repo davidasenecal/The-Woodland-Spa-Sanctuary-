@@ -976,118 +976,7 @@
     }
 
   
-    /* Horizontal Row Button Menu & Attractions Dropdown (styled to new editorial design) */
-    .below-avail-nav {
-      max-width: 1120px;
-      margin: 14px auto 0;
-      padding: 0 20px;
-      position: relative;
-      z-index: 420;
-    }
-    .below-avail-nav-inner {
-      display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      align-items: stretch;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 8px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(23, 37, 29, 0.07);
-      overflow-x: auto;
-      overflow-y: visible;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .below-avail-nav-inner::-webkit-scrollbar { display: none; }
-    .below-avail-nav-inner .nav-dropdown {
-      position: relative;
-      display: flex;
-      flex: 0 0 auto;
-    }
-    .below-avail-nav-inner .nav-pill {
-      appearance: none;
-      -webkit-appearance: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      flex: 1 0 auto;
-      min-height: 42px;
-      padding: 8px 13px;
-      background: var(--paper) !important;
-      color: var(--green) !important;
-      border: 1px solid var(--border) !important;
-      border-radius: 8px !important;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .below-avail-nav-inner .nav-pill:hover,
-    .below-avail-nav-inner .nav-pill:focus-visible,
-    .below-avail-nav-inner .nav-dropdown.open .nav-dropbtn {
-      background: var(--green) !important;
-      color: #ffffff !important;
-      border-color: var(--green) !important;
-    }
-    .below-avail-nav-inner .nav-dropmenu {
-      display: none;
-      position: fixed;
-      top: calc(var(--header-h) + 8px);
-      left: 50%;
-      transform: translateX(-50%);
-      -webkit-transform: translateX(-50%);
-      width: min(92vw, 340px);
-      max-height: min(65vh, 480px);
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 18px 42px rgba(23, 37, 29, 0.22);
-      padding: 6px;
-      z-index: 2000;
-      text-align: left;
-    }
-    .below-avail-nav-inner .nav-dropdown.open .nav-dropmenu {
-      display: block;
-    }
-    .below-avail-nav-inner .nav-dropmenu a {
-      display: block;
-      padding: 9px 12px;
-      border-radius: 8px;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
-    }
-    .below-avail-nav-inner .nav-dropmenu a:hover,
-    .below-avail-nav-inner .nav-dropmenu a:focus-visible {
-      background: var(--surface);
-      color: var(--green);
-      font-weight: 600;
-    }
-    @media (max-width: 780px) {
-      .below-avail-nav-inner {
-        flex-wrap: wrap;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        padding: 10px;
-      }
-      .below-avail-nav-inner .nav-dropdown {
-        width: 100%;
-      }
-      .below-avail-nav-inner .nav-pill {
-        width: 100%;
-      }
-    }
+    
 
   </style>
 </head>
@@ -1161,41 +1050,6 @@
     </div>
   </div>
   </div>
-  <nav class="below-avail-nav" aria-label="Section navigation">
-    <div class="below-avail-nav-inner" role="menubar" aria-label="Primary sections">
-      <a class="nav-pill" href="#sleeping" role="menuitem">Rooms</a>
-      <a class="nav-pill" href="#sanctuary" role="menuitem">The Sanctuary</a>
-      <a class="nav-pill" href="#amenities" role="menuitem">Amenities</a>
-      <div class="nav-dropdown" id="local-dropdown">
-        <button type="button" class="nav-pill nav-dropbtn" id="attractions-menu-btn" aria-expanded="false" aria-haspopup="true" aria-controls="attractions-dropmenu">
-          Attractions <span aria-hidden="true">▾</span>
-        </button>
-        <div class="nav-dropmenu" id="attractions-dropmenu" role="menu" hidden>
-          <a href="#local-area" data-filter="attractions" role="menuitem">Nearby Attractions</a>
-          <a href="#local-area" data-filter="shopping" role="menuitem">Shopping</a>
-          <a href="#local-area" data-filter="wineries" role="menuitem">Wineries</a>
-          <a href="#local-area" data-filter="parks" role="menuitem">Fresh Air Fun &amp; Parks</a>
-          <a href="#local-area" data-filter="bars" role="menuitem">Bars &amp; Live Music</a>
-          <a href="#local-area" data-filter="food" role="menuitem">Restaurants &amp; Food</a>
-          <a href="#local-area" data-filter="coffee" role="menuitem">Coffee Shops</a>
-          <a href="#local-area" data-filter="bakery" role="menuitem">Bakery</a>
-          <a href="#local-area" data-filter="campus" role="menuitem">Campus, Work &amp; Sports</a>
-          <a href="#local-area" data-filter="downtown" role="menuitem">Downtown Columbus</a>
-          <a href="#local-area" data-filter="airports" role="menuitem">Local Airports</a>
-          <a href="#local-area" data-filter="national" role="menuitem">Ohio Events</a>
-          <a href="#local-area" data-filter="all" role="menuitem">Show All Places</a>
-          <a href="#kids-quiz-game" role="menuitem">Nature Quiz</a>
-          <a href="#history-section" role="menuitem">History</a>
-        </div>
-      </div>
-      <a class="nav-pill" href="#events-calendar-section" role="menuitem">Events</a>
-      <a class="nav-pill" href="#gallery" role="menuitem">Art Gallery</a>
-      <a class="nav-pill" href="#reviews" role="menuitem">Reviews</a>
-      <a class="nav-pill" href="#faqs" role="menuitem">FAQs</a>
-    </div>
-  </nav>
-
-
   <div id="sleeping" style="scroll-margin-top: calc(var(--header-h) + 18px);">
     <div class="sleeping-editorial-header" aria-label="Rest & Restore">
       <div class="floral-mark" aria-hidden="true"><img class="floral-mark-img" src="./floral_01.jpg" alt="" aria-hidden="true" onerror="this.style.display='none';" /></div>
@@ -3978,63 +3832,7 @@
         });
       });
     })();
-
-
-  
-
-
-    document.querySelector(".below-avail-nav")?.addEventListener("click", (e) => {
-      const dropLink = e.target.closest("#attractions-dropmenu a[href^=\"#\"]");
-      if (dropLink) {
-        e.preventDefault();
-        const href = dropLink.getAttribute("href") || "";
-        setAttractionsOpen(false);
-        if (href === "#kids-quiz-game") {
-          const hist = document.getElementById("history-section");
-          if (hist) hist.hidden = true;
-          const gameSection = document.getElementById("kids-quiz-game");
-          if (gameSection) {
-            gameSection.hidden = false;
-            gameSection.classList.add("active-game");
-            if (typeof window.buildKidsQuizRound === "function") window.buildKidsQuizRound();
-            scrollToSectionBelowHeader(gameSection);
-          }
-          return;
-        }
-        if (href === "#history-section") {
-          hideKidsGame();
-          const hist = document.getElementById("history-section");
-          if (hist) {
-            hist.hidden = false;
-            scrollToSectionBelowHeader(hist);
-          }
-          return;
-        }
-        hideKidsGame();
-        const hist = document.getElementById("history-section");
-        if (hist) hist.hidden = true;
-        applyAreaFilter(dropLink.dataset.filter || "all");
-        scrollToSectionBelowHeader(document.getElementById("local-area"));
-        return;
-      }
-
-      const pillLink = e.target.closest("a.nav-pill[href^=\"#\"]");
-      if (pillLink) {
-        const hash = pillLink.getAttribute("href");
-        if (!hash || hash === "#") return;
-        const target = document.querySelector(HEADER_TO_HEADING[hash] || hash);
-        if (!target) return;
-        e.preventDefault();
-        setAttractionsOpen(false);
-        hideKidsGame();
-        const hist = document.getElementById("history-section");
-        if (hist) hist.hidden = true;
-        scrollToSectionBelowHeader(target);
-        try { history.replaceState(null, "", hash); } catch (_) {}
-      }
-    });
-
-    (function initExactAnchorScroll() {
+(function initExactAnchorScroll() {
       const navLinks = document.querySelectorAll('.below-avail-nav a[href^="#"], .nav-dropmenu a[href^="#"]');
       const HEADER_TO_HEADING = {
         '#sleeping': '#sleeping .sleeping-editorial-header',
