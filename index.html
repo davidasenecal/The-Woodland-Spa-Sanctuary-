@@ -787,6 +787,33 @@
       scroll-margin-top: calc(var(--header-h) + 18px);
     }
 
+  
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+    }
+    .site-header .header-lang-dock {
+      position: absolute;
+      right: clamp(12px, 2.5vw, 28px);
+      bottom: 8px;
+      z-index: 620;
+    }
+    .site-header .header-lang-dock .lang-switcher-btn {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 10px rgba(23, 37, 29, 0.08);
+    }
+    .site-header .header-lang-dock .lang-menu {
+      top: calc(100% + 6px);
+      right: 0;
+      left: auto;
+      transform: none;
+    }
+
   </style>
 </head>
 <body id="top">
@@ -801,7 +828,34 @@
       
       
     </div>
-  </header>
+  
+      <div class="header-lang-dock">
+        <div class="lang-switcher" id="lang-switcher" aria-label="Language selector">
+          <button type="button" class="lang-switcher-btn" id="lang-switcher-btn" aria-expanded="false" aria-haspopup="listbox">
+            <span class="lang-flag" id="lang-current-flag" aria-hidden="true">🇺🇸</span>
+            <span id="lang-current-label">EN</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Choose language">
+            <button type="button" class="lang-option active" data-lang="en" data-flag="🇺🇸" data-short="EN" role="option"><span class="lang-flag">🇺🇸</span><span>English</span></button>
+            <button type="button" class="lang-option" data-lang="es" data-flag="🇲🇽" data-short="ES" role="option"><span class="lang-flag">🇲🇽</span><span>Español (MX)</span></button>
+            <button type="button" class="lang-option" data-lang="fr" data-flag="🇫🇷" data-short="FR" role="option"><span class="lang-flag">🇫🇷</span><span>Français</span></button>
+            <button type="button" class="lang-option" data-lang="de" data-flag="🇩🇪" data-short="DE" role="option"><span class="lang-flag">🇩🇪</span><span>Deutsch</span></button>
+            <button type="button" class="lang-option" data-lang="it" data-flag="🇮🇹" data-short="IT" role="option"><span class="lang-flag">🇮🇹</span><span>Italiano</span></button>
+            <button type="button" class="lang-option" data-lang="pt" data-flag="🇧🇷" data-short="PT" role="option"><span class="lang-flag">🇧🇷</span><span>Português</span></button>
+            <button type="button" class="lang-option" data-lang="zh-CN" data-flag="🇨🇳" data-short="中文" role="option"><span class="lang-flag">🇨🇳</span><span>中文</span></button>
+            <button type="button" class="lang-option" data-lang="ja" data-flag="🇯🇵" data-short="日本語" role="option"><span class="lang-flag">🇯🇵</span><span>日本語</span></button>
+            <button type="button" class="lang-option" data-lang="uk" data-flag="🇺🇦" data-short="UK" role="option"><span class="lang-flag">🇺🇦</span><span>Українська</span></button>
+            <button type="button" class="lang-option" data-lang="hi" data-flag="🇮🇳" data-short="HI" role="option"><span class="lang-flag">🇮🇳</span><span>हिन्दी</span></button>
+            <button type="button" class="lang-option" data-lang="bn" data-flag="🇮🇳" data-short="BN" role="option"><span class="lang-flag">🇮🇳</span><span>বাংলা</span></button>
+            <button type="button" class="lang-option" data-lang="ko" data-flag="🇰🇷" data-short="KO" role="option"><span class="lang-flag">🇰🇷</span><span>한국어</span></button>
+            <button type="button" class="lang-option" data-lang="ar" data-flag="🇸🇦" data-short="AR" role="option"><span class="lang-flag">🇸🇦</span><span>العربية</span></button>
+            <button type="button" class="lang-option" data-lang="tl" data-flag="🇵🇭" data-short="TL" role="option"><span class="lang-flag">🇵🇭</span><span>Tagalog</span></button>
+            <button type="button" class="lang-option" data-lang="vi" data-flag="🇻🇳" data-short="VI" role="option"><span class="lang-flag">🇻🇳</span><span>Tiếng Việt</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
 
   <section class="hero" id="hero-photo" aria-label="The Woodland Spa Sanctuary exterior">
     <div class="hero-content">
@@ -864,30 +918,7 @@
         <a href="#gallery">Art Gallery</a>
         <a href="#reviews">Reviews</a>
         <a href="#faqs">FAQs</a>
-        <div class="nav-lang-slot"><div class="lang-switcher" id="lang-switcher" aria-label="Language selector">
-          <button type="button" class="lang-switcher-btn" id="lang-switcher-btn" aria-expanded="false" aria-haspopup="listbox">
-            <span class="lang-flag" id="lang-current-flag" aria-hidden="true">🇺🇸</span>
-            <span id="lang-current-label">EN</span>
-            <span aria-hidden="true">▾</span>
-          </button>
-          <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Choose language">
-            <button type="button" class="lang-option active" data-lang="en" data-flag="🇺🇸" data-short="EN" role="option"><span class="lang-flag">🇺🇸</span><span>English</span></button>
-            <button type="button" class="lang-option" data-lang="es" data-flag="🇲🇽" data-short="ES" role="option"><span class="lang-flag">🇲🇽</span><span>Español (MX)</span></button>
-            <button type="button" class="lang-option" data-lang="fr" data-flag="🇫🇷" data-short="FR" role="option"><span class="lang-flag">🇫🇷</span><span>Français</span></button>
-            <button type="button" class="lang-option" data-lang="de" data-flag="🇩🇪" data-short="DE" role="option"><span class="lang-flag">🇩🇪</span><span>Deutsch</span></button>
-            <button type="button" class="lang-option" data-lang="it" data-flag="🇮🇹" data-short="IT" role="option"><span class="lang-flag">🇮🇹</span><span>Italiano</span></button>
-            <button type="button" class="lang-option" data-lang="pt" data-flag="🇧🇷" data-short="PT" role="option"><span class="lang-flag">🇧🇷</span><span>Português</span></button>
-            <button type="button" class="lang-option" data-lang="zh-CN" data-flag="🇨🇳" data-short="中文" role="option"><span class="lang-flag">🇨🇳</span><span>中文</span></button>
-            <button type="button" class="lang-option" data-lang="ja" data-flag="🇯🇵" data-short="日本語" role="option"><span class="lang-flag">🇯🇵</span><span>日本語</span></button>
-            <button type="button" class="lang-option" data-lang="uk" data-flag="🇺🇦" data-short="UK" role="option"><span class="lang-flag">🇺🇦</span><span>Українська</span></button>
-            <button type="button" class="lang-option" data-lang="hi" data-flag="🇮🇳" data-short="HI" role="option"><span class="lang-flag">🇮🇳</span><span>हिन्दी</span></button>
-            <button type="button" class="lang-option" data-lang="bn" data-flag="🇮🇳" data-short="BN" role="option"><span class="lang-flag">🇮🇳</span><span>বাংলা</span></button>
-            <button type="button" class="lang-option" data-lang="ko" data-flag="🇰🇷" data-short="KO" role="option"><span class="lang-flag">🇰🇷</span><span>한국어</span></button>
-            <button type="button" class="lang-option" data-lang="ar" data-flag="🇸🇦" data-short="AR" role="option"><span class="lang-flag">🇸🇦</span><span>العربية</span></button>
-            <button type="button" class="lang-option" data-lang="tl" data-flag="🇵🇭" data-short="TL" role="option"><span class="lang-flag">🇵🇭</span><span>Tagalog</span></button>
-            <button type="button" class="lang-option" data-lang="vi" data-flag="🇻🇳" data-short="VI" role="option"><span class="lang-flag">🇻🇳</span><span>Tiếng Việt</span></button>
-          </div>
-        </div></div>
+        
       
     </div>
   </nav>
