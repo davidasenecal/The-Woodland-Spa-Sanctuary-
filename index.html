@@ -22,7 +22,7 @@
       --shadow: 0 12px 34px rgba(27, 34, 30, 0.06);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -32,6 +32,7 @@
       color: var(--ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
     /* Sticky glass header */
@@ -322,15 +323,15 @@
       margin-left: calc(50% - 50vw);
       margin-right: calc(50% - 50vw);
       height: 68px;
-      margin-top: -1.4rem;
-      margin-bottom: -1.25rem;
+      padding: 0;
+      margin-top: -1.75rem;
+      margin-bottom: -2rem;
       background-color: #72887d;
       background-image: url("botanical.png");
       background-repeat: repeat-x;
       background-position: center;
-      background-size: auto 100%;
-      border-top: 1px solid rgba(242, 214, 128, 0.22);
-      border-bottom: 1px solid rgba(242, 214, 128, 0.22);
+      background-size: cover;
+      border: 0;
       position: relative;
       z-index: 2;
     }
@@ -1018,6 +1019,24 @@
       .place-grid { grid-template-columns: 1fr; }
       .area-controls { flex-direction: column; align-items: stretch; }
     }
+  
+    /* Prevent iOS Safari 100vw scrollbar/overflow right-side bar */
+    html, body, header, .hero-image-band, .hero-content-wrap, .hero-cta-panel,
+    .section-divider, .cal-bleed-section, .botanical-divider, .botanical-divider.botanical-band {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hero-cta-panel, .section-divider, .botanical-divider.botanical-band {
+      width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+    }
+    .cal-bleed-section {
+      width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
   </style>
 </head>
 <body>
@@ -1088,7 +1107,7 @@
 
   <main>
     <div class="botanical-divider botanical-band" aria-hidden="true"></div>
-    <div class="section-divider"><h2>Sleeping Arrangements</h2></div>
+    <div class="section-divider" style="margin-top:2rem;border-top:0;"><h2>Sleeping Arrangements</h2></div>
     <section class="card" id="sleeping">
       <div class="grid">
         <div class="fact" style="text-align:center;">
@@ -1219,7 +1238,7 @@
       <p class="meta" style="margin-top:-0.4rem; margin-bottom:0.85rem;">Approximate driving distances from 2241 Klondike Road, Delaware, OH 43015.</p>
 
       <div class="area-controls">
-        <label for="area-select">Browse Category</label>
+        <label for="area-select">Use the drop-down list below to browse categories</label>
         <select id="area-select" class="area-select" aria-label="Filter local attractions and businesses by category">
           <option value="attractions">Nearby Attractions</option>
           <option value="shopping">Shopping</option>
