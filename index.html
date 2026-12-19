@@ -40,12 +40,15 @@
 
     .top-brand-band {
       width: 100%;
+      min-height: 72px;
       background: #72887d;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       line-height: 0;
+      position: relative;
+      z-index: 20;
     }
     /* Sticky glass header */
     header {
@@ -81,7 +84,7 @@
     }
     .brand-logo {
       display: block;
-      width: 100%;
+      width: auto;
       max-width: 100%;
       height: auto;
       max-height: 240px;
@@ -285,10 +288,13 @@
     }
     .hero-bg {
       width: 100%;
-      height: clamp(260px, 52vh, 520px);
-      object-fit: cover;
+      max-width: 100%;
+      height: auto;
+      max-height: clamp(260px, 56vh, 540px);
+      object-fit: contain;
       object-position: center;
       display: block;
+      margin: 0 auto;
     }
     .hero-content-wrap {
       width: 100%;
@@ -1752,7 +1758,9 @@
         max-height: 200px;
       }
       .hero-bg {
-        height: clamp(320px, 46vh, 480px);
+        height: auto;
+        max-height: clamp(340px, 54vh, 560px);
+        object-fit: contain;
       }
       main,
       .cal-bleed-inner,
@@ -1816,7 +1824,7 @@
   <!-- Logo banner & top botanical divider above hero image -->
   <div class="top-brand-band" id="top">
     <div class="botanical-divider" aria-hidden="true"></div>
-      <a class="brand" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary"><img class="brand-logo" src="logo_header.jpg" alt="The Woodland Spa Sanctuary" /></a>
+      <a class="brand" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary"><img class="brand-logo" src="./logo_header.jpg" alt="The Woodland Spa Sanctuary" width="1200" height="240" onerror="this.style.opacity='0.35';this.dataset.loadError='1';" /></a>
   </div>
 
 <!-- Full-width Hero Image at very top -->
