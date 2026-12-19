@@ -777,11 +777,22 @@
       transform-origin: center center;
     }
     @media (min-width: 900px) {
-      .site-header .brand-dock img {
-        width: min(56vw, 720px);
+      .site-header .brand-dock {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
         height: 100%;
-        object-fit: cover;
-        transform: scale(1.05);
+      }
+      .site-header .brand-dock img {
+        width: min(53vw, 684px);
+        max-width: 100%;
+        height: auto;
+        max-height: 100%;
+        object-fit: contain;
+        object-position: center center;
+        margin: auto;
+        transform: scale(1.0);
         transform-origin: center center;
       }
     }
