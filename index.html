@@ -1356,6 +1356,7 @@
       align-items: center;
       justify-content: center;
     }
+    .kids-quad-art img,
     .kids-quad-art svg {
       width: 100%;
       height: 100%;
@@ -1652,26 +1653,7 @@
 
         <div class="section-divider"><h2>Location Details &amp; Distances</h2></div>
     <section class="card" id="local-area">
-      <p class="meta" style="margin-top:-0.4rem; margin-bottom:0.85rem;">Approximate driving distances from 2241 Klondike Road, Delaware, OH 43015.</p>
-
-      <div class="area-controls">
-        <label for="area-select">Use the drop-down list below to browse categories</label>
-        <select id="area-select" class="area-select" aria-label="Filter local attractions and businesses by category">
-          <option value="attractions">Nearby Attractions</option>
-          <option value="shopping">Shopping</option>
-          <option value="parks">Fresh Air Fun &amp; Parks</option>
-          <option value="bars">Bars (Brews) &amp; Live Music</option>
-          <option value="food">Restaurants &amp; Food</option>
-          <option value="coffee">Coffee Shops</option>
-          <option value="campus">Campus, Work &amp; Sports / Events</option>
-          <option value="downtown">Downtown Columbus</option>
-          <option value="airports">Local Airports</option>
-          <option value="national">Ohio Events</option>
-          <option value="all">Show All Categories</option>
-        </select>
-      </div>
-
-      <!-- Nearby Attractions -->
+            <!-- Nearby Attractions -->
       <div class="area-group" data-category="attractions">
         <div class="area-group-title">Nearby Attractions</div>
         <div class="place-grid">
@@ -1824,6 +1806,25 @@
           </div>
           <p class="craving-status" id="craving-status">Showing all 20 food spots in category order. Type a craving above to sort by best match.</p>
         </div>
+
+<p class="meta" style="margin-top:-0.4rem; margin-bottom:0.85rem;">Approximate driving distances from 2241 Klondike Road, Delaware, OH 43015.</p>
+
+      <div class="area-controls">
+        <label for="area-select">Use the drop-down list below to browse categories</label>
+        <select id="area-select" class="area-select" aria-label="Filter local attractions and businesses by category">
+          <option value="attractions">Nearby Attractions</option>
+          <option value="shopping">Shopping</option>
+          <option value="parks">Fresh Air Fun &amp; Parks</option>
+          <option value="bars">Bars (Brews) &amp; Live Music</option>
+          <option value="food">Restaurants &amp; Food</option>
+          <option value="coffee">Coffee Shops</option>
+          <option value="campus">Campus, Work &amp; Sports / Events</option>
+          <option value="downtown">Downtown Columbus</option>
+          <option value="airports">Local Airports</option>
+          <option value="national">Ohio Events</option>
+          <option value="all">Show All Categories</option>
+        </select>
+      </div>
         <div class="place-grid" id="food-grid">
           <div class="place-card" translate="no">
             <div class="place-thumb">🍕</div>
@@ -3194,159 +3195,11 @@
       if (!board || !panel) return;
 
       const SVG_ART = {
-        hawk: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic red-tailed hawk illustration">
-          <defs>
-            <linearGradient id="hawkSkyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#c9dcd4"/>
-              <stop offset="65%" stop-color="#e5ede6"/>
-              <stop offset="100%" stop-color="#f6f3e8"/>
-            </linearGradient>
-            <linearGradient id="hawkPlumage" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#8b5a34"/>
-              <stop offset="55%" stop-color="#613c21"/>
-              <stop offset="100%" stop-color="#3c2413"/>
-            </linearGradient>
-            <pattern id="hawkHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-              <line x1="0" y1="0" x2="0" y2="6" stroke="#1b221e" stroke-width="0.9" opacity="0.28"/>
-            </pattern>
-          </defs>
-          <rect x="0" y="0" width="240" height="240" fill="url(#hawkSkyGrad)"/>
-          <!-- Distant wooded ridge & fine-line clouds -->
-          <path d="M0 165 Q36 142 74 156 T152 148 T240 158 L240 240 L0 240 Z" fill="#b7cab9" stroke="#1b221e" stroke-width="1.5"/>
-          <path d="M0 192 Q58 176 118 188 T240 184 L240 240 L0 240 Z" fill="#8ea993" stroke="#1b221e" stroke-width="1.8"/>
-          <!-- Weathered branch perch -->
-          <path d="M12 234 Q46 184 82 152 L106 160 Q74 196 46 240 Z" fill="#6f533a" stroke="#1b221e" stroke-width="2.4"/>
-          <path d="M24 226 Q52 186 78 160 M40 228 Q64 194 88 168" fill="none" stroke="#1b221e" stroke-width="1.2" opacity="0.6"/>
-          <!-- Outspread realistic wing -->
-          <path d="M114 86 Q152 44 218 68 Q228 96 206 118 Q218 134 194 148 Q198 164 170 170 Q144 160 120 132 Z" fill="url(#hawkPlumage)" stroke="#1b221e" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M114 86 Q152 44 218 68 Q228 96 206 118 Q218 134 194 148 Q198 164 170 170 Q144 160 120 132 Z" fill="url(#hawkHatch)"/>
-          <path d="M124 88 Q166 64 212 80 M132 102 Q170 86 206 104 M134 116 Q166 112 194 134 M130 128 Q158 134 178 156" fill="none" stroke="#1b221e" stroke-width="1.4"/>
-          <!-- Tail feathers -->
-          <path d="M132 158 L168 206 L146 212 L118 174 Z" fill="#9c422a" stroke="#1b221e" stroke-width="2.2"/>
-          <!-- Sculpted torso & chest barring -->
-          <path d="M84 82 Q114 68 138 98 Q152 140 138 178 L104 180 Q82 142 84 82 Z" fill="#f3ecdc" stroke="#1b221e" stroke-width="2.4"/>
-          <path d="M96 118 Q118 114 136 118 M97 131 Q119 127 138 131 M99 144 Q120 140 140 144 M102 157 Q122 154 139 158 M104 169 Q122 167 137 170" fill="none" stroke="#6c492d" stroke-width="1.8" stroke-linecap="round"/>
-          <!-- Head & raptor beak -->
-          <path d="M74 68 Q92 44 116 56 Q126 70 118 92 L82 94 Z" fill="#7c502e" stroke="#1b221e" stroke-width="2.4"/>
-          <path d="M76 66 L50 76 L58 86 L74 82 Q82 94 72 102 L86 92 Z" fill="#dfa534" stroke="#1b221e" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M62 79 L78 80" stroke="#1b221e" stroke-width="1.5"/>
-          <circle cx="95" cy="70" r="5.6" fill="#f6cf42" stroke="#1b221e" stroke-width="1.5"/>
-          <circle cx="95.5" cy="70" r="2.8" fill="#1b221e"/>
-          <circle cx="94" cy="68.5" r="1.1" fill="#fff"/>
-          <!-- Talons -->
-          <path d="M110 179 L102 198 M126 179 L134 198" stroke="#dfa534" stroke-width="4" stroke-linecap="round"/>
-          <path d="M102 198 L91 206 M102 198 L104 209 M102 198 L113 207 M134 198 L124 208 M134 198 L138 210 M134 198 L146 205" fill="none" stroke="#1b221e" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>`,
-        deer: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic doe and fawn in woodland meadow">
-          <defs>
-            <linearGradient id="meadowGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#dfeae2"/>
-              <stop offset="100%" stop-color="#f5f1e6"/>
-            </linearGradient>
-            <linearGradient id="doeFur" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#c38d58"/>
-              <stop offset="70%" stop-color="#9b693c"/>
-              <stop offset="100%" stop-color="#744b28"/>
-            </linearGradient>
-          </defs>
-          <rect x="0" y="0" width="240" height="240" fill="url(#meadowGrad)"/>
-          <!-- Soft distant treeline & meadow grasses -->
-          <path d="M0 156 Q28 134 56 148 Q88 126 124 146 Q168 124 210 144 L240 138 L240 240 L0 240 Z" fill="#bfd0be" stroke="#1b221e" stroke-width="1.4"/>
-          <path d="M0 176 Q120 162 240 178 L240 240 L0 240 Z" fill="#95ae92" stroke="#1b221e" stroke-width="1.8"/>
-          <path d="M16 236 L20 198 M28 238 L33 204 M206 238 L212 200 M222 238 L229 208" fill="none" stroke="#4f6c4d" stroke-width="1.6" stroke-linecap="round"/>
-          <!-- Mother Doe -->
-          <path d="M110 124 Q162 96 206 126 Q218 150 202 174 L132 176 Z" fill="url(#doeFur)" stroke="#1b221e" stroke-width="2.4"/>
-          <path d="M132 166 Q168 176 198 166" fill="none" stroke="#e9dec9" stroke-width="4" opacity="0.65"/>
-          <path d="M138 172 L131 218 M154 174 L152 220 M184 172 L192 219 M198 166 L210 214" stroke="#6c4728" stroke-width="7.2" stroke-linecap="round"/>
-          <path d="M138 172 L131 218 M154 174 L152 220 M184 172 L192 219 M198 166 L210 214" stroke="#1b221e" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M124 130 L103 74 L126 70 L143 122 Z" fill="url(#doeFur)" stroke="#1b221e" stroke-width="2.4"/>
-          <path d="M114 86 L122 118 M122 84 L130 116" fill="none" stroke="#1b221e" stroke-width="1.2" opacity="0.55"/>
-          <ellipse cx="107" cy="64" rx="19" ry="12" transform="rotate(-16 107 64)" fill="#b47e4a" stroke="#1b221e" stroke-width="2.2"/>
-          <ellipse cx="127" cy="57" rx="16" ry="7" transform="rotate(-28 127 57)" fill="#946338" stroke="#1b221e" stroke-width="1.8"/>
-          <circle cx="102" cy="62" r="3.2" fill="#1b221e"/><circle cx="101" cy="61" r="1.1" fill="#fff"/>
-          <circle cx="91" cy="69" r="2.2" fill="#2b211a"/>
-          <!-- Fawn with realistic dapple spots -->
-          <path d="M32 178 Q66 152 104 168 Q116 186 100 204 L42 204 Z" fill="#cb9762" stroke="#1b221e" stroke-width="2.2"/>
-          <g fill="#fff6d6" stroke="#8a5a32" stroke-width="0.6">
-            <ellipse cx="56" cy="176" rx="4" ry="2.8"/><ellipse cx="69" cy="173" rx="4.2" ry="3"/><ellipse cx="83" cy="177" rx="3.8" ry="2.7"/>
-            <ellipse cx="62" cy="186" rx="3.6" ry="2.5"/><ellipse cx="77" cy="187" rx="3.6" ry="2.5"/><ellipse cx="90" cy="185" rx="3" ry="2.2"/>
-          </g>
-          <path d="M48 202 L43 228 M64 203 L63 228 M88 202 L93 228 M99 197 L107 226" stroke="#764d2b" stroke-width="5.2" stroke-linecap="round"/>
-          <path d="M48 202 L43 228 M64 203 L63 228 M88 202 L93 228 M99 197 L107 226" stroke="#1b221e" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="38" cy="158" r="13.5" fill="#cb9762" stroke="#1b221e" stroke-width="2.2"/>
-          <ellipse cx="48" cy="148" rx="10" ry="5" transform="rotate(-24 48 148)" fill="#a87443" stroke="#1b221e" stroke-width="1.6"/>
-          <circle cx="33" cy="156" r="2.5" fill="#1b221e"/>
-        </svg>`,
-        plants: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic banana leaves, rose, and pink and blue hydrangeas">
-          <rect x="0" y="0" width="240" height="240" fill="#edf4ee"/>
-          <path d="M0 202 Q120 188 240 204 L240 240 L0 240 Z" fill="#89a88a" stroke="#1b221e" stroke-width="2"/>
-          <!-- Banana leaf with midrib & veins -->
-          <path d="M24 214 Q46 112 16 18 Q98 38 122 128 Q84 136 52 214 Z" fill="#599168" stroke="#1b221e" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M26 210 Q60 124 98 62" fill="none" stroke="#234832" stroke-width="2.2"/>
-          <path d="M44 152 L66 142 M52 122 L78 110 M56 92 L82 80" stroke="#234832" stroke-width="1.2" opacity="0.7"/>
-          <!-- Pink hydrangea (lower acidity) -->
-          <g stroke="#1b221e" stroke-width="1.4">
-            <circle cx="122" cy="146" r="10" fill="#f3a6b8"/><circle cx="138" cy="138" r="10.5" fill="#e88aa2"/>
-            <circle cx="130" cy="124" r="10" fill="#f7c4d0"/><circle cx="114" cy="132" r="9.5" fill="#e47f98"/>
-            <circle cx="128" cy="158" r="9.5" fill="#d9728d"/>
-          </g>
-          <!-- Blue hydrangea (acidic soil) -->
-          <g stroke="#1b221e" stroke-width="1.4">
-            <circle cx="196" cy="154" r="10.5" fill="#7faad4"/><circle cx="212" cy="146" r="10" fill="#6393c4"/>
-            <circle cx="204" cy="132" r="10.5" fill="#9bc0e3"/><circle cx="186" cy="138" r="9.5" fill="#6393c4"/>
-            <circle cx="198" cy="168" r="9.5" fill="#4f7eb0"/>
-          </g>
-          <!-- Stem & layered botanical rose -->
-          <path d="M166 214 L166 106" stroke="#2d6a4f" stroke-width="4.6" stroke-linecap="round"/>
-          <path d="M166 176 Q140 158 144 184 Q158 188 166 176 Z" fill="#4c8462" stroke="#1b221e" stroke-width="1.8"/>
-          <path d="M166 164 Q192 146 188 172 Q174 176 166 164 Z" fill="#4c8462" stroke="#1b221e" stroke-width="1.8"/>
-          <circle cx="166" cy="92" r="28" fill="#c94360" stroke="#1b221e" stroke-width="2.4"/>
-          <path d="M144 92 Q166 66 188 92 Q178 118 166 118 Q154 118 144 92 Z" fill="#e56f89" stroke="#1b221e" stroke-width="1.8"/>
-          <path d="M154 92 Q166 76 178 92 Q170 106 166 106 Q162 106 154 92 Z" fill="#f4a2b4" stroke="#1b221e" stroke-width="1.6"/>
-        </svg>`,
-        koi: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic koi fish swimming in pond">
-          <defs>
-            <linearGradient id="koiPondGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#c3dedc"/>
-              <stop offset="55%" stop-color="#9cc2bf"/>
-              <stop offset="100%" stop-color="#7ca6a3"/>
-            </linearGradient>
-          </defs>
-          <rect x="0" y="0" width="240" height="240" fill="url(#koiPondGrad)"/>
-          <path d="M18 54 Q120 34 222 58" fill="none" stroke="#4f7c79" stroke-width="1.8" opacity="0.75"/>
-          <path d="M36 74 Q120 60 204 78" fill="none" stroke="#eef8f7" stroke-width="1.4" opacity="0.65"/>
-          <path d="M24 190 Q120 214 218 184" fill="none" stroke="#4f7c79" stroke-width="1.8" opacity="0.75"/>
-          <!-- Sculpted Kohaku koi -->
-          <path d="M34 122 Q88 64 158 92 Q196 106 220 84 L206 124 L222 162 Q180 146 148 160 Q90 182 34 122 Z" fill="#fbf9f3" stroke="#1b221e" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M116 82 Q138 64 154 88" fill="#e5633a" fill-opacity="0.45" stroke="#1b221e" stroke-width="1.5"/>
-          <path d="M68 106 Q92 80 116 106 Q104 128 78 126 Z" fill="#e5633a" stroke="#1b221e" stroke-width="1.8"/>
-          <path d="M134 104 Q160 88 180 116 Q164 140 138 130 Z" fill="#e5633a" stroke="#1b221e" stroke-width="1.8"/>
-          <path d="M74 114 Q118 118 168 118" fill="none" stroke="#1b221e" stroke-width="1.1" opacity="0.4"/>
-          <circle cx="57" cy="115" r="4.2" fill="#1b221e"/><circle cx="56" cy="114" r="1.3" fill="#fff"/>
-          <path d="M38 115 Q28 106 24 111 M38 126 Q28 136 24 131" fill="none" stroke="#1b221e" stroke-width="1.8"/>
-          <!-- Lily pad -->
-          <path d="M168 46 A28 28 0 1 0 196 64 L173 55 Z" fill="#4c8462" stroke="#1b221e" stroke-width="2.1"/>
-        </svg>`,
-        woodland: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic raccoon, opossum, and red-headed woodpecker">
-          <rect x="0" y="0" width="240" height="240" fill="#ece6d6"/>
-          <path d="M0 188 Q120 172 240 190 L240 240 L0 240 Z" fill="#95ad92" stroke="#1b221e" stroke-width="2"/>
-          <!-- Bark trunk & red-headed woodpecker -->
-          <rect x="182" y="0" width="58" height="218" fill="#856341" stroke="#1b221e" stroke-width="2.4"/>
-          <path d="M196 14 L196 198 M212 28 L212 212 M226 10 L226 192" stroke="#533920" stroke-width="1.6"/>
-          <path d="M172 70 Q192 64 196 92 Q196 124 178 136 L158 114 Z" fill="#fbfaf5" stroke="#1b221e" stroke-width="2.2"/>
-          <circle cx="173" cy="75" r="15.5" fill="#c93524" stroke="#1b221e" stroke-width="2.2"/>
-          <path d="M157 73 L135 78 L157 83 Z" fill="#1b221e"/>
-          <circle cx="168" cy="73" r="2.7" fill="#1b221e"/>
-          <!-- Raccoon -->
-          <ellipse cx="64" cy="176" rx="39" ry="24" fill="#7a8580" stroke="#1b221e" stroke-width="2.4"/>
-          <path d="M24 176 Q10 162 18 148 M28 184 Q14 188 16 198" fill="none" stroke="#1b221e" stroke-width="5.5" stroke-linecap="round"/>
-          <ellipse cx="44" cy="162" rx="18" ry="14" fill="#929d98" stroke="#1b221e" stroke-width="2.2"/>
-          <path d="M33 158 Q44 166 56 158" fill="none" stroke="#1b221e" stroke-width="5" stroke-linecap="round"/>
-          <!-- Opossum -->
-          <ellipse cx="136" cy="194" rx="35" ry="20" fill="#d9d5c9" stroke="#1b221e" stroke-width="2.2"/>
-          <circle cx="105" cy="188" r="12" fill="#efeae0" stroke="#1b221e" stroke-width="2.1"/>
-          <circle cx="101" cy="186" r="2.3" fill="#1b221e"/>
-        </svg>`
+        hawk: `<img src="quiz_hawk.jpg" alt="Hawk quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        deer: `<img src="quiz_deer.jpg" alt="Deer mother and fawn quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        plants: `<img src="quiz_plants.jpg" alt="Banana plants, roses, and hydrangeas quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        koi: `<img src="quiz_koi.jpg" alt="Koi pond quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        woodland: `<img src="quiz_woodland.jpg" alt="Raccoons, opossums, and woodpecker quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`
       };
       const POOLS = {
         hawk: [
