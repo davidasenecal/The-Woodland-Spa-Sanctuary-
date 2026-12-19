@@ -83,11 +83,12 @@
       background: #72887d;
     }
     .brand-logo {
-      display: block;
-      width: auto;
-      max-width: 100%;
-      height: auto;
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
       max-height: 240px;
+      opacity: 1 !important;
       object-fit: contain;
       object-position: center;
     }
@@ -1824,7 +1825,7 @@
   <!-- Logo banner & top botanical divider above hero image -->
   <div class="top-brand-band" id="top">
     <div class="botanical-divider" aria-hidden="true"></div>
-      <a class="brand" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary"><img class="brand-logo" src="./logo_header.jpg" alt="The Woodland Spa Sanctuary" width="1200" height="240" onerror="this.style.opacity='0.35';this.dataset.loadError='1';" /></a>
+      <a class="brand" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary"><img class="brand-logo" src="logo_header.jpg?v=20261219" alt="The Woodland Spa Sanctuary" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='logo_header.jpg';}" /></a>
   </div>
 
 <!-- Full-width Hero Image at very top -->
