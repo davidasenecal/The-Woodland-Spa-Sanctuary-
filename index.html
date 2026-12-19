@@ -1517,14 +1517,17 @@
     /* Translation-fit hardening: prevent nav pill clipping/overlap & handle RTL cleanly */
     nav > a,
     .nav-dropbtn {
-      font-size: clamp(0.72rem, 1.35vw, 1.12rem) !important;
-      padding: 0.85rem 0.35rem !important;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: clamp(0.66rem, 1.15vw, 1.02rem) !important;
+      padding: 0.65rem 0.3rem !important;
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
       line-height: 1.15;
+      min-height: 3.1rem;
+      word-break: break-word;
     }
     nav > a[href="#reviews"] {
-      font-size: clamp(0.68rem, 1.25vw, 1.05rem) !important;
+      font-size: clamp(0.62rem, 1.05vw, 0.96rem) !important;
     }
     .nav-dropmenu a {
       white-space: normal;
@@ -1557,8 +1560,12 @@
       nav > a,
       .nav-dropbtn,
       nav > a[href="#reviews"] {
-        font-size: clamp(0.62rem, 2.35vw, 0.82rem) !important;
-        padding: 0.68rem 0.2rem !important;
+        font-size: clamp(0.58rem, 2.2vw, 0.78rem) !important;
+        padding: 0.56rem 0.18rem !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        min-height: 2.9rem;
       }
     }
 
@@ -1628,6 +1635,32 @@
       font-size: 0.88rem;
       line-height: 1.45;
       color: var(--ink);
+    }
+
+
+    .kids-quad-title,
+    .kids-quad-sub {
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      overflow-wrap: anywhere;
+    }
+    .kids-quiz-panel,
+    .history-card,
+    .cal-widget,
+    .card,
+    section {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .cal-date-picker {
+      flex-wrap: wrap !important;
+    }
+    .cal-controls {
+      justify-content: center !important;
+    }
+    .review-head {
+      flex-wrap: wrap;
     }
 
   </style>
