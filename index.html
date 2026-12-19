@@ -1280,11 +1280,7 @@
     .kids-game-card .meta {
       color: #e6d7a8;
     }
-    .kids-game-card .kids-game-score {
-      background: rgba(244, 241, 230, 0.94);
-      color: #1f4535;
-      border: 1px solid rgba(255, 248, 207, 0.55);
-    }
+
     .kids-game-topbar {
       display: flex;
       flex-wrap: wrap;
@@ -1293,16 +1289,32 @@
       gap: 0.65rem;
       margin-bottom: 1rem;
     }
-    .kids-game-score {
+    .kids-game-card .kids-game-score,
+    .kids-game-card #kids-new-round,
+    .kids-game-card #kids-quiz-close {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.45rem;
-      padding: 0.35rem 0.78rem;
+      height: 2.35rem;
+      padding: 0 1rem;
       border-radius: 999px;
-      background: #1f4535;
-      color: #fff8cf;
-      font-size: 0.86rem;
+      background: #f4f1e6;
+      color: #1f4535;
+      border: 1.5px solid #fff8cf;
+      font-family: inherit;
+      font-size: 0.88rem;
       font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(18, 25, 21, 0.22);
+      cursor: pointer;
+    }
+    .kids-game-card #kids-new-round:hover,
+    .kids-game-card #kids-quiz-close:hover {
+      background: #fff8cf;
+      color: #173428;
+      border-color: #fff8cf;
     }
     .kids-quad-square {
       width: 100%;
@@ -2269,7 +2281,7 @@
       <h2 style="margin:0 0 0.45rem;color:#1f4535;">Kids Game!</h2>
       <div class="kids-game-topbar">
         <p class="meta" style="margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tap any of the 4 square sections to take a quiz.</p>
-        <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+        <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
           <span class="kids-game-score" id="kids-score-badge">Score: 0 / 4</span>
           <button type="button" class="cal-btn" id="kids-new-round">New Round</button>
         </div>
