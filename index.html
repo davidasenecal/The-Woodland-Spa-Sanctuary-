@@ -774,6 +774,19 @@
       border-radius: 6px;
     }
 
+  
+    #sanctuary,
+    #sleeping,
+    #amenities,
+    #events-calendar-section,
+    #gallery,
+    #swim-spa,
+    #local-area,
+    #reviews,
+    #faqs {
+      scroll-margin-top: calc(var(--header-h) + 18px);
+    }
+
   </style>
 </head>
 <body id="top">
@@ -805,8 +818,7 @@
   <div class="availability-wrap">
     <div class="availability-card">
       <div class="avail-status" id="avail-status" style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:0;">
-        <label for="avail-platform-select" id="avail-summary" style="font-size:14.5px;color:var(--muted);font-weight:500;">Choose where to book:</label>
-        <label class="avail-field" id="avail-platform-wrap" style="width:100%;max-width:none;height:52px;margin:0;">
+                <label class="avail-field" id="avail-platform-wrap" style="width:100%;max-width:none;height:52px;margin:0;">
           <select id="avail-platform-select" aria-label="Choose where to book">
             <option value="">Choose a booking platform…</option>
             <option value="https://evolve.com/vacation-rentals/456643">Evolve</option>
@@ -906,12 +918,13 @@
 
 <main>
     <div class="botanical-divider botanical-band" aria-hidden="true"></div>
+    <div id="sleeping" style="scroll-margin-top: calc(var(--header-h) + 18px);">
     <div class="sleeping-editorial-header" aria-label="Sleeping Arrangements">
       <div class="floral-mark" aria-hidden="true"><img class="floral-mark-img" src="./floral_01.jpg" alt="" aria-hidden="true" onerror="this.style.display='none';" /></div>
       <p class="sanctuary-kicker">An Unrivaled Escape</p>
       <h2>SLEEPING ARRANGEMENTS</h2>
     </div>
-    <section class="card" id="sleeping">
+    <section class="card" id="sleeping-rooms">
       <div class="grid">
         <div class="fact" style="text-align:center;">
           <img class="room-photo" src="king_bed_01.jpg" alt="Bedroom 1 - King Bed" onerror="this.remove();" />
@@ -935,6 +948,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <section class="cal-bleed-section" id="events-calendar-section">
       <div class="section-divider"><h2>Events Calendar</h2></div>
@@ -1015,28 +1029,18 @@
       </div>
     </section>
 
+    <div id="gallery" style="scroll-margin-top: calc(var(--header-h) + 18px);">
     <div class="section-divider"><h2>On-Site Original Art Gallery</h2></div>
-    <section class="card" id="gallery">
+    <section class="card" id="gallery-card">
       <p class="meta" style="margin-top:-0.4rem;">Original fine art curated throughout the home and outdoor living spaces.</p>
       <div class="fact">
         <strong>The Collection &amp; Artist Portfolio</strong>
         Original paintings and works on view throughout the property—bringing a gallery atmosphere to your stay. Explore more works online at <a href="https://davidasenecal.square.site/the-woodland-spa-sanctuary" target="_blank" rel="noopener noreferrer">davidasenecal.square.site/the-woodland-spa-sanctuary</a>.
       </div>
     </section>
+    </div>
 
-    <section class="card" id="swim-spa">
-      <details>
-        <summary style="font-size: clamp(1.02rem, 2.4vw, 1.32rem); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink);">Swim Spa &amp; Property Guide</summary>
-        <div class="grid" style="margin-top: 0.95rem;">
-          <div class="fact"><strong>Check-In / Check-Out</strong>4:00 PM check-in · 10:00 AM check-out (confirm in Evolve app).</div>
-          <div class="fact"><strong>Swim Spa Location</strong>Inside the detached 3-car garage.</div>
-          <div class="fact"><strong>Access &amp; Codes</strong>Self check-in details and Wi-Fi credentials live in Evolve.</div>
-          <div class="fact"><strong>House Rules</strong>No smoking; no pets; reach out via Evolve for property or spa questions.</div>
-        </div>
-      </details>
-    </section>
-
-        <div class="section-divider"><h2>Location Details &amp; Distances</h2></div>
+<div class="section-divider"><h2>Location Details &amp; Distances</h2></div>
     <section class="card" id="local-area">
             <!-- Nearby Attractions -->
       <div class="area-group" data-category="attractions">
@@ -1958,8 +1962,9 @@
       </div>
     </section>
 
+    <div id="reviews" style="scroll-margin-top: calc(var(--header-h) + 18px);">
     <div class="section-divider"><h2>Guest Reviews</h2></div>
-    <section class="card" id="reviews">
+    <section class="card" id="reviews-card">
       <p class="meta" style="margin-top:-0.4rem;">118+ guest reviews across platforms · Verified 5-star highlights from Evolve &amp; Vrbo stays.</p>
       <div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
         <article class="review">
@@ -2003,6 +2008,7 @@
         <button type="button" class="cal-btn" id="toggle-reviews" aria-expanded="false">Show All 6 Reviews</button>
       </div>
     </section>
+    </div>
 <div class="section-divider"><h2>Quick FAQs</h2></div>
     <section class="card" id="faqs">
       <details>
