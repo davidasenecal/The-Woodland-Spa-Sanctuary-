@@ -978,6 +978,104 @@
   
     
 
+  
+    /* 6-button editorial menu styled to match the new design */
+    .quick-nav-wrap {
+      max-width: 1080px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 320;
+    }
+    .quick-nav-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(23, 37, 29, 0.07);
+    }
+    .quick-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .quick-nav-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 14px;
+      background: var(--paper);
+      color: var(--green);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .quick-nav-btn:hover,
+    .quick-nav-btn:focus-visible,
+    .quick-nav-dropdown.open .quick-nav-btn {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+    .quick-nav-dropdown {
+      position: relative;
+      display: flex;
+    }
+    .quick-nav-dropdown .quick-nav-btn {
+      width: 100%;
+    }
+    .quick-nav-menu {
+      display: none;
+      position: fixed;
+      top: calc(var(--header-h) + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      -webkit-transform: translateX(-50%);
+      width: min(92vw, 360px);
+      max-height: min(65vh, 480px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 18px 42px rgba(23, 37, 29, 0.22);
+      padding: 6px;
+      z-index: 2000;
+      text-align: left;
+    }
+    .quick-nav-dropdown.open .quick-nav-menu {
+      display: block;
+    }
+    .quick-nav-menu a {
+      display: block;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .quick-nav-menu a:hover,
+    .quick-nav-menu a:focus-visible {
+      background: var(--surface);
+      color: var(--green);
+      font-weight: 600;
+    }
+    @media (max-width: 780px) {
+      .quick-nav-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
   </style>
 </head>
 <body id="top">
@@ -1049,6 +1147,39 @@
       </div>
     </div>
   </div>
+  </div>
+  <div class="quick-nav-wrap" id="quick-nav-bar">
+    <div class="quick-nav-card">
+      <div class="quick-nav-grid" role="navigation" aria-label="Quick section buttons">
+        <a class="quick-nav-btn" href="#sleeping">Rooms</a>
+        <a class="quick-nav-btn" href="#amenities">Amenities</a>
+        <div class="quick-nav-dropdown" id="quick-attractions-dropdown">
+          <button type="button" class="quick-nav-btn" id="quick-attractions-btn" aria-expanded="false" aria-haspopup="true" aria-controls="quick-attractions-menu">
+            Attractions <span aria-hidden="true">▾</span>
+          </button>
+          <div class="quick-nav-menu" id="quick-attractions-menu" role="menu" hidden>
+            <a href="#local-area" data-filter="attractions" role="menuitem">Nearby Attractions</a>
+            <a href="#local-area" data-filter="shopping" role="menuitem">Shopping</a>
+            <a href="#local-area" data-filter="wineries" role="menuitem">Wineries</a>
+            <a href="#local-area" data-filter="parks" role="menuitem">Fresh Air Fun &amp; Parks</a>
+            <a href="#local-area" data-filter="bars" role="menuitem">Bars &amp; Live Music</a>
+            <a href="#local-area" data-filter="food" role="menuitem">Restaurants &amp; Food</a>
+            <a href="#local-area" data-filter="coffee" role="menuitem">Coffee Shops</a>
+            <a href="#local-area" data-filter="bakery" role="menuitem">Bakery</a>
+            <a href="#local-area" data-filter="campus" role="menuitem">Campus, Work &amp; Sports</a>
+            <a href="#local-area" data-filter="downtown" role="menuitem">Downtown Columbus</a>
+            <a href="#local-area" data-filter="airports" role="menuitem">Local Airports</a>
+            <a href="#local-area" data-filter="national" role="menuitem">Ohio Events</a>
+            <a href="#local-area" data-filter="all" role="menuitem">Show All Places</a>
+            <a href="#kids-quiz-game" role="menuitem">Nature Quiz</a>
+            <a href="#history-section" role="menuitem">History</a>
+          </div>
+        </div>
+        <a class="quick-nav-btn" href="#events-calendar-section">Events</a>
+        <a class="quick-nav-btn" href="#gallery">Art Gallery</a>
+        <a class="quick-nav-btn" href="#reviews">Reviews</a>
+      </div>
+    </div>
   </div>
   <div id="sleeping" style="scroll-margin-top: calc(var(--header-h) + 18px);">
     <div class="sleeping-editorial-header" aria-label="Rest & Restore">
@@ -3875,6 +4006,123 @@
           const top = window.scrollY + target.getBoundingClientRect().top - headerH - 22;
           window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
           try { history.replaceState(null, '', hash); } catch (_) {}
+        });
+      });
+    })();
+
+
+    (function initQuickNavSixButtons() {
+      const bar = document.getElementById("quick-nav-bar");
+      const drop = document.getElementById("quick-attractions-dropdown");
+      const btn = document.getElementById("quick-attractions-btn");
+      const menu = document.getElementById("quick-attractions-menu");
+      const header = document.querySelector("header.site-header");
+      if (!bar) return;
+
+      function getHeaderOffset() {
+        const h = header ? Math.ceil(header.getBoundingClientRect().height) : 156;
+        document.documentElement.style.setProperty("--header-h", `${h}px`);
+        return h + 22;
+      }
+
+      function scrollToTarget(el) {
+        if (!el) return;
+        const top = window.scrollY + el.getBoundingClientRect().top - getHeaderOffset();
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+
+      function positionMenu() {
+        if (!drop?.classList.contains("open") || !menu || !btn) return;
+        const offset = getHeaderOffset();
+        const r = btn.getBoundingClientRect();
+        const topPx = Math.max(offset - 14, r.bottom + 6);
+        const menuW = Math.min(340, window.innerWidth - 24);
+        const leftPx = Math.max(12, Math.min(window.innerWidth - menuW - 12, r.left + r.width / 2 - menuW / 2));
+        menu.style.top = `${topPx}px`;
+        menu.style.left = `${leftPx}px`;
+        menu.style.width = `${menuW}px`;
+        menu.style.transform = "none";
+        menu.style.maxHeight = `${Math.max(200, window.innerHeight - topPx - 16)}px`;
+      }
+
+      function setOpen(open) {
+        if (!drop || !btn || !menu) return;
+        drop.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        menu.hidden = !open;
+        menu.style.display = open ? "block" : "none";
+        if (open) {
+          positionMenu();
+          requestAnimationFrame(positionMenu);
+        }
+      }
+
+      btn?.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(!drop.classList.contains("open"));
+      });
+      document.addEventListener("click", (e) => {
+        if (drop && !drop.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drop?.classList.contains("open")) setOpen(false);
+      });
+      window.addEventListener("resize", positionMenu);
+      window.addEventListener("scroll", positionMenu, { passive: true });
+
+      const SECTION_MAP = {
+        "#sleeping": "#sleeping .sleeping-editorial-header",
+        "#amenities": "#amenities .section-divider",
+        "#events-calendar-section": "#events-title",
+        "#gallery": "#gallery .section-divider",
+        "#reviews": "#reviews .section-divider"
+      };
+
+      bar.querySelectorAll("a.quick-nav-btn[href^=\"#\"]").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const hash = a.getAttribute("href");
+          const target = document.querySelector(SECTION_MAP[hash] || hash);
+          if (!target) return;
+          e.preventDefault();
+          setOpen(false);
+          if (typeof hideKidsGame === "function") hideKidsGame();
+          const hist = document.getElementById("history-section");
+          if (hist) hist.hidden = true;
+          scrollToTarget(target);
+        });
+      });
+
+      menu?.querySelectorAll("a[href^=\"#\"]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const href = link.getAttribute("href") || "";
+          setOpen(false);
+          const hist = document.getElementById("history-section");
+
+          if (href === "#kids-quiz-game") {
+            if (hist) hist.hidden = true;
+            const game = document.getElementById("kids-quiz-game");
+            if (game) {
+              game.hidden = false;
+              game.classList.add("active-game");
+              if (typeof window.buildKidsQuizRound === "function") window.buildKidsQuizRound();
+              scrollToTarget(game);
+            }
+            return;
+          }
+          if (href === "#history-section") {
+            if (typeof hideKidsGame === "function") hideKidsGame();
+            if (hist) {
+              hist.hidden = false;
+              scrollToTarget(hist);
+            }
+            return;
+          }
+          if (typeof hideKidsGame === "function") hideKidsGame();
+          if (hist) hist.hidden = true;
+          if (typeof applyAreaFilter === "function") applyAreaFilter(link.dataset.filter || "all");
+          scrollToTarget(document.getElementById("local-area"));
         });
       });
     })();
