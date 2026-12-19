@@ -723,6 +723,41 @@
       color: var(--green);
     }
 
+  
+    .sleeping-editorial-header {
+      text-align: center;
+      margin: 18px 0 24px;
+      padding: 8px 12px;
+      scroll-margin-top: calc(var(--header-h) + 18px);
+    }
+    .sleeping-editorial-header h2 {
+      margin: 0;
+      font: 500 clamp(28px, 3.6vw, 38px)/1.12 var(--serif);
+      color: var(--green);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+  
+    .site-header .header-inner {
+      width: 100%;
+      max-width: none;
+      padding: 6px clamp(8px, 2vw, 24px);
+      min-height: 0;
+    }
+    .site-header .brand-dock {
+      width: 100%;
+      max-width: none;
+      flex: 1 1 100%;
+    }
+    .site-header .brand-dock img {
+      width: 100%;
+      max-width: none;
+      height: clamp(110px, 18vw, 210px);
+      max-height: none;
+      object-fit: contain;
+    }
+
   </style>
 </head>
 <body id="top">
@@ -867,7 +902,11 @@
 
 <main>
     <div class="botanical-divider botanical-band" aria-hidden="true"></div>
-    <div class="section-divider" style="margin-top:0;border-top:0;"><h2>Sleeping Arrangements</h2></div>
+    <div class="sleeping-editorial-header" aria-label="Sleeping Arrangements">
+      <div class="floral-mark" aria-hidden="true">&#10087; &#10047; &#10087;</div>
+      <p class="sanctuary-kicker">An Unrivaled Escape</p>
+      <h2>SLEEPING ARRANGEMENTS</h2>
+    </div>
     <section class="card" id="sleeping">
       <div class="grid">
         <div class="fact" style="text-align:center;">
@@ -4315,50 +4354,41 @@
     (function() {
       const sel = document.getElementById("avail-platform-select");
       const status = document.getElementById("avail-status");
-      if (!sel) return;
+      if (!sel || !status) return;
 
-      let fallbackLink = document.getElementById("avail-direct-link");
-      if (!fallbackLink && status) {
-        fallbackLink = document.createElement("a");
-        fallbackLink.id = "avail-direct-link";
-        fallbackLink.target = "_blank";
-        fallbackLink.rel = "noopener noreferrer";
-        fallbackLink.style.cssText = "display:none;color:var(--green);font-weight:700;text-decoration:underline;";
-        status.appendChild(fallbackLink);
+      let launchBtn = document.getElementById("avail-launch-btn");
+      if (!launchBtn) {
+        launchBtn = document.createElement("a");
+        launchBtn.id = "avail-launch-btn";
+        launchBtn.target = "_blank";
+        launchBtn.rel = "noopener noreferrer";
+        launchBtn.className = "avail-submit";
+        launchBtn.style.cssText = "display:none;text-decoration:none;align-items:center;justify-content:center;height:40px;padding:0 16px;font-size:12px;";
+        status.appendChild(launchBtn);
       }
 
-      function openInNewWindow(href, label) {
-        let win = null;
-        try {
-          win = window.open(href, "_blank", "noopener,noreferrer");
-        } catch (_) {
-          win = null;
-        }
-        if (!win) {
-          const a = document.createElement("a");
-          a.href = href;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.style.position = "fixed";
-          a.style.left = "-9999px";
-          document.body.appendChild(a);
-          a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-          setTimeout(() => a.remove(), 250);
-        }
-        if (fallbackLink) {
-          fallbackLink.href = href;
-          fallbackLink.textContent = `Open ${label} in new window →`;
-          fallbackLink.style.display = "inline-flex";
-        }
-      }
-
-      sel.addEventListener("change", () => {
+      function syncPlatformLaunch() {
         const href = sel.value;
-        if (!href) return;
-        const label = sel.options[sel.selectedIndex]?.textContent?.trim() || "booking site";
-        openInNewWindow(href, label);
-        setTimeout(() => { sel.value = ""; }, 120);
-      });
+        const label = sel.options[sel.selectedIndex]?.textContent?.trim() || "";
+        if (!href) {
+          launchBtn.style.display = "none";
+          return;
+        }
+        launchBtn.href = href;
+        launchBtn.textContent = `Open ${label} →`;
+        launchBtn.style.display = "inline-flex";
+
+        // Attempt new window (works on desktop; iOS Safari may block and rely on the visible link above)
+        try {
+          const w = window.open(href, "_blank", "noopener,noreferrer");
+          if (w) {
+            setTimeout(() => { sel.value = ""; }, 200);
+          }
+        } catch (_) {}
+      }
+
+      sel.addEventListener("change", syncPlatformLaunch);
+      sel.addEventListener("input", syncPlatformLaunch);
     })();
 </script>
 </body>
