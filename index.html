@@ -40,7 +40,7 @@
 
     .top-brand-band {
       width: 100%;
-      min-height: 72px;
+      min-height: 120px;
       background: #72887d;
       display: flex;
       flex-direction: column;
@@ -49,6 +49,27 @@
       line-height: 0;
       position: relative;
       z-index: 20;
+    }
+    .top-brand-band::before {
+      content: "The Woodland Spa Sanctuary";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 4.5rem 1rem 1.25rem;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.35rem, 3.2vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff8cf;
+      text-align: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .top-brand-band .brand {
+      position: relative;
+      z-index: 1;
     }
     /* Sticky glass header */
     header {
@@ -1819,7 +1840,7 @@ main .section-divider,
   <div id="google_translate_element" aria-hidden="true"></div>
   <!-- Logo banner above hero image -->
   <div class="top-brand-band" id="top">
-    <a class="brand" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary"><img class="brand-logo" src="logo_header.jpg" alt="The Woodland Spa Sanctuary" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><span class="brand-fallback" style="display:none;font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.6rem,4.5vw,2.6rem);font-weight:700;color:#fff8cf;padding:1.25rem 1rem;line-height:1.15;text-align:center;">The Woodland Spa Sanctuary</span></a>
+    <a class="brand" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary"><img class="brand-logo" src="logo_header.jpg" alt="" onerror="this.remove();" /></a>
   </div>
 
 <!-- Full-width Hero Image at very top -->
