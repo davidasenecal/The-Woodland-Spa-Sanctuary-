@@ -242,6 +242,32 @@
       border-bottom: 1px solid rgba(242, 214, 128, 0.28);
       box-shadow: inset 0 1px 0 rgba(255, 240, 184, 0.08), 0 12px 26px rgba(0, 0, 0, 0.26);
     }
+    .section-divider {
+      margin: 2rem calc(50% - 50vw) 1.35rem;
+      width: 100vw;
+      max-width: none;
+      padding: 1.05rem 1.25rem;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(24, 34, 27, 0.9) 0%, rgba(17, 25, 20, 0.96) 100%);
+      border-top: 1px solid rgba(242, 214, 128, 0.14);
+      border-bottom: 1px solid rgba(242, 214, 128, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 240, 184, 0.08), 0 12px 26px rgba(0, 0, 0, 0.26);
+      scroll-margin-top: calc(var(--header-h, 190px) + 16px);
+    }
+    .section-divider h2,
+    .section-divider .divider-title {
+      margin: 0;
+      font-size: clamp(1.08rem, 2.6vw, 1.36rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f8f0df;
+      line-height: 1.25;
+    }
+    .cal-bleed-section .section-divider {
+      margin-top: -1.6rem;
+      margin-bottom: 1.25rem;
+    }
     .hero-cta-chips {
       display: flex;
       flex-wrap: wrap;
@@ -880,6 +906,10 @@
       border-top: 1px solid var(--border);
       padding: 0.85rem 0;
     }
+    #swim-spa details {
+      border: 0;
+      padding: 0;
+    }
     details:last-of-type { border-bottom: 1px solid var(--border); }
     summary { cursor: pointer; font-weight: 600; }
     footer {
@@ -916,9 +946,10 @@
     <div class="nav">
       <a class="brand" href="#top">The Woodland Spa Sanctuary</a>
       <nav aria-label="Primary">
-        <a href="#sleeping">Rooms</a>
+        <a href="#reviews">5-Star Reviews</a>
         <a href="#amenities">Amenities</a>
         <a href="#gallery">Art Gallery</a>
+        <a href="#faqs">FAQs</a>
         <div class="nav-dropdown" id="local-dropdown">
           <button type="button" class="nav-dropbtn" aria-expanded="false" aria-haspopup="true">
             Local Attractions <span aria-hidden="true">▾</span>
@@ -937,8 +968,7 @@
             <a href="#local-area" data-filter="all" role="menuitem">Show All Places</a>
           </div>
         </div>
-        <a href="#reviews">5-Star Reviews</a>
-        <a href="#faqs">FAQs</a>
+        <a href="#sleeping">Rooms</a>
       </nav>
     </div>
   </header>
@@ -969,8 +999,8 @@
   </section>
 
   <main>
+    <div class="section-divider"><h2>Sleeping Arrangements</h2></div>
     <section class="card" id="sleeping">
-      <h2 style="text-align:center;">Sleeping Arrangements</h2>
       <div class="grid">
         <div class="fact" style="text-align:center;">
           <img class="room-photo" src="king_bed_01.jpg" alt="Bedroom 1 - King Bed" onerror="this.remove();" />
@@ -996,8 +1026,8 @@
     </section>
 
     <section class="cal-bleed-section" id="events-calendar-section">
+      <div class="section-divider"><h2>Events Calendar</h2></div>
       <div class="cal-bleed-inner">
-        <h2>Events Calendar</h2>
         <p class="meta" style="margin-top:-0.4rem;">Search 2026–2027 events by date or keyword.</p>
         <div class="cal-widget" id="spa-events-calendar">
         <div class="cal-header">
@@ -1030,8 +1060,8 @@
       </div>
     </section>
 
+    <div class="section-divider"><h2>Amenities</h2></div>
     <section class="card" id="amenities">
-      <h2>Amenities</h2>
       <div class="grid" style="grid-template-columns: 1fr; gap:1rem;">
         <div class="fact">
           <strong>Inside &amp; Comfort</strong>
@@ -1074,8 +1104,8 @@
       </div>
     </section>
 
+    <div class="section-divider"><h2>On-Site Original Art Gallery</h2></div>
     <section class="card" id="gallery">
-      <h2>On-Site Original Art Gallery</h2>
       <p class="meta" style="margin-top:-0.4rem;">Original fine art curated throughout the home and outdoor living spaces.</p>
       <div class="fact">
         <strong>The Collection &amp; Artist Portfolio</strong>
@@ -1084,18 +1114,19 @@
     </section>
 
     <section class="card" id="swim-spa">
-      <h2>Swim Spa &amp; Property Guide</h2>
-
-      <div class="grid">
-        <div class="fact"><strong>Check-In / Check-Out</strong>4:00 PM check-in · 10:00 AM check-out (confirm in Evolve app).</div>
-        <div class="fact"><strong>Swim Spa Location</strong>Inside the detached 3-car garage.</div>
-        <div class="fact"><strong>Access &amp; Codes</strong>Self check-in details and Wi-Fi credentials live in Evolve.</div>
-        <div class="fact"><strong>House Rules</strong>No smoking; no pets; reach out via Evolve for property or spa questions.</div>
-      </div>
+      <details>
+        <summary style="font-size: clamp(1.02rem, 2.4vw, 1.32rem); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink);">Swim Spa &amp; Property Guide</summary>
+        <div class="grid" style="margin-top: 0.95rem;">
+          <div class="fact"><strong>Check-In / Check-Out</strong>4:00 PM check-in · 10:00 AM check-out (confirm in Evolve app).</div>
+          <div class="fact"><strong>Swim Spa Location</strong>Inside the detached 3-car garage.</div>
+          <div class="fact"><strong>Access &amp; Codes</strong>Self check-in details and Wi-Fi credentials live in Evolve.</div>
+          <div class="fact"><strong>House Rules</strong>No smoking; no pets; reach out via Evolve for property or spa questions.</div>
+        </div>
+      </details>
     </section>
 
-        <section class="card" id="local-area">
-      <h2>Location Details &amp; Distances</h2>
+        <div class="section-divider"><h2>Location Details &amp; Distances</h2></div>
+    <section class="card" id="local-area">
       <p class="meta" style="margin-top:-0.4rem; margin-bottom:0.85rem;">Approximate driving distances from 2241 Klondike Road, Delaware, OH 43015.</p>
 
       <div class="area-controls">
@@ -1508,8 +1539,8 @@
       </div>
     </section>
 
-<section class="card" id="reviews">
-      <h2>This is what our Guests have to say</h2>
+<div class="section-divider"><h2>Guest Reviews</h2></div>
+    <section class="card" id="reviews">
       <p class="meta" style="margin-top:-0.4rem;">118+ guest reviews across platforms · Verified 5-star highlights from Evolve &amp; Vrbo stays.</p>
       <div class="grid">
         <article class="review">
@@ -1595,8 +1626,8 @@
         <button type="button" class="cal-btn" id="toggle-reviews" aria-expanded="false">Show All 13 Reviews</button>
       </div>
     </section>
-<section class="card" id="faqs">
-      <h2>Quick FAQs</h2>
+<div class="section-divider"><h2>Quick FAQs</h2></div>
+    <section class="card" id="faqs">
       <details>
         <summary>Where do I find Wi-Fi, door codes, and support?</summary>
         <p>Check your Evolve reservation details and guest app for self check-in codes, Wi-Fi info, and support contacts.</p>
@@ -1655,6 +1686,21 @@
       e.stopPropagation();
       const isOpen = localDropdown.classList.toggle("open");
       localDropBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    function openSwimSpaGuideIfTargeted() {
+      if (window.location.hash === "#swim-spa") {
+        const det = document.querySelector("#swim-spa details");
+        if (det) det.open = true;
+      }
+    }
+    openSwimSpaGuideIfTargeted();
+    window.addEventListener("hashchange", openSwimSpaGuideIfTargeted);
+    document.querySelectorAll('a[href="#swim-spa"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        const det = document.querySelector("#swim-spa details");
+        if (det) det.open = true;
+      });
     });
 
     const siteHeader = document.querySelector("header");
