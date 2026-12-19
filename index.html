@@ -1341,7 +1341,23 @@
     .kids-quad-btn:nth-child(2) { border-bottom: 2px solid #1b221e; }
     .kids-quad-btn:nth-child(3) { border-right: 2px solid #1b221e; }
     .kids-quad-btn:hover { background: #eef3ec; }
-    .kids-quad-btn.solved { background: #e1ede2; }
+    .kids-quad-btn.solved { background: #cfe6d4; }
+    .kids-quad-btn.selected {
+      background: #fff3c4 !important;
+      box-shadow: inset 0 0 0 5px #1f4535, inset 0 0 0 8px #d49b1a;
+      z-index: 3;
+    }
+    .kids-quad-btn.selected .kids-quad-badge {
+      background: #d49b1a;
+      color: #1b221e;
+      border-color: #1b221e;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+    .kids-quad-btn.selected .kids-quad-title {
+      color: #173428;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
     .kids-quad-badge {
       position: absolute;
       top: 0.45rem;
@@ -3208,13 +3224,13 @@
       if (!board || !panel) return;
 
       const SVG_ART = {
-        hawk: `<img src="quiz_hawk.jpg" alt="Hawk quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        deer: `<img src="quiz_deer.jpg" alt="Deer mother and fawn quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        plants: `<img src="quiz_plants.jpg" alt="Banana plants, roses, and hydrangeas quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        koi: `<img src="quiz_koi.jpg" alt="Koi pond quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        woodland: `<img src="quiz_woodland.jpg" alt="Raccoons, opossums, and woodpecker quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        frogs: `<img src="quiz_frogs.jpg" alt="Frogs quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        squirrels: `<img src="quiz_squirrels.jpg" alt="Squirrels quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`
+        hawk: `<img src="quiz_hawk.jpg" alt="Hawk quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        deer: `<img src="quiz_deer.jpg" alt="Deer mother and fawn quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        plants: `<img src="quiz_plants.jpg" alt="Banana plants, roses, and hydrangeas quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        koi: `<img src="quiz_koi.jpg" alt="Koi pond quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        woodland: `<img src="quiz_woodland.jpg" alt="Raccoons, opossums, and woodpecker quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        frogs: `<img src="quiz_frogs.jpg" alt="Frogs quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        squirrels: `<img src="quiz_squirrels.jpg" alt="Squirrels quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`
       };
       const POOLS = {
         hawk: [
@@ -3376,6 +3392,7 @@
       const ALL_KEYS = ["hawk", "deer", "plants", "koi", "woodland", "frogs", "squirrels"];
       let currentRound = [];
       let solvedIds = new Set();
+      let selectedIdx = null;
       let score = 0;
 
       function pickRandom(arr) {
@@ -3395,6 +3412,7 @@
         const chosenKeys = pool.slice(0, 4);
         currentRound = chosenKeys.map((key) => pickRandom(POOLS[key]));
         solvedIds = new Set();
+        selectedIdx = null;
         score = 0;
         panel.hidden = true;
         updateScore();
@@ -3404,9 +3422,10 @@
       function renderBoard() {
         board.innerHTML = currentRound.map((item, idx) => {
           const isSolved = solvedIds.has(item.id);
+          const isSelected = selectedIdx === idx;
           const label = `Quiz #${idx + 1}`;
           return `
-            <button type="button" class="kids-quad-btn${isSolved ? " solved" : ""}" data-idx="${idx}" aria-label="${label}: ${item.title}">
+            <button type="button" class="kids-quad-btn${isSolved ? " solved" : ""}${isSelected ? " selected" : ""}" data-idx="${idx}" aria-pressed="${isSelected}" aria-label="${label}: ${item.title}">
               <span class="kids-quad-badge">${isSolved ? `✓ ${label}` : label}</span>
               <span class="kids-quad-art">${item.art}</span>
               <span class="kids-quad-title"><span class="notranslate">${item.title}</span></span>
@@ -3423,6 +3442,8 @@
       function openQuestion(idx) {
         const item = currentRound[idx];
         if (!item) return;
+        selectedIdx = idx;
+        renderBoard();
         panel.hidden = false;
         topicEl.innerHTML = `Quiz #${idx + 1} · <span class="notranslate">${item.title}</span>`;
         questionEl.textContent = item.q;
@@ -3460,6 +3481,8 @@
       window.buildKidsQuizRound = buildRound;
       newRoundBtn?.addEventListener("click", buildRound);
       closeBtn?.addEventListener("click", () => {
+        selectedIdx = null;
+        renderBoard();
         panel.hidden = true;
         const gameSection = document.getElementById("kids-quiz-game");
         if (gameSection) {
