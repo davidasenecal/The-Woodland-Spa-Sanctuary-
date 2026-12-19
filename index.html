@@ -778,10 +778,10 @@
     }
     @media (min-width: 900px) {
       .site-header .brand-dock img {
-        width: min(94vw, 1180px);
+        width: min(64vw, 820px);
         height: 100%;
         object-fit: cover;
-        transform: scale(2.05);
+        transform: scale(1.23);
         transform-origin: center center;
       }
     }
@@ -853,8 +853,56 @@
       left: auto;
       transform: none;
     }
-
-  
+    .below-avail-nav-inner .nav-dropmenu {
+      display: none;
+      position: fixed;
+      top: calc(var(--header-h) + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      -webkit-transform: translateX(-50%);
+      width: min(92vw, 420px);
+      max-height: min(62vh, 460px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 20px 44px rgba(23, 37, 29, 0.24);
+      padding: 8px;
+      z-index: 2000;
+      text-align: left;
+    }
+    .below-avail-nav-inner .nav-dropdown.open .nav-dropmenu {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .below-avail-nav-inner .nav-dropmenu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .below-avail-nav-inner .nav-dropmenu a:hover,
+    .below-avail-nav-inner .nav-dropmenu a:focus-visible {
+      background: var(--surface);
+      color: var(--green);
+    }
+    .below-avail-nav-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 37, 29, 0.28);
+      z-index: 1900;
+    }
+    .below-avail-nav-backdrop.open {
+      display: block;
+    }
     @media (max-width: 780px) {
       .below-avail-nav {
         position: relative;
@@ -878,31 +926,20 @@
         border-radius: 8px;
       }
       .below-avail-nav-inner .nav-dropdown {
-        position: relative;
+        position: static;
         width: 100%;
-        z-index: 950;
       }
       .below-avail-nav-inner .nav-dropmenu {
-        position: fixed;
         top: calc(var(--header-h) + 8px) !important;
         left: 16px !important;
         right: 16px !important;
+        width: auto !important;
         transform: none !important;
         -webkit-transform: none !important;
-        min-width: 0;
-        width: auto;
-        max-width: 680px;
-        margin: 0 auto;
         max-height: 62vh !important;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        z-index: 1200;
-        background: #ffffff;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        box-shadow: 0 18px 40px rgba(23, 37, 29, 0.24);
       }
     }
+
 
   
     .below-avail-nav-inner > a,
@@ -1037,6 +1074,7 @@
       
     </div>
   </nav>
+  <div class="below-avail-nav-backdrop" id="local-dropdown-backdrop" aria-hidden="true"></div>
 
 
   <div id="sleeping" style="scroll-margin-top: calc(var(--header-h) + 18px);">
@@ -2233,62 +2271,42 @@
     });
     if (areaSelect) applyAreaFilter(areaSelect.value);
 
+    const localBackdrop = document.getElementById("local-dropdown-backdrop");
+
     function positionNavDropmenu() {
       const menu = localDropdown?.querySelector(".nav-dropmenu");
       if (!menu || !localDropdown?.classList.contains("open")) return;
       syncHeaderHeightVar();
+      const headerRect = siteHeader?.getBoundingClientRect();
+      const headerBottom = headerRect ? headerRect.bottom : 140;
+      const topPx = Math.max(72, Math.ceil(headerBottom + 8));
+      const maxH = Math.max(200, Math.min(window.innerHeight - topPx - 18, Math.round(window.innerHeight * 0.64)));
+
+      menu.style.position = "fixed";
+      menu.style.top = `${topPx}px`;
+      menu.style.maxHeight = `${maxH}px`;
+      menu.style.zIndex = "2000";
+
       if (window.innerWidth <= 780) {
-        const headerRect = siteHeader?.getBoundingClientRect();
-        const btnRect = localDropBtn?.getBoundingClientRect();
-        const headerBottom = headerRect ? headerRect.bottom : 140;
-        const topPx = Math.max(72, Math.ceil(headerBottom + 8));
-        const maxH = Math.max(200, Math.min(window.innerHeight - topPx - 18, Math.round(window.innerHeight * 0.64)));
-        menu.style.position = "fixed";
-        menu.style.top = `${topPx}px`;
         menu.style.left = "16px";
         menu.style.right = "16px";
+        menu.style.width = "auto";
         menu.style.transform = "none";
         menu.style.webkitTransform = "none";
-        menu.style.width = "auto";
-        menu.style.maxWidth = "680px";
-        menu.style.margin = "0 auto";
-        menu.style.maxHeight = `${maxH}px`;
-        menu.style.zIndex = "1200";
-        if (btnRect && topPx < btnRect.top && window.scrollY < 40) {
-          menu.style.top = `${Math.max(72, Math.ceil(headerBottom + 8))}px`;
-        }
       } else {
-        menu.style.position = "";
-        menu.style.top = "";
-        menu.style.left = "";
-        menu.style.right = "";
-        menu.style.transform = "";
-        menu.style.webkitTransform = "";
-        menu.style.width = "";
-        menu.style.maxWidth = "";
-        menu.style.margin = "";
-        menu.style.maxHeight = "";
-        menu.style.zIndex = "";
+        menu.style.left = "50%";
+        menu.style.right = "auto";
+        menu.style.width = "min(92vw, 420px)";
+        menu.style.transform = "translateX(-50%)";
+        menu.style.webkitTransform = "translateX(-50%)";
       }
     }
 
     let lastDropdownToggleAt = 0;
-    let suppressNextOutsideClose = false;
-
-    function syncLocalMenuInlineDisplay(isOpen) {
-      const menu = localDropdown?.querySelector(".nav-dropmenu");
-      if (!menu) return;
-      if (isOpen) {
-        menu.style.display = "block";
-        positionNavDropmenu();
-        requestAnimationFrame(positionNavDropmenu);
-      } else {
-        menu.style.display = "";
-      }
-    }
 
     function setLocalDropdownOpen(shouldOpen) {
       if (!localDropdown || !localDropBtn) return;
+      const menu = localDropdown.querySelector(".nav-dropmenu");
       if (shouldOpen) {
         bookingDropdown?.classList.remove("open");
         bookingBtn?.setAttribute("aria-expanded", "false");
@@ -2297,103 +2315,35 @@
       }
       localDropdown.classList.toggle("open", shouldOpen);
       localDropBtn.setAttribute("aria-expanded", String(shouldOpen));
-      syncLocalMenuInlineDisplay(shouldOpen);
-    }
-
-    function handleLocalDropdownTrigger(e) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (typeof e.stopImmediatePropagation === "function") {
-          e.stopImmediatePropagation();
+      localBackdrop?.classList.toggle("open", shouldOpen);
+      if (menu) {
+        menu.style.display = shouldOpen ? "grid" : "none";
+        if (shouldOpen) {
+          positionNavDropmenu();
+          requestAnimationFrame(positionNavDropmenu);
         }
       }
-      const now = Date.now();
-      if (now - lastDropdownToggleAt < 350) return;
-      lastDropdownToggleAt = now;
-      suppressNextOutsideClose = true;
-      setTimeout(() => { suppressNextOutsideClose = false; }, 450);
-      const isOpen = localDropdown?.classList.contains("open");
-      setLocalDropdownOpen(!isOpen);
     }
 
-    localDropBtn?.addEventListener("pointerup", (e) => {
-      if (e.pointerType === "touch" || e.pointerType === "pen") {
-        handleLocalDropdownTrigger(e);
-      }
-    }, { passive: false });
-
     localDropBtn?.addEventListener("click", (e) => {
-      handleLocalDropdownTrigger(e);
+      e.preventDefault();
+      e.stopPropagation();
+      const now = Date.now();
+      if (now - lastDropdownToggleAt < 250) return;
+      lastDropdownToggleAt = now;
+      const isOpen = localDropdown?.classList.contains("open");
+      setLocalDropdownOpen(!isOpen);
+    });
+
+    localBackdrop?.addEventListener("click", () => setLocalDropdownOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && localDropdown?.classList.contains("open")) {
+        setLocalDropdownOpen(false);
+      }
     });
 
     window.addEventListener("resize", positionNavDropmenu);
     window.addEventListener("scroll", positionNavDropmenu, { passive: true });
-
-    function openSwimSpaGuideIfTargeted() {
-      if (window.location.hash === "#swim-spa") {
-        const det = document.querySelector("#swim-spa details");
-        if (det) det.open = true;
-      }
-    }
-    openSwimSpaGuideIfTargeted();
-    window.addEventListener("hashchange", openSwimSpaGuideIfTargeted);
-    document.querySelectorAll('a[href="#swim-spa"]').forEach((a) => {
-      a.addEventListener("click", () => {
-        const det = document.querySelector("#swim-spa details");
-        if (det) det.open = true;
-      });
-    });
-
-    const siteHeader = document.querySelector("header");
-    function syncHeaderHeightVar() {
-      if (!siteHeader) return;
-      const h = Math.ceil(siteHeader.getBoundingClientRect().height);
-      document.documentElement.style.setProperty("--header-h", `${h}px`);
-    }
-    syncHeaderHeightVar();
-    window.addEventListener("resize", syncHeaderHeightVar);
-
-    function scrollToSectionBelowHeader(targetEl) {
-      if (!targetEl) return;
-      syncHeaderHeightVar();
-      const headerH = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
-      const top = window.scrollY + targetEl.getBoundingClientRect().top - headerH - 22;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    }
-
-    localMenuLinks.forEach((link) => {
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-        const href = link.getAttribute("href") || "";
-        setLocalDropdownOpen(false);
-        if (href === "#kids-quiz-game") {
-          const gameSection = document.getElementById("kids-quiz-game");
-          if (gameSection) {
-            gameSection.hidden = false;
-            gameSection.classList.add("active-game");
-            if (typeof window.buildKidsQuizRound === "function") {
-              window.buildKidsQuizRound();
-            }
-            scrollToSectionBelowHeader(gameSection);
-          }
-          return;
-        }
-        hideKidsGame();
-        const filter = link.dataset.filter || "all";
-        applyAreaFilter(filter);
-        scrollToSectionBelowHeader(document.getElementById("local-area"));
-      });
-    });
-
-    function handleOutsideNavClick(e) {
-      if (suppressNextOutsideClose || Date.now() - lastDropdownToggleAt < 400) return;
-      if (localDropdown && !localDropdown.contains(e.target)) {
-        setLocalDropdownOpen(false);
-      }
-    }
-    document.addEventListener("click", handleOutsideNavClick);
-    document.addEventListener("touchstart", handleOutsideNavClick, { passive: true });
 
     const bookingDropdown = document.getElementById("booking-dropdown");
     const bookingBtn = bookingDropdown?.querySelector(".booking-dropbtn");
