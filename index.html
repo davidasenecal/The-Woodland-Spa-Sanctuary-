@@ -3712,6 +3712,203 @@
         frogs: `<img src="quiz_frogs.jpg" alt="Frogs quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
         squirrels: `<img src="quiz_squirrels.jpg" alt="Squirrels quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`
       };
+
+      const QUIZ_I18N = {
+        es: {
+          title: "Quiz de Naturaleza",
+          hint: "Toca cualquiera de las 4 secciones del cuadrado para responder un quiz.",
+          score: "Puntuación",
+          newRound: "Nueva ronda",
+          close: "Cerrar",
+          quizLabel: "Quiz",
+          niceJob: "¡Bien hecho! ",
+          goodTry: "¡Buen intento! ",
+          topics: {
+            "Hawk Watch": ["Observación de halcones", "Rapaces y vista aguda"],
+            "Red-Tailed Hawk": ["Halcón cola roja", "Planeando sobre el bosque"],
+            "Mother & Fawn": ["Madre y cervatillo", "Camuflaje moteado del bosque"],
+            "Woodland Foragers": ["Forrajeadores del bosque", "Exploradores tranquilos al atardecer"],
+            "Banana Plants, Roses & Hydrangeas": ["Plátanos, rosas y hortensias", "Magia del pH del suelo"],
+            "Garden Survivors": ["Supervivientes del jardín", "Hojas tropicales y flores"],
+            "Koi Pond": ["Estanque de koi", "Invernada y dieta del estanque"],
+            "Raccoons, Opossums & Woodpecker": ["Mapaches, zarigüeyas y pájaro carpintero", "Equipo nocturno y tambor"],
+            "Pond Frogs": ["Ranas de estanque", "Anfibios y orillas húmedas"],
+            "Tree Squirrels": ["Ardillas de árbol", "Reservas de bellotas y equilibrio"]
+          },
+          q: {
+            "How do hawks usually spot small prey from high up in the trees?": "¿Cómo suelen detectar las presas pequeñas los halcones desde lo alto de los árboles?",
+            "What helps hawks ride warm air currents without flapping constantly?": "¿Qué ayuda a los halcones a aprovechar las corrientes de aire cálido sin aletear constantemente?",
+            "What are the hooked feet of a hawk called?": "¿Cómo se llaman las patas ganchudas de un halcón?",
+            "Why do hawks often perch on tall branches or poles?": "¿Por qué los halcones suelen posarse en ramas altas o postes?",
+            "What shape is a hawk's beak built for?": "¿Para qué forma está diseñado el pico de un halcón?",
+            "Why do young fawns have white spots on their coats?": "¿Por qué los cervatillos tienen manchas blancas en su pelaje?",
+            "When are deer most often spotted around the yard?": "¿Cuándo se ven con mayor frecuencia los ciervos en el patio?",
+            "What do we call an adult female deer?": "¿Cómo llamamos a un ciervo adulto hembra?",
+            "How do deer warn each other of danger?": "¿Cómo se advierten entre sí los ciervos del peligro?",
+            "What kind of eaters are deer?": "¿Qué tipo de alimentación tienen los ciervos?",
+            "What can change bigleaf hydrangea blooms between pink and blue?": "¿Qué puede cambiar las flores de la hortensia de hoja grande entre rosa y azul?",
+            "Which plant has huge paddle leaves?": "¿Qué planta tiene hojas enormes en forma de remo?",
+            "What do roses usually have along their stems to protect them?": "¿Qué suelen tener las rosas en sus tallos para protegerse?",
+            "What do garden plants use sunlight to make?": "¿Para qué usan la luz solar las plantas del jardín?",
+            "Why are hydrangeas famous in cottage gardens?": "¿Por qué son famosas las hortensias en los jardines campestres?",
+            "How do koi fish survive freezing Ohio winters in a pond?": "¿Cómo sobreviven los peces koi a los inviernos helados de Ohio en un estanque?",
+            "What do koi use to breathe underwater?": "¿Qué usan los koi para respirar bajo el agua?",
+            "Why is a deeper pond helpful for koi in cold weather?": "¿Por qué es útil un estanque más profundo para los koi en clima frío?",
+            "What are the little whiskers by a koi's mouth called?": "¿Cómo se llaman los pequeños bigotes junto a la boca de un koi?",
+            "Which visitor is famous for drumming on tree trunks to find bugs?": "¿Qué visitante es famoso por tamborilear en los troncos para encontrar insectos?",
+            "What makes opossums unique among North American mammals?": "¿Qué hace únicas a las zarigüeyas entre los mamíferos de Norteamérica?",
+            "What pattern is on a raccoon's face and tail?": "¿Qué patrón tienen los mapaches en la cara y la cola?",
+            "Why do woodpeckers have cushioned skulls and stiff tail feathers?": "¿Por qué los pájaros carpinteros tienen cráneos acolchados y plumas rígidas en la cola?",
+            "Why do frogs stay near ponds and damp garden edges?": "¿Por qué las ranas se quedan cerca de estanques y bordes húmedos del jardín?",
+            "What are baby frogs called right after hatching?": "¿Cómo se llaman las crías de rana justo después de eclosionar?",
+            "What helps frogs make big leaps?": "¿Qué ayuda a las ranas a dar grandes saltos?",
+            "What do many adult pond frogs like to eat?": "¿Qué les gusta comer a muchas ranas adultas de estanque?",
+            "How does a bushy tail help squirrels in the trees?": "¿Cómo ayuda una cola frondosa a las ardillas en los árboles?",
+            "What do squirrels often hide in fall for later?": "¿Qué suelen esconder las ardillas en otoño para después?",
+            "What do squirrels use to grip tree bark when climbing?": "¿Qué usan las ardillas para sujetarse a la corteza al trepar?",
+            "What is a leafy tree-top squirrel nest called?": "¿Cómo se llama el nido frondoso de una ardilla en la copa de un árbol?"
+          },
+          opts: {
+            "Sharp eyes & swooping": "Vista aguda y picada",
+            "By barking like dogs": "Ladrando como perros",
+            "By hiding underground all day": "Escondiéndose bajo tierra todo el día",
+            "Broad wings & tail": "Alas anchas y cola",
+            "Flippers on their back": "Aletas en la espalda",
+            "Carrying balloons": "Cargando globos",
+            "Talons": "Garras (talones)",
+            "Hooves": "Pezuñas",
+            "Antennae": "Antenas",
+            "Wide view of the yard": "Vista amplia del patio",
+            "To hide from sunlight": "Para ocultarse de la luz solar",
+            "To dig for potatoes": "Para cavar papas",
+            "Short & hooked": "Corto y ganchudo",
+            "Long & flat like a spoon": "Largo y plano como cuchara",
+            "Straight like a straw": "Recto como popote",
+            "Sun-dappled forest camo": "Camuflaje de luz en el bosque",
+            "Spots glow in the dark like flashlights": "Brillan en la oscuridad como linternas",
+            "Spots help them swim like whales": "Les ayudan a nadar como ballenas",
+            "Dawn & dusk": "Amanecer y atardecer",
+            "Only at midnight with sirens": "Solo a medianoche con sirenas",
+            "Inside the microwave": "Dentro del microondas",
+            "Doe": "Cierva / hembra",
+            "Cub": "Cachorro",
+            "Hen": "Gallina",
+            "Flicking their white tail": "Moviendo su cola blanca",
+            "Ringing a bell": "Tocando una campana",
+            "Flashing headlights": "Encendiendo faros",
+            "Herbivores (plants)": "Herbívoros (plantas)",
+            "Deep-sea sharks": "Tiburones de aguas profundas",
+            "Rock miners": "Mineros de rocas",
+            "Soil pH & aluminum": "pH del suelo y aluminio",
+            "Painting the leaves with crayons": "Pintando las hojas con crayones",
+            "Turning on the porch light": "Encendiendo la luz del porche",
+            "Banana plant": "Platanero",
+            "Cactus needle": "Espina de cactus",
+            "Pinecone": "Piña de pino",
+            "Prickles (thorns)": "Aguijones (espinas)",
+            "Wheels": "Ruedas",
+            "Feathers": "Plumas",
+            "Food (sugars)": "Alimento (azúcares)",
+            "Plastic toys": "Juguetes de plástico",
+            "Glass bottles": "Botellas de vidrio",
+            "Big clustered flower heads": "Grandes racimos de flores",
+            "They grow underground like carrots": "Crecen bajo tierra como zanahorias",
+            "They bark at mail carriers": "Ladran a los carteros",
+            "Slow down in deep water": "Reducen su ritmo en aguas profundas",
+            "They grow legs and walk to Florida": "Les crecen patas y caminan a Florida",
+            "They turn into ice cubes until spring": "Se vuelven cubos de hielo hasta la primavera",
+            "Gills": "Branquias",
+            "Snorkels": "Esnórqueles",
+            "Wings": "Alas",
+            "Stays warmer near the bottom": "Se mantiene más tibia en el fondo",
+            "Koi can play basketball": "Los koi pueden jugar básquetbol",
+            "Water turns into soup": "El agua se convierte en sopa",
+            "Barbels": "Barbillas",
+            "Antlers": "Astas",
+            "Flippers": "Aletas",
+            "Red-headed woodpecker": "Carpintero cabecirrojo",
+            "Opossum": "Zarigüeya",
+            "Koi fish": "Pez koi",
+            "They are marsupials (pouches)": "Son marsupiales (con bolsa)",
+            "They fly south in V-shapes": "Vuelan al sur en V",
+            "They have six legs": "Tienen seis patas",
+            "Mask & rings": " antifaz y anillos",
+            "Polka-dot sunglasses": "Lentes de lunares",
+            "Striped helmet": "Casco rayado",
+            "Bracing & tapping wood": "Apoyo y golpeteo en la madera",
+            "Swimming upside down": "Nadando boca abajo",
+            "Building igloos": "Construyendo iglús",
+            "Their thin skin absorbs moisture and helps them breathe": "Su piel fina absorbe humedad y ayuda a respirar",
+            "They need salt water to grow shells": "Necesitan agua salada para formar caparazón",
+            "They cannot walk on grass": "No pueden caminar sobre el pasto",
+            "Tadpoles": "Renacuajos",
+            "Kittens": "Gatitos",
+            "Puppies": "Cachorros",
+            "Long, strong hind legs": "Patas traseras largas y fuertes",
+            "Tiny rubber wheels": "Rueditas de hule",
+            "Wooden stilts": "Zancos de madera",
+            "Insects & bugs": "Insectos y bichos",
+            "Pizza crusts": "Orillas de pizza",
+            "Coins": "Monedas",
+            "Balance when leaping and warmth in cold weather": "Equilibrio al saltar y abrigo en el frío",
+            "Digging underwater tunnels": "Excavando túneles submarinos",
+            "Camouflaging as tree bark": "Camuflándose como corteza",
+            "Acorns & nuts": "Bellotas y nueces",
+            "Umbrellas": "Paraguas",
+            "Shoes": "Zapatos",
+            "Sharp claws": "Garras afiladas",
+            "Suction cups": "Ventosas",
+            "Magnets": "Imanes",
+            "Drey": "Nido arbóreo (drey)",
+            "Hive": "Colmena",
+            "Burrow": "Madriguera"
+          }
+        }
+      };
+
+      function getCurrentQuizLang() {
+        try {
+          const s = localStorage.getItem("woodland_lang") || "en";
+          return s.split("-")[0];
+        } catch (_) {
+          return "en";
+        }
+      }
+
+      function locQuizTitle(item) {
+        const l = getCurrentQuizLang();
+        const entry = QUIZ_I18N[l]?.topics?.[item.title];
+        return entry ? entry[0] : item.title;
+      }
+
+      function locQuizSub(item) {
+        const l = getCurrentQuizLang();
+        const entry = QUIZ_I18N[l]?.topics?.[item.title];
+        return entry ? entry[1] : item.subtitle;
+      }
+
+      function locQuizQ(q) {
+        const l = getCurrentQuizLang();
+        return QUIZ_I18N[l]?.q?.[q] || q;
+      }
+
+      function locQuizOpt(opt) {
+        const l = getCurrentQuizLang();
+        return QUIZ_I18N[l]?.opts?.[opt] || opt;
+      }
+
+      function syncQuizChromeLocalization() {
+        const l = getCurrentQuizLang();
+        const pack = QUIZ_I18N[l];
+        const h2 = document.querySelector("#kids-quiz-game h2");
+        const meta = document.querySelector("#kids-quiz-game .kids-game-topbar .meta");
+        if (h2) h2.textContent = pack ? pack.title : "Nature Quiz";
+        if (meta) meta.textContent = pack ? pack.hint : "Tap any of the 4 square sections to take a quiz.";
+        if (newRoundBtn) newRoundBtn.textContent = pack ? pack.newRound : "New Round";
+        if (closeBtn) closeBtn.textContent = pack ? pack.close : "Close";
+        updateScore();
+      }
+
       const POOLS = {
         hawk: [
           {
@@ -4175,7 +4372,7 @@
       }
 
       function updateScore() {
-        if (scoreBadge) scoreBadge.textContent = `Score: ${score} / 4`;
+        const _ql = QUIZ_I18N[getCurrentQuizLang()]; if (scoreBadge) scoreBadge.textContent = `${_ql ? _ql.score : "Score"}: ${score} / 4`;
       }
 
       function buildRound() {
@@ -4224,8 +4421,8 @@
             <button type="button" class="kids-quad-btn${isSolved ? " solved" : ""}${isSelected ? " selected" : ""}" data-idx="${idx}" aria-pressed="${isSelected}" aria-label="${label}: ${item.title}">
               <span class="kids-quad-badge">${isSolved ? `✓ ${label}` : label}</span>
               <span class="kids-quad-art">${item.art}</span>
-              <span class="kids-quad-title">${item.title}</span>
-              <span class="kids-quad-sub">${item.subtitle}</span>
+              <span class="kids-quad-title">${locQuizTitle(item)}</span>
+              <span class="kids-quad-sub">${locQuizSub(item)}</span>
             </button>
           `;
         }).join("");
@@ -4247,13 +4444,13 @@
         if (typeof window.triggerTranslateRescan === "function") {
           window.triggerTranslateRescan();
         }
-        topicEl.textContent = `Quiz #${idx + 1} · ${item.title}`;
-        questionEl.textContent = item.q;
+        const _ql = QUIZ_I18N[getCurrentQuizLang()]; topicEl.textContent = `${_ql ? _ql.quizLabel : "Quiz"} #${idx + 1} · ${locQuizTitle(item)}`;
+        questionEl.textContent = locQuizQ(item.q);
         factEl.hidden = true;
         factEl.textContent = "";
 
         optionsEl.innerHTML = item.opts.map((opt, oIdx) => `
-          <button type="button" class="kids-quiz-opt" data-opt="${oIdx}">${opt}</button>
+          <button type="button" class="kids-quiz-opt" data-opt="${oIdx}">${locQuizOpt(opt)}</button>
         `).join("");
 
         optionsEl.querySelectorAll(".kids-quiz-opt").forEach((optBtn) => {
@@ -4269,12 +4466,12 @@
                 updateScore();
                 renderBoard();
               }
-              factEl.textContent = "Nice job! " + item.fact;
+              const _ql = QUIZ_I18N[getCurrentQuizLang()]; factEl.textContent = (_ql ? _ql.niceJob : "Nice job! ") + item.fact;
             } else {
               optBtn.classList.add("wrong");
               const rightBtn = optionsEl.querySelector(`[data-opt="${item.answer}"]`);
               rightBtn?.classList.add("correct");
-              factEl.textContent = "Good try! " + item.fact;
+              const _ql = QUIZ_I18N[getCurrentQuizLang()]; factEl.textContent = (_ql ? _ql.goodTry : "Good try! ") + item.fact;
               if (currentRound.length === 4 && answeredIds.size === 4 && solvedIds.size < 4) {
                 renderBoard();
                 return;
@@ -4295,6 +4492,8 @@
         optionsEl.innerHTML = "";
         renderBoard();
       });
+      syncQuizChromeLocalization();
+      window.addEventListener("click", (e) => { if (e.target?.closest?.(".lang-option")) { setTimeout(() => { syncQuizChromeLocalization(); renderBoard(); }, 60); } });
       buildRound();
       hideKidsGame();
     })();
