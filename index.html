@@ -3185,127 +3185,158 @@
       if (!board || !panel) return;
 
       const SVG_ART = {
-        hawk: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic comic hawk">
+        hawk: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic red-tailed hawk illustration">
           <defs>
-            <linearGradient id="skyHawk" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#dce8e2"/>
-              <stop offset="100%" stop-color="#eef3ec"/>
+            <linearGradient id="hawkSkyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c9dcd4"/>
+              <stop offset="65%" stop-color="#e5ede6"/>
+              <stop offset="100%" stop-color="#f6f3e8"/>
             </linearGradient>
-            <linearGradient id="featherBrown" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#9e6d43"/>
-              <stop offset="60%" stop-color="#754b2a"/>
-              <stop offset="100%" stop-color="#4e3019"/>
+            <linearGradient id="hawkPlumage" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8b5a34"/>
+              <stop offset="55%" stop-color="#613c21"/>
+              <stop offset="100%" stop-color="#3c2413"/>
             </linearGradient>
+            <pattern id="hawkHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#1b221e" stroke-width="0.9" opacity="0.28"/>
+            </pattern>
           </defs>
-          <rect x="0" y="0" width="240" height="240" fill="url(#skyHawk)"/>
-          <path d="M0 198 Q65 180 130 192 T240 186 L240 240 L0 240 Z" fill="#9fb59e" stroke="#1b221e" stroke-width="2.5"/>
-          <path d="M18 240 Q42 184 68 156 L86 168 L60 240 Z" fill="#6d5642" stroke="#1b221e" stroke-width="2.5"/>
-          <!-- Layered wing feathers -->
-          <path d="M114 90 Q168 48 224 88 Q208 118 184 122 Q196 140 174 150 Q154 146 122 128 Z" fill="url(#featherBrown)" stroke="#1b221e" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M132 86 Q172 68 206 94 M138 102 Q174 90 198 112 M134 116 Q162 114 182 134" fill="none" stroke="#1b221e" stroke-width="2"/>
-          <!-- Body with belly barring -->
-          <path d="M84 82 Q114 70 138 102 Q152 146 138 182 L104 184 Q84 150 84 82 Z" fill="#efe6d5" stroke="#1b221e" stroke-width="3"/>
-          <path d="M98 134 Q118 130 136 135 M99 148 Q119 144 138 149 M102 162 Q120 159 138 163" fill="none" stroke="#7d5a3c" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- Head & hooked beak -->
-          <path d="M76 68 Q94 46 116 58 Q126 72 118 92 L82 94 Z" fill="#9e6d43" stroke="#1b221e" stroke-width="3"/>
-          <path d="M78 66 L54 76 L62 88 L76 84 Q84 94 74 100 L86 92 Z" fill="#e8b241" stroke="#1b221e" stroke-width="2.6" stroke-linejoin="round"/>
-          <circle cx="94" cy="72" r="5.5" fill="#f7d046" stroke="#1b221e" stroke-width="1.8"/>
-          <circle cx="94.5" cy="72" r="2.7" fill="#1b221e"/>
-          <circle cx="93" cy="70.5" r="1.2" fill="#fff"/>
+          <rect x="0" y="0" width="240" height="240" fill="url(#hawkSkyGrad)"/>
+          <!-- Distant wooded ridge & fine-line clouds -->
+          <path d="M0 165 Q36 142 74 156 T152 148 T240 158 L240 240 L0 240 Z" fill="#b7cab9" stroke="#1b221e" stroke-width="1.5"/>
+          <path d="M0 192 Q58 176 118 188 T240 184 L240 240 L0 240 Z" fill="#8ea993" stroke="#1b221e" stroke-width="1.8"/>
+          <!-- Weathered branch perch -->
+          <path d="M12 234 Q46 184 82 152 L106 160 Q74 196 46 240 Z" fill="#6f533a" stroke="#1b221e" stroke-width="2.4"/>
+          <path d="M24 226 Q52 186 78 160 M40 228 Q64 194 88 168" fill="none" stroke="#1b221e" stroke-width="1.2" opacity="0.6"/>
+          <!-- Outspread realistic wing -->
+          <path d="M114 86 Q152 44 218 68 Q228 96 206 118 Q218 134 194 148 Q198 164 170 170 Q144 160 120 132 Z" fill="url(#hawkPlumage)" stroke="#1b221e" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M114 86 Q152 44 218 68 Q228 96 206 118 Q218 134 194 148 Q198 164 170 170 Q144 160 120 132 Z" fill="url(#hawkHatch)"/>
+          <path d="M124 88 Q166 64 212 80 M132 102 Q170 86 206 104 M134 116 Q166 112 194 134 M130 128 Q158 134 178 156" fill="none" stroke="#1b221e" stroke-width="1.4"/>
+          <!-- Tail feathers -->
+          <path d="M132 158 L168 206 L146 212 L118 174 Z" fill="#9c422a" stroke="#1b221e" stroke-width="2.2"/>
+          <!-- Sculpted torso & chest barring -->
+          <path d="M84 82 Q114 68 138 98 Q152 140 138 178 L104 180 Q82 142 84 82 Z" fill="#f3ecdc" stroke="#1b221e" stroke-width="2.4"/>
+          <path d="M96 118 Q118 114 136 118 M97 131 Q119 127 138 131 M99 144 Q120 140 140 144 M102 157 Q122 154 139 158 M104 169 Q122 167 137 170" fill="none" stroke="#6c492d" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Head & raptor beak -->
+          <path d="M74 68 Q92 44 116 56 Q126 70 118 92 L82 94 Z" fill="#7c502e" stroke="#1b221e" stroke-width="2.4"/>
+          <path d="M76 66 L50 76 L58 86 L74 82 Q82 94 72 102 L86 92 Z" fill="#dfa534" stroke="#1b221e" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M62 79 L78 80" stroke="#1b221e" stroke-width="1.5"/>
+          <circle cx="95" cy="70" r="5.6" fill="#f6cf42" stroke="#1b221e" stroke-width="1.5"/>
+          <circle cx="95.5" cy="70" r="2.8" fill="#1b221e"/>
+          <circle cx="94" cy="68.5" r="1.1" fill="#fff"/>
           <!-- Talons -->
-          <path d="M112 184 L106 204 M126 184 L132 204" stroke="#e8b241" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M106 204 L96 212 M106 204 L108 214 M132 204 L124 214 M132 204 L142 212" stroke="#1b221e" stroke-width="3" stroke-linecap="round"/>
+          <path d="M110 179 L102 198 M126 179 L134 198" stroke="#dfa534" stroke-width="4" stroke-linecap="round"/>
+          <path d="M102 198 L91 206 M102 198 L104 209 M102 198 L113 207 M134 198 L124 208 M134 198 L138 210 M134 198 L146 205" fill="none" stroke="#1b221e" stroke-width="2.2" stroke-linecap="round"/>
         </svg>`,
-        deer: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic comic doe and fawn">
+        deer: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic doe and fawn in woodland meadow">
           <defs>
-            <linearGradient id="coatDoe" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#c9935b"/>
-              <stop offset="100%" stop-color="#966538"/>
+            <linearGradient id="meadowGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#dfeae2"/>
+              <stop offset="100%" stop-color="#f5f1e6"/>
+            </linearGradient>
+            <linearGradient id="doeFur" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c38d58"/>
+              <stop offset="70%" stop-color="#9b693c"/>
+              <stop offset="100%" stop-color="#744b28"/>
             </linearGradient>
           </defs>
-          <rect x="0" y="0" width="240" height="240" fill="#e7efe5"/>
-          <path d="M0 176 Q120 158 240 178 L240 240 L0 240 Z" fill="#9fb89b" stroke="#1b221e" stroke-width="2.5"/>
-          <path d="M0 198 Q120 184 240 202 L240 240 L0 240 Z" fill="#7f9c7c" stroke="#1b221e" stroke-width="2"/>
-          <!-- Mother doe -->
-          <path d="M112 128 Q166 104 206 132 Q216 156 198 176 L132 178 Z" fill="url(#coatDoe)" stroke="#1b221e" stroke-width="3"/>
-          <path d="M138 174 L132 214 M154 176 L152 216 M184 174 L190 215 M198 168 L208 212" stroke="#5c3d22" stroke-width="7.5" stroke-linecap="round"/>
-          <path d="M138 174 L132 214 M154 176 L152 216 M184 174 L190 215 M198 168 L208 212" stroke="#1b221e" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M126 132 L106 78 L128 74 L144 124 Z" fill="url(#coatDoe)" stroke="#1b221e" stroke-width="3"/>
-          <ellipse cx="110" cy="68" rx="18" ry="12" transform="rotate(-18 110 68)" fill="#b8824c" stroke="#1b221e" stroke-width="2.6"/>
-          <ellipse cx="128" cy="62" rx="16" ry="7" transform="rotate(-28 128 62)" fill="#966538" stroke="#1b221e" stroke-width="2.2"/>
-          <circle cx="105" cy="66" r="3" fill="#1b221e"/>
-          <!-- Fawn with spots -->
-          <path d="M34 176 Q66 152 104 168 Q114 186 98 202 L44 202 Z" fill="#cf9c68" stroke="#1b221e" stroke-width="2.8"/>
-          <circle cx="58" cy="176" r="3.4" fill="#fff8cf"/><circle cx="70" cy="173" r="3.4" fill="#fff8cf"/><circle cx="82" cy="177" r="3.2" fill="#fff8cf"/>
-          <circle cx="64" cy="186" r="3" fill="#fff8cf"/><circle cx="78" cy="187" r="3" fill="#fff8cf"/>
-          <path d="M50 200 L46 226 M64 201 L63 226 M88 200 L92 226 M98 196 L105 224" stroke="#7a512c" stroke-width="5.5" stroke-linecap="round"/>
-          <path d="M50 200 L46 226 M64 201 L63 226 M88 200 L92 226 M98 196 L105 224" stroke="#1b221e" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="40" cy="158" r="14" fill="#cf9c68" stroke="#1b221e" stroke-width="2.6"/>
-          <circle cx="35" cy="156" r="2.5" fill="#1b221e"/>
-        </svg>`,
-        plants: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Banana leaves, rose, and pink and blue hydrangeas">
-          <rect x="0" y="0" width="240" height="240" fill="#eef4ee"/>
-          <path d="M0 204 Q120 192 240 206 L240 240 L0 240 Z" fill="#89a88a" stroke="#1b221e" stroke-width="2.5"/>
-          <!-- Banana plant leaf -->
-          <path d="M26 210 Q48 110 18 22 Q96 42 118 128 Q84 134 52 210 Z" fill="#5e946c" stroke="#1b221e" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M28 208 Q60 124 98 62" fill="none" stroke="#1b221e" stroke-width="2.2"/>
-          <!-- Pink hydrangea cluster -->
-          <g stroke="#1b221e" stroke-width="1.8">
-            <circle cx="136" cy="144" r="11" fill="#f3a6b8"/><circle cx="152" cy="138" r="11" fill="#e88aa2"/>
-            <circle cx="144" cy="124" r="11" fill="#f6bcc9"/><circle cx="126" cy="130" r="10" fill="#e88aa2"/>
-            <circle cx="138" cy="158" r="10" fill="#d9728d"/>
+          <rect x="0" y="0" width="240" height="240" fill="url(#meadowGrad)"/>
+          <!-- Soft distant treeline & meadow grasses -->
+          <path d="M0 156 Q28 134 56 148 Q88 126 124 146 Q168 124 210 144 L240 138 L240 240 L0 240 Z" fill="#bfd0be" stroke="#1b221e" stroke-width="1.4"/>
+          <path d="M0 176 Q120 162 240 178 L240 240 L0 240 Z" fill="#95ae92" stroke="#1b221e" stroke-width="1.8"/>
+          <path d="M16 236 L20 198 M28 238 L33 204 M206 238 L212 200 M222 238 L229 208" fill="none" stroke="#4f6c4d" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Mother Doe -->
+          <path d="M110 124 Q162 96 206 126 Q218 150 202 174 L132 176 Z" fill="url(#doeFur)" stroke="#1b221e" stroke-width="2.4"/>
+          <path d="M132 166 Q168 176 198 166" fill="none" stroke="#e9dec9" stroke-width="4" opacity="0.65"/>
+          <path d="M138 172 L131 218 M154 174 L152 220 M184 172 L192 219 M198 166 L210 214" stroke="#6c4728" stroke-width="7.2" stroke-linecap="round"/>
+          <path d="M138 172 L131 218 M154 174 L152 220 M184 172 L192 219 M198 166 L210 214" stroke="#1b221e" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M124 130 L103 74 L126 70 L143 122 Z" fill="url(#doeFur)" stroke="#1b221e" stroke-width="2.4"/>
+          <path d="M114 86 L122 118 M122 84 L130 116" fill="none" stroke="#1b221e" stroke-width="1.2" opacity="0.55"/>
+          <ellipse cx="107" cy="64" rx="19" ry="12" transform="rotate(-16 107 64)" fill="#b47e4a" stroke="#1b221e" stroke-width="2.2"/>
+          <ellipse cx="127" cy="57" rx="16" ry="7" transform="rotate(-28 127 57)" fill="#946338" stroke="#1b221e" stroke-width="1.8"/>
+          <circle cx="102" cy="62" r="3.2" fill="#1b221e"/><circle cx="101" cy="61" r="1.1" fill="#fff"/>
+          <circle cx="91" cy="69" r="2.2" fill="#2b211a"/>
+          <!-- Fawn with realistic dapple spots -->
+          <path d="M32 178 Q66 152 104 168 Q116 186 100 204 L42 204 Z" fill="#cb9762" stroke="#1b221e" stroke-width="2.2"/>
+          <g fill="#fff6d6" stroke="#8a5a32" stroke-width="0.6">
+            <ellipse cx="56" cy="176" rx="4" ry="2.8"/><ellipse cx="69" cy="173" rx="4.2" ry="3"/><ellipse cx="83" cy="177" rx="3.8" ry="2.7"/>
+            <ellipse cx="62" cy="186" rx="3.6" ry="2.5"/><ellipse cx="77" cy="187" rx="3.6" ry="2.5"/><ellipse cx="90" cy="185" rx="3" ry="2.2"/>
           </g>
-          <!-- Blue hydrangea cluster (acidic soil) -->
-          <g stroke="#1b221e" stroke-width="1.8">
-            <circle cx="188" cy="152" r="11" fill="#7faad4"/><circle cx="204" cy="146" r="11" fill="#6393c4"/>
-            <circle cx="196" cy="132" r="11" fill="#9bc0e3"/><circle cx="178" cy="138" r="10" fill="#6393c4"/>
-            <circle cx="190" cy="166" r="10" fill="#4f7eb0"/>
-          </g>
-          <!-- Detailed rose -->
-          <path d="M166 212 L166 112" stroke="#2d6a4f" stroke-width="5" stroke-linecap="round"/>
-          <path d="M166 176 Q142 162 146 184 Q158 188 166 176 Z" fill="#4f8564" stroke="#1b221e" stroke-width="2"/>
-          <circle cx="166" cy="96" r="26" fill="#d64b68" stroke="#1b221e" stroke-width="2.8"/>
-          <path d="M150 94 Q166 74 182 94 Q174 114 166 114 Q158 114 150 94 Z" fill="#f0899f" stroke="#1b221e" stroke-width="2"/>
-          <path d="M158 94 Q166 84 174 94" fill="none" stroke="#1b221e" stroke-width="2"/>
+          <path d="M48 202 L43 228 M64 203 L63 228 M88 202 L93 228 M99 197 L107 226" stroke="#764d2b" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M48 202 L43 228 M64 203 L63 228 M88 202 L93 228 M99 197 L107 226" stroke="#1b221e" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="38" cy="158" r="13.5" fill="#cb9762" stroke="#1b221e" stroke-width="2.2"/>
+          <ellipse cx="48" cy="148" rx="10" ry="5" transform="rotate(-24 48 148)" fill="#a87443" stroke="#1b221e" stroke-width="1.6"/>
+          <circle cx="33" cy="156" r="2.5" fill="#1b221e"/>
         </svg>`,
-        koi: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic comic koi fish in pond">
+        plants: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic banana leaves, rose, and pink and blue hydrangeas">
+          <rect x="0" y="0" width="240" height="240" fill="#edf4ee"/>
+          <path d="M0 202 Q120 188 240 204 L240 240 L0 240 Z" fill="#89a88a" stroke="#1b221e" stroke-width="2"/>
+          <!-- Banana leaf with midrib & veins -->
+          <path d="M24 214 Q46 112 16 18 Q98 38 122 128 Q84 136 52 214 Z" fill="#599168" stroke="#1b221e" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M26 210 Q60 124 98 62" fill="none" stroke="#234832" stroke-width="2.2"/>
+          <path d="M44 152 L66 142 M52 122 L78 110 M56 92 L82 80" stroke="#234832" stroke-width="1.2" opacity="0.7"/>
+          <!-- Pink hydrangea (lower acidity) -->
+          <g stroke="#1b221e" stroke-width="1.4">
+            <circle cx="122" cy="146" r="10" fill="#f3a6b8"/><circle cx="138" cy="138" r="10.5" fill="#e88aa2"/>
+            <circle cx="130" cy="124" r="10" fill="#f7c4d0"/><circle cx="114" cy="132" r="9.5" fill="#e47f98"/>
+            <circle cx="128" cy="158" r="9.5" fill="#d9728d"/>
+          </g>
+          <!-- Blue hydrangea (acidic soil) -->
+          <g stroke="#1b221e" stroke-width="1.4">
+            <circle cx="196" cy="154" r="10.5" fill="#7faad4"/><circle cx="212" cy="146" r="10" fill="#6393c4"/>
+            <circle cx="204" cy="132" r="10.5" fill="#9bc0e3"/><circle cx="186" cy="138" r="9.5" fill="#6393c4"/>
+            <circle cx="198" cy="168" r="9.5" fill="#4f7eb0"/>
+          </g>
+          <!-- Stem & layered botanical rose -->
+          <path d="M166 214 L166 106" stroke="#2d6a4f" stroke-width="4.6" stroke-linecap="round"/>
+          <path d="M166 176 Q140 158 144 184 Q158 188 166 176 Z" fill="#4c8462" stroke="#1b221e" stroke-width="1.8"/>
+          <path d="M166 164 Q192 146 188 172 Q174 176 166 164 Z" fill="#4c8462" stroke="#1b221e" stroke-width="1.8"/>
+          <circle cx="166" cy="92" r="28" fill="#c94360" stroke="#1b221e" stroke-width="2.4"/>
+          <path d="M144 92 Q166 66 188 92 Q178 118 166 118 Q154 118 144 92 Z" fill="#e56f89" stroke="#1b221e" stroke-width="1.8"/>
+          <path d="M154 92 Q166 76 178 92 Q170 106 166 106 Q162 106 154 92 Z" fill="#f4a2b4" stroke="#1b221e" stroke-width="1.6"/>
+        </svg>`,
+        koi: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic koi fish swimming in pond">
           <defs>
-            <linearGradient id="pondWater" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#c6dedd"/>
-              <stop offset="100%" stop-color="#8ab3b0"/>
+            <linearGradient id="koiPondGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c3dedc"/>
+              <stop offset="55%" stop-color="#9cc2bf"/>
+              <stop offset="100%" stop-color="#7ca6a3"/>
             </linearGradient>
           </defs>
-          <rect x="0" y="0" width="240" height="240" fill="url(#pondWater)"/>
-          <path d="M24 58 Q120 38 216 62" fill="none" stroke="#5b8684" stroke-width="2.2" opacity="0.7"/>
-          <path d="M28 186 Q120 208 214 182" fill="none" stroke="#5b8684" stroke-width="2.2" opacity="0.7"/>
-          <!-- Kohaku koi -->
-          <path d="M36 122 Q86 68 156 94 Q194 108 216 88 L204 124 L218 156 Q180 144 150 156 Q92 178 36 122 Z" fill="#fbfaf5" stroke="#1b221e" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M68 106 Q92 84 114 106 Q104 126 80 124 Z" fill="#e5633a" stroke="#1b221e" stroke-width="2"/>
-          <path d="M134 104 Q158 92 176 116 Q162 138 138 128 Z" fill="#e5633a" stroke="#1b221e" stroke-width="2"/>
-          <circle cx="58" cy="116" r="4" fill="#1b221e"/>
-          <path d="M40 116 Q32 108 28 112 M40 126 Q32 134 28 130" fill="none" stroke="#1b221e" stroke-width="2"/>
+          <rect x="0" y="0" width="240" height="240" fill="url(#koiPondGrad)"/>
+          <path d="M18 54 Q120 34 222 58" fill="none" stroke="#4f7c79" stroke-width="1.8" opacity="0.75"/>
+          <path d="M36 74 Q120 60 204 78" fill="none" stroke="#eef8f7" stroke-width="1.4" opacity="0.65"/>
+          <path d="M24 190 Q120 214 218 184" fill="none" stroke="#4f7c79" stroke-width="1.8" opacity="0.75"/>
+          <!-- Sculpted Kohaku koi -->
+          <path d="M34 122 Q88 64 158 92 Q196 106 220 84 L206 124 L222 162 Q180 146 148 160 Q90 182 34 122 Z" fill="#fbf9f3" stroke="#1b221e" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M116 82 Q138 64 154 88" fill="#e5633a" fill-opacity="0.45" stroke="#1b221e" stroke-width="1.5"/>
+          <path d="M68 106 Q92 80 116 106 Q104 128 78 126 Z" fill="#e5633a" stroke="#1b221e" stroke-width="1.8"/>
+          <path d="M134 104 Q160 88 180 116 Q164 140 138 130 Z" fill="#e5633a" stroke="#1b221e" stroke-width="1.8"/>
+          <path d="M74 114 Q118 118 168 118" fill="none" stroke="#1b221e" stroke-width="1.1" opacity="0.4"/>
+          <circle cx="57" cy="115" r="4.2" fill="#1b221e"/><circle cx="56" cy="114" r="1.3" fill="#fff"/>
+          <path d="M38 115 Q28 106 24 111 M38 126 Q28 136 24 131" fill="none" stroke="#1b221e" stroke-width="1.8"/>
           <!-- Lily pad -->
-          <path d="M168 48 A26 26 0 1 0 194 64 L172 56 Z" fill="#4f8564" stroke="#1b221e" stroke-width="2.4"/>
+          <path d="M168 46 A28 28 0 1 0 196 64 L173 55 Z" fill="#4c8462" stroke="#1b221e" stroke-width="2.1"/>
         </svg>`,
-        woodland: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic comic raccoon, opossum, and red-headed woodpecker">
+        woodland: `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;" role="img" aria-label="Realistic raccoon, opossum, and red-headed woodpecker">
           <rect x="0" y="0" width="240" height="240" fill="#ece6d6"/>
-          <path d="M0 190 Q120 176 240 192 L240 240 L0 240 Z" fill="#95ad92" stroke="#1b221e" stroke-width="2.5"/>
-          <!-- Tree trunk with red-headed woodpecker -->
-          <rect x="184" y="0" width="56" height="214" fill="#8b6946" stroke="#1b221e" stroke-width="3"/>
-          <path d="M198 18 L198 190 M218 42 L218 205" stroke="#5c4228" stroke-width="2"/>
-          <path d="M174 72 Q192 66 196 92 Q196 122 178 134 L160 114 Z" fill="#fbfaf5" stroke="#1b221e" stroke-width="2.6"/>
-          <circle cx="174" cy="76" r="15" fill="#c93524" stroke="#1b221e" stroke-width="2.6"/>
-          <path d="M158 74 L138 78 L158 83 Z" fill="#1b221e"/>
-          <circle cx="168" cy="74" r="2.6" fill="#1b221e"/>
+          <path d="M0 188 Q120 172 240 190 L240 240 L0 240 Z" fill="#95ad92" stroke="#1b221e" stroke-width="2"/>
+          <!-- Bark trunk & red-headed woodpecker -->
+          <rect x="182" y="0" width="58" height="218" fill="#856341" stroke="#1b221e" stroke-width="2.4"/>
+          <path d="M196 14 L196 198 M212 28 L212 212 M226 10 L226 192" stroke="#533920" stroke-width="1.6"/>
+          <path d="M172 70 Q192 64 196 92 Q196 124 178 136 L158 114 Z" fill="#fbfaf5" stroke="#1b221e" stroke-width="2.2"/>
+          <circle cx="173" cy="75" r="15.5" fill="#c93524" stroke="#1b221e" stroke-width="2.2"/>
+          <path d="M157 73 L135 78 L157 83 Z" fill="#1b221e"/>
+          <circle cx="168" cy="73" r="2.7" fill="#1b221e"/>
           <!-- Raccoon -->
-          <ellipse cx="64" cy="176" rx="38" ry="24" fill="#7c8782" stroke="#1b221e" stroke-width="2.8"/>
-          <path d="M24 176 Q10 162 18 148 M28 184 Q14 188 16 198" fill="none" stroke="#1b221e" stroke-width="6" stroke-linecap="round"/>
-          <ellipse cx="44" cy="162" rx="18" ry="14" fill="#8e9994" stroke="#1b221e" stroke-width="2.5"/>
-          <path d="M34 158 Q44 166 56 158" fill="none" stroke="#1b221e" stroke-width="5.5" stroke-linecap="round"/>
+          <ellipse cx="64" cy="176" rx="39" ry="24" fill="#7a8580" stroke="#1b221e" stroke-width="2.4"/>
+          <path d="M24 176 Q10 162 18 148 M28 184 Q14 188 16 198" fill="none" stroke="#1b221e" stroke-width="5.5" stroke-linecap="round"/>
+          <ellipse cx="44" cy="162" rx="18" ry="14" fill="#929d98" stroke="#1b221e" stroke-width="2.2"/>
+          <path d="M33 158 Q44 166 56 158" fill="none" stroke="#1b221e" stroke-width="5" stroke-linecap="round"/>
           <!-- Opossum -->
-          <ellipse cx="136" cy="194" rx="34" ry="20" fill="#d9d5c9" stroke="#1b221e" stroke-width="2.6"/>
-          <circle cx="106" cy="188" r="12" fill="#efeae0" stroke="#1b221e" stroke-width="2.4"/>
-          <circle cx="102" cy="186" r="2.3" fill="#1b221e"/>
+          <ellipse cx="136" cy="194" rx="35" ry="20" fill="#d9d5c9" stroke="#1b221e" stroke-width="2.2"/>
+          <circle cx="105" cy="188" r="12" fill="#efeae0" stroke="#1b221e" stroke-width="2.1"/>
+          <circle cx="101" cy="186" r="2.3" fill="#1b221e"/>
         </svg>`
       };
       const POOLS = {
