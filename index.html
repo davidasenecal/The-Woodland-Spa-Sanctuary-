@@ -114,13 +114,14 @@
     nav > a[href="#reviews"] {
       background: #a9a7c2;
       color: #fff8cf;
-      font-size: clamp(0.68rem, 2.15vw, 0.88rem);
+      font-size: clamp(0.92rem, 2.9vw, 1.16rem);
       font-weight: 700;
       letter-spacing: -0.02em;
-      text-shadow: 0 1px 3px rgba(20, 25, 36, 0.62);
+      white-space: nowrap;
+      text-shadow: 0 1px 4px rgba(12, 16, 26, 0.92), 0 0 2px rgba(12, 16, 26, 0.72);
     }
     nav > a[href="#reviews"]:hover {
-      background: #9795b4;
+      background: #8f8cb0;
       color: #fffce6;
     }
     nav > a,
@@ -131,7 +132,7 @@
       width: 100%;
       background: #a9a7c2;
       min-width: 0;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset -1px 0 0 rgba(27, 34, 30, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset -1px 0 0 rgba(12, 16, 26, 0.24);
     }
 
     nav > a,
@@ -142,26 +143,26 @@
       align-items: center;
       justify-content: center;
       gap: 0.18rem;
-      padding: 0.76rem 0.28rem;
+      padding: 0.92rem 0.34rem;
       border: 0;
       background: #a9a7c2;
       color: #fff8cf;
       text-decoration: none;
       font-family: inherit;
-      font-size: clamp(0.72rem, 2.35vw, 0.92rem);
+      font-size: clamp(0.96rem, 3.05vw, 1.22rem);
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.15;
       letter-spacing: -0.015em;
       white-space: nowrap;
       cursor: pointer;
-      text-shadow: 0 1px 3px rgba(20, 25, 36, 0.62);
+      text-shadow: 0 1px 4px rgba(12, 16, 26, 0.92), 0 0 2px rgba(12, 16, 26, 0.72);
       transition: background 0.15s ease, color 0.15s ease;
     }
 
     nav > a:hover,
     .nav-dropbtn:hover,
     .nav-dropdown.open .nav-dropbtn {
-      background: #9795b4;
+      background: #8f8cb0;
       color: #fffce6;
     }
     @media (min-width: 780px) {
@@ -176,18 +177,20 @@
       nav > a[href="#reviews"] {
         background: #a9a7c2;
         color: #fff8cf;
-        font-size: 0.92rem;
+        font-size: 1.16rem;
         letter-spacing: -0.01em;
+        white-space: nowrap;
       }
       nav > a[href="#reviews"]:hover {
-        background: #9795b4;
+        background: #8f8cb0;
         color: #fffce6;
       }
       nav > a,
       .nav-dropbtn {
-        padding: 0.82rem 0.6rem;
-        font-size: 0.94rem;
+        padding: 0.96rem 0.65rem;
+        font-size: 1.22rem;
         letter-spacing: normal;
+        white-space: nowrap;
       }
     }
 
@@ -1525,6 +1528,13 @@
             <div class="place-body">
               <span class="place-name">Desi Tadka</span>
               <span class="place-meta">~5 miles · Indian restaurant, Delaware, OH</span>
+            </div>
+          </div>
+          <div class="place-card">
+            <div class="place-thumb">🏈</div>
+            <div class="place-body">
+              <a class="place-name" href="https://www.scoreboardpubngrill.com" target="_blank" rel="noopener noreferrer">Scoreboard Pub and Grill</a>
+              <span class="place-meta">Sports bar &amp; grill</span>
             </div>
           </div>
         </div>
