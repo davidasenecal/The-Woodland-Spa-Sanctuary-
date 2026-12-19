@@ -200,28 +200,42 @@
     }
     .nav-dropmenu {
       display: none;
-      position: absolute;
-      top: calc(100% + 0.25rem);
-      right: 0;
+      position: fixed;
+      top: calc(var(--header-h, 190px) + 0.25rem);
+      right: 0.5rem;
       left: auto;
       transform: none;
-      min-width: min(220px, 85vw);
+      width: min(300px, calc(100vw - 1rem));
+      min-width: min(220px, calc(100vw - 1rem));
       max-width: calc(100vw - 1rem);
-      max-height: 70vh;
+      max-height: calc(100dvh - var(--header-h, 190px) - 1.25rem);
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       background: #72887d;
       border: 1px solid #b8c2a6;
       border-radius: 12px;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-      padding: 0.4rem;
+      padding: 0.4rem 0.4rem 0.9rem;
       z-index: 60;
       text-align: left;
     }
+    html[dir="rtl"] .nav-dropmenu {
+      right: auto;
+      left: 0.5rem;
+      text-align: right;
+    }
     @media (min-width: 780px) {
       .nav-dropmenu {
+        position: absolute;
+        top: calc(100% + 0.25rem);
         left: 50%;
         right: auto;
         transform: translateX(-50%);
+        width: max-content;
+        max-width: min(380px, calc(100vw - 1.5rem));
+        max-height: min(70vh, calc(100dvh - var(--header-h, 190px) - 1.5rem));
+        padding-bottom: 0.55rem;
       }
     }
     .nav-dropdown.open .nav-dropmenu { display: block; }
@@ -1211,12 +1225,16 @@
       position: absolute;
       top: calc(100% + 0.4rem);
       right: 0;
-      min-width: 170px;
+      min-width: 185px;
+      max-width: calc(100vw - 1.5rem);
+      max-height: calc(100dvh - 5rem);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: #62766d;
       border: 1px solid #b8c2a6;
       border-radius: 12px;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-      padding: 0.38rem;
+      padding: 0.38rem 0.38rem 0.7rem;
       z-index: 90;
     }
     .lang-switcher.open .lang-menu {
@@ -2902,11 +2920,30 @@
     });
     if (areaSelect) applyAreaFilter(areaSelect.value);
 
+    function positionNavDropmenu() {
+      const menu = localDropdown?.querySelector(".nav-dropmenu");
+      if (!menu || !localDropdown?.classList.contains("open")) return;
+      syncHeaderHeightVar();
+      if (window.innerWidth < 780) {
+        const headerRect = siteHeader?.getBoundingClientRect();
+        const topPx = Math.max(64, (headerRect ? headerRect.bottom : 190) + 4);
+        const maxH = Math.max(180, window.innerHeight - topPx - 12);
+        menu.style.top = `${topPx}px`;
+        menu.style.maxHeight = `${maxH}px`;
+      } else {
+        menu.style.top = "";
+        menu.style.maxHeight = "";
+      }
+    }
+
     localDropBtn?.addEventListener("click", (e) => {
       e.stopPropagation();
       const isOpen = localDropdown.classList.toggle("open");
       localDropBtn.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) positionNavDropmenu();
     });
+    window.addEventListener("resize", positionNavDropmenu);
+    window.addEventListener("scroll", positionNavDropmenu, { passive: true });
 
     function openSwimSpaGuideIfTargeted() {
       if (window.location.hash === "#swim-spa") {
