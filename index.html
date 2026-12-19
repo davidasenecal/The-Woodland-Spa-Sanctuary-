@@ -1076,6 +1076,88 @@
       }
     }
 
+  
+    /* Editorial re-theme for Calendar, History, and Nature Quiz */
+    #events-calendar-section.cal-bleed-section {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 6px 20px rgba(23, 37, 29, 0.04);
+    }
+    #events-calendar-section .section-divider {
+      margin-top: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    #events-calendar-section .section-divider h2,
+    #events-calendar-section .meta {
+      color: var(--green);
+    }
+    #spa-events-calendar.cal-widget {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    #spa-events-calendar .cal-title,
+    #spa-events-calendar .cal-month,
+    #spa-events-calendar .cal-name {
+      color: var(--green);
+    }
+    #spa-events-calendar .cal-day-btn.has-event {
+      background: #e3ece6;
+      border-color: var(--green);
+    }
+    #spa-events-calendar .cal-day-btn.selected,
+    #spa-events-calendar .cal-btn:hover {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+    #spa-events-calendar .cal-day-dot {
+      background: var(--green);
+    }
+    #spa-events-calendar .cal-day-btn.selected .cal-day-dot {
+      background: #ffffff;
+    }
+    #history-section.history-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(23, 37, 29, 0.07);
+    }
+    #history-section .history-tab {
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--green);
+      border: 1px solid var(--border);
+    }
+    #history-section .history-tab.active {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+    #kids-quiz-game.kids-game-card {
+      background: var(--green);
+      border: 1px solid var(--green-hover);
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(23, 37, 29, 0.14);
+    }
+    #kids-quiz-game h2 {
+      color: #ffffff !important;
+    }
+    #kids-quiz-game .kids-game-topbar .meta {
+      color: rgba(248, 247, 242, 0.88);
+    }
+    #kids-quiz-game .kids-game-score,
+    #kids-quiz-game .cal-btn {
+      background: #ffffff;
+      color: var(--green);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    #kids-quiz-game .cal-btn:hover {
+      background: var(--paper);
+    }
   </style>
 </head>
 <body id="top">
@@ -2452,7 +2534,7 @@
       "#sleeping": "#sleeping .sleeping-editorial-header",
       "#sanctuary": "#sanctuary h2",
       "#amenities": "#amenities .section-divider",
-      "#events-calendar-section": "#events-title",
+      "#events-calendar-section": "#events-calendar-section",
       "#gallery": "#gallery .section-divider",
       "#local-area": "#local-area .section-divider",
       "#reviews": "#reviews .section-divider",
@@ -4074,7 +4156,7 @@
       const SECTION_MAP = {
         "#sleeping": "#sleeping .sleeping-editorial-header",
         "#amenities": "#amenities .section-divider",
-        "#events-calendar-section": "#events-title",
+        "#events-calendar-section": "#events-calendar-section",
         "#gallery": "#gallery .section-divider",
         "#reviews": "#reviews .section-divider"
       };
@@ -4127,6 +4209,381 @@
       });
     })();
 
+
+    // Festivals & Events Calendar Widget (30-mile radius from 2241 Klondike Rd, Delaware, OH)
+    // Edit this array periodically to add or update upcoming events:
+    const LOCAL_EVENTS = [
+      {
+        month: 11, // 0 = Jan, 11 = Dec
+        day: "18–20",
+        year: 2026,
+        scope: "local",
+        title: "Christkindlmarkt",
+        location: "Dublin, OH (~16 mi)",
+        url: "https://visitdublinohio.com/",
+        desc: "Seasonal outdoor holiday market with crafts, food & live music."
+      },
+      {
+        month: 11,
+        day: "19",
+        year: 2026,
+        scope: "local",
+        title: "Downtown Delaware First Friday / Holiday Walk",
+        location: "Downtown Delaware (~5 mi)",
+        url: "https://www.mainstreetdelaware.com/",
+        desc: "Local shops, art, dining & seasonal lights."
+      },
+      {
+        month: 11,
+        day: "26",
+        year: 2026,
+        scope: "local",
+        title: "Wildlights at Columbus Zoo",
+        location: "Powell, OH (~10 mi)",
+        url: "https://www.columbuszoo.org/",
+        desc: "Millions of holiday lights across the zoo."
+      },
+      {
+        month: 0,
+        day: "02",
+        year: 2027,
+        scope: "local",
+        title: "First Friday in Downtown Delaware",
+        location: "Downtown Delaware (~5 mi)",
+        url: "https://www.mainstreetdelaware.com/",
+        desc: "Monthly evening of local art, shops & live entertainment."
+      },
+      {
+        month: 0,
+        day: "09–10",
+        year: 2027,
+        scope: "local",
+        title: "Columbus Winter Events & Conservatory Exhibits",
+        location: "Downtown Columbus (~30 mi)",
+        url: "https://www.fpconservatory.org/",
+        desc: "Indoor botanical exhibits & weekend activities."
+      },
+      {
+        month: 4,
+        day: "31–Jun 6",
+        year: 2027,
+        scope: "national",
+        title: "The Memorial Tournament presented by Workday",
+        location: "Muirfield Village, Dublin, OH (~15 mi)",
+        url: "https://www.thememorialtournament.com/",
+        desc: "PGA Tour Signature Event ($20M purse). Practice May 31–Jun 2 (from $25; Salute to Service Jun 2; Honoree Ceremony 1:30 PM); rounds Jun 3–6. Shuttles from Columbus Zoo, 6th Tee & Ashbaugh lots."
+      },
+      {
+        month: 7,
+        day: "06–08",
+        year: 2027,
+        scope: "local",
+        title: "Dublin Irish Festival",
+        location: "Coffman Park, Dublin, OH (~16 mi)",
+        url: "https://dublinirishfestival.org/",
+        desc: "Three-day Irish music, dance & cultural festival."
+      },
+      {
+        month: 8,
+        day: "23",
+        year: 2027,
+        scope: "national",
+        title: "Little Brown Jug (81st Harness Racing Showcase)",
+        location: "Delaware County Fairgrounds, OH (~6 mi)",
+        url: "https://www.littlebrownjug.com/",
+        desc: "81st running at Delaware County Fairgrounds ($1,000,000 purse); major draw for guests staying near Delaware."
+      },
+      {
+        month: 2,
+        day: "4–7",
+        year: 2027,
+        scope: "national",
+        title: "Arnold Sports Festival",
+        location: "Columbus Convention Ctr & Expo (~25–30 min)",
+        url: "https://www.arnoldsports.com/",
+        desc: "Multi-sport festival drawing 10,000+ athletes from 80+ countries."
+      },
+      {
+        month: 3,
+        day: "2–4",
+        year: 2027,
+        scope: "national",
+        title: "NCAA Women's Final Four",
+        location: "Nationwide Arena, Columbus (~30 min)",
+        url: "https://ncaa.com/",
+        desc: "National semifinals and championship game."
+      },
+      {
+        month: 4,
+        day: "13–16",
+        year: 2027,
+        scope: "national",
+        title: "Sonic Temple Art & Music Festival",
+        location: "Columbus, OH",
+        url: "https://sonictemplefestival.com/",
+        desc: "Four-day rock and metal festival."
+      },
+      {
+        month: 4,
+        day: "15–16",
+        year: 2027,
+        scope: "local",
+        title: "Delaware Arts Festival",
+        location: "Downtown Delaware, OH (~5 mi)",
+        url: "https://www.delawareartsfestival.org/",
+        desc: "Two-day juried fine arts and crafts street festival along Sandusky & Winter Sts."
+      },
+      {
+        month: 5,
+        day: "Early Jun",
+        year: 2027,
+        scope: "national",
+        title: "Columbus Arts Festival",
+        location: "Downtown Columbus Riverfront",
+        url: "https://www.columbusartsfestival.org/",
+        desc: "Juried fine arts festival featuring hundreds of national artists."
+      },
+      {
+        month: 5,
+        day: "Mid Jun",
+        year: 2027,
+        scope: "national",
+        title: "Origins Game Fair",
+        location: "Columbus, OH",
+        url: "https://originsgamefair.com/",
+        desc: "Tabletop, board game, and RPG convention."
+      },
+      {
+        month: 6,
+        day: "28–Aug 8",
+        year: 2027,
+        scope: "local",
+        title: "Ohio State Fair",
+        location: "Ohio Expo Center, Columbus",
+        url: "https://www.ohiostatefair.com/",
+        desc: "12-day fair with concerts, livestock competitions, and midway."
+      },
+      {
+        month: 7,
+        day: "Early Aug",
+        year: 2027,
+        scope: "national",
+        title: "Pelotonia",
+        location: "Columbus & Central Ohio",
+        url: "https://www.pelotonia.org/",
+        desc: "Cycling fundraiser for cancer research."
+      },
+      {
+        month: 8,
+        day: "24–Oct 23",
+        year: 2027,
+        scope: "national",
+        title: "All American Quarter Horse Congress",
+        location: "Ohio Expo Center, Columbus",
+        url: "https://www.quartercongress.com/",
+        desc: "Single-breed horse show attracting 500,000+ visitors."
+      }
+    ];
+
+    const MONTH_NAMES = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    let calMonth = 11; // Default to Dec 2026
+    let calYear = 2026;
+    let calShowAll = true;
+
+    const calLabel = document.getElementById("cal-month-label");
+    const calList = document.getElementById("cal-list");
+    const calSearch = document.getElementById("cal-search");
+    const calScope = document.getElementById("cal-scope");
+
+    function renderCalendar() {
+      if (!calList || !calLabel) return;
+      const query = (calSearch?.value || "").trim().toLowerCase();
+      const items = LOCAL_EVENTS.filter((e) => {
+        const monthMatch = calShowAll || query || (e.month === calMonth && e.year === calYear);
+        const hay = `${e.title} ${e.location} ${e.desc} ${MONTH_NAMES[e.month]} ${e.day} ${e.year}`.toLowerCase();
+        const searchMatch = !query || hay.includes(query);
+        return monthMatch && searchMatch;
+      });
+
+      calLabel.textContent = query
+        ? `Search Results (${items.length})`
+        : calShowAll
+          ? "Upcoming Events (All Dates)"
+          : `${MONTH_NAMES[calMonth]} ${calYear}`;
+
+      if (!items.length) {
+        calList.innerHTML = `<div class="cal-event"><div class="cal-info"><span class="cal-meta">No matching events found. Clear your search or click <strong>All</strong>.</span></div></div>`;
+        return;
+      }
+
+      calList.innerHTML = items.map((ev) => `
+        <div class="cal-event">
+          <div class="cal-date-badge">
+            <span class="cal-month">${MONTH_SHORT[ev.month]}</span>
+            <span class="cal-day">${ev.day}</span>
+          </div>
+          <div class="cal-info">
+            <a class="cal-name" translate="no" href="${ev.url}" target="_blank" rel="noopener noreferrer">${ev.title}</a>
+            <span class="cal-meta">${ev.location} · ${ev.desc}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    calSearch?.addEventListener("input", renderCalendar);
+
+    document.getElementById("cal-prev")?.addEventListener("click", () => {
+      calShowAll = false;
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderCalendar();
+    });
+    document.getElementById("cal-next")?.addEventListener("click", () => {
+      calShowAll = false;
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    });
+    document.getElementById("cal-all")?.addEventListener("click", () => {
+      calShowAll = true;
+      renderCalendar();
+    });
+
+    renderCalendar();
+
+    // Show first 4 reviews by default to keep mobile scrolling light
+    const reviewCards = Array.from(document.querySelectorAll("#reviews .review"));
+    const toggleReviewsBtn = document.getElementById("toggle-reviews");
+    const INITIAL_REVIEWS = 6;
+    let reviewsExpanded = false;
+
+    function syncReviews() {
+      reviewCards.forEach((card, idx) => {
+        card.style.display = reviewsExpanded || idx < INITIAL_REVIEWS ? "" : "none";
+      });
+      if (toggleReviewsBtn) {
+        toggleReviewsBtn.textContent = reviewsExpanded ? "Show Fewer Reviews" : `Show All ${reviewCards.length} Reviews`;
+        toggleReviewsBtn.setAttribute("aria-expanded", String(reviewsExpanded));
+      }
+    }
+
+    // Real-time 7-day month grid + searchable Events Calendar mapped to local & national events
+    const spaGridEl = document.getElementById("spa-cal-grid");
+    const spaListEl = document.getElementById("spa-cal-list");
+    const spaLabelEl = document.getElementById("spa-cal-month-label");
+    const spaSearchEl = document.getElementById("spa-cal-search");
+    const spaScopeEl = document.getElementById("spa-cal-scope");
+    const spaPickMonthEl = document.getElementById("spa-pick-month");
+    const spaPickDayEl = document.getElementById("spa-pick-day");
+    const spaPickYearEl = document.getElementById("spa-pick-year");
+
+    const nowReal = new Date();
+    let spaMonth = nowReal.getMonth();
+    let spaYear = nowReal.getFullYear();
+    let spaShowAll = false;
+    let spaSelectedDay = nowReal.getDate();
+
+    if (spaPickMonthEl) {
+      spaPickMonthEl.innerHTML = MONTH_NAMES.map(
+        (name, idx) => `<option value="${idx}">${name}</option>`
+      ).join("");
+    }
+
+    function syncDatePickerControls() {
+      if (spaPickMonthEl) spaPickMonthEl.value = String(spaMonth);
+      if (spaPickYearEl) {
+        if (!Array.from(spaPickYearEl.options).some((o) => Number(o.value) === spaYear)) {
+          const opt = document.createElement("option");
+          opt.value = String(spaYear);
+          opt.textContent = String(spaYear);
+          spaPickYearEl.appendChild(opt);
+        }
+        spaPickYearEl.value = String(spaYear);
+      }
+      if (spaPickDayEl) {
+        const daysInM = new Date(spaYear, spaMonth + 1, 0).getDate();
+        const opts = ['<option value="">Any day</option>'];
+        for (let d = 1; d <= daysInM; d++) {
+          opts.push(`<option value="${d}">${d}</option>`);
+        }
+        spaPickDayEl.innerHTML = opts.join("");
+        spaPickDayEl.value = spaSelectedDay !== null ? String(spaSelectedDay) : "";
+      }
+    }
+
+    function getEventDaysInMonth(ev, month, year) {
+      if (ev.year !== year) return [];
+      const raw = String(ev.day).trim();
+      const rangeMatch = raw.match(/^(\d+)\s*[–-]\s*([A-Za-z]+\s+)?(\d+)$/);
+      if (rangeMatch) {
+        const start = parseInt(rangeMatch[1], 10);
+        const crossMonth = Boolean(rangeMatch[2]);
+        const end = crossMonth ? new Date(year, month + 1, 0).getDate() : parseInt(rangeMatch[3], 10);
+        if (ev.month === month) {
+          const days = [];
+          for (let d = start; d <= end; d++) days.push(d);
+          return days;
+        }
+        if (crossMonth && (ev.month + 1) % 12 === month) {
+          const endNext = parseInt(rangeMatch[3], 10);
+          const days = [];
+          for (let d = 1; d <= endNext; d++) days.push(d);
+          return days;
+        }
+        return [];
+      }
+      const singleMatch = raw.match(/^(\d+)$/);
+      if (singleMatch && ev.month === month) {
+        return [parseInt(singleMatch[1], 10)];
+      }
+      if (ev.month === month && /early/i.test(raw)) return [1, 2, 3, 4, 5, 6, 7];
+      if (ev.month === month && /mid/i.test(raw)) return [12, 13, 14, 15, 16, 17, 18];
+      return [];
+    }
+
+    function renderSpaCalendar() {
+      if (!spaGridEl || !spaListEl || !spaLabelEl) return;
+      const q = (spaSearchEl?.value || "").trim().toLowerCase();
+      const dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const firstDay = new Date(spaYear, spaMonth, 1).getDay();
+      const daysInMonth = new Date(spaYear, spaMonth + 1, 0).getDate();
+
+      const dayToEvents = new Map();
+      LOCAL_EVENTS.forEach((ev) => {
+        const matchedDays = getEventDaysInMonth(ev, spaMonth, spaYear);
+        matchedDays.forEach((d) => {
+          if (!dayToEvents.has(d)) dayToEvents.set(d, []);
+          dayToEvents.get(d).push(ev);
+        });
+      });
+
+      const isCurrentRealMonth = spaYear === nowReal.getFullYear() && spaMonth === nowReal.getMonth();
+      const todayDay = nowReal.getDate();
+
+      let gridHtml = dow.map((d) => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < firstDay; i++) {
+        gridHtml += `<div class="cal-day-btn muted" aria-hidden="true">·</div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const hasEv = dayToEvents.has(d);
+        const isToday = isCurrentRealMonth && d === todayDay;
+        const sel = spaSelectedDay === d && !spaShowAll && !q;
+        gridHtml += `<button type="button" class="cal-day-btn${hasEv ? " has-event" : ""}${isToday ? " today" : ""}${sel ? " selected" : ""}" data-day="${d}">${d}${hasEv ? '<span class="cal-day-dot" aria-hidden="true"></span>' : ""}</button>`;
+      }
+      spaGridEl.innerHTML = gridHtml;
+      syncDatePickerControls();
+
+      spaGridEl.querySelectorAll(".cal-day-btn[data-day]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const clicked = parseInt(btn.dataset.day, 10);
+          spaSelectedDay = spaSelectedDay === clicked ? null : clicked;
+          spaShowAll = false;
+          renderSpaCalendar();
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 
