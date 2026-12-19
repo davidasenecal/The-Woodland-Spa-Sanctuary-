@@ -62,22 +62,22 @@
       gap: 0;
       }
     .brand {
-      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-      font-style: normal;
-      font-weight: 700;
-      font-size: clamp(1.48rem, 5.2vw, 2.55rem);
-      letter-spacing: -0.01em;
-      line-height: 1.1;
-      white-space: nowrap;
-      text-decoration: none;
-      color: var(--brand-green);
-      width: 100%;
-      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.65rem 0.75rem;
+      width: 100%;
+      text-decoration: none;
+      padding: 0;
       margin: 0 !important;
+      background: #72887d;
+    }
+    .brand-logo {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: clamp(92px, 19vw, 178px);
+      object-fit: cover;
+      object-position: center;
     }
         .botanical-divider {
       width: 100%;
@@ -1080,7 +1080,7 @@
   <!-- Navigation & Header underneath hero image -->
   <header>
     <div class="nav">
-      <a class="brand" href="#top" style="margin-bottom:0.45rem;">The Woodland Spa Sanctuary</a>
+      <a class="brand" href="#top" aria-label="The Woodland Spa Sanctuary"><img class="brand-logo" src="logo_header.jpg" alt="The Woodland Spa Sanctuary" /></a>
       <div class="botanical-divider" aria-hidden="true"></div>
       <nav aria-label="Primary">
         <a href="#top">Photos</a>
