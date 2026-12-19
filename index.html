@@ -1261,6 +1261,161 @@
     }
 
       .notranslate { unicode-bidi: isolate; }
+  
+    /* Kids 2x2 Woodland & Garden Quiz Game */
+    .kids-game-card {
+      background: #f4f1e6;
+      border: 2px solid #72887d;
+      border-radius: 16px;
+      padding: 1.35rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--header-h, 190px) + 16px);
+    }
+    .kids-game-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .kids-game-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.78rem;
+      border-radius: 999px;
+      background: #1f4535;
+      color: #fff8cf;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .kids-quad-square {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 3px solid #1b221e;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fbfaf5;
+      box-shadow: 0 10px 26px rgba(27, 34, 30, 0.14);
+    }
+    .kids-quad-btn {
+      position: relative;
+      border: 0;
+      padding: 0.9rem;
+      background: #fbfaf5;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-height: 255px;
+      text-align: center;
+      font-family: inherit;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .kids-quad-btn:nth-child(1) { border-right: 2px solid #1b221e; border-bottom: 2px solid #1b221e; }
+    .kids-quad-btn:nth-child(2) { border-bottom: 2px solid #1b221e; }
+    .kids-quad-btn:nth-child(3) { border-right: 2px solid #1b221e; }
+    .kids-quad-btn:hover { background: #eef3ec; }
+    .kids-quad-btn.solved { background: #e1ede2; }
+    .kids-quad-badge {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #e8e5d5;
+      color: #1f4535;
+      border: 1px solid #b8c2a6;
+    }
+    .kids-quad-btn.solved .kids-quad-badge {
+      background: #1f4535;
+      color: #fff8cf;
+      border-color: #1f4535;
+    }
+    .kids-quad-art {
+      width: 100%;
+      max-width: 240px;
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kids-quad-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .kids-quad-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #1f4535;
+      line-height: 1.25;
+    }
+    .kids-quad-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .kids-quiz-panel {
+      max-width: 680px;
+      margin: 1.1rem auto 0;
+      padding: 1.1rem 1.2rem;
+      border-radius: 14px;
+      border: 2px solid #1f4535;
+      background: #fbfaf5;
+      box-shadow: 0 8px 20px rgba(27, 34, 30, 0.1);
+    }
+    .kids-quiz-panel[hidden] { display: none; }
+    .kids-quiz-options {
+      display: grid;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+    .kids-quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid #b8c2a6;
+      background: #f4f1e6;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .kids-quiz-opt:hover { border-color: #1f4535; background: #e8efe5; }
+    .kids-quiz-opt.correct { background: #d6ead9; border-color: #1f4535; color: #173428; }
+    .kids-quiz-opt.wrong { background: #f6e1dc; border-color: #8b4528; color: #5b2512; }
+    .kids-quiz-fact {
+      margin-top: 0.7rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      background: #e8e5d5;
+      border-left: 4px solid #1f4535;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    @media (max-width: 560px) {
+      .kids-quad-square { grid-template-columns: 1fr; }
+      .kids-quad-btn:nth-child(1),
+      .kids-quad-btn:nth-child(2),
+      .kids-quad-btn:nth-child(3) {
+        border-right: 0;
+        border-bottom: 2px solid #1b221e;
+      }
+      .kids-quad-btn { min-height: 220px; }
+    }
+
   </style>
 </head>
 <body>
@@ -2061,7 +2216,30 @@
       </div>
     </section>
 
-<div class="section-divider"><h2>Guest Reviews</h2></div>
+<div class="section-divider"><h2>Kids Woodland &amp; Garden Quiz</h2></div>
+    <section class="kids-game-card" id="kids-quiz-game" aria-label="Kids 2 by 2 wildlife and garden quiz game">
+      <div class="kids-game-topbar">
+        <p class="meta" style="margin:0;">Ages 7–12 · Tap any of the 4 square sections to take a quiz and learn what lives &amp; grows around the sanctuary.</p>
+        <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+          <span class="kids-game-score" id="kids-score-badge">Score: 0 / 4</span>
+          <button type="button" class="cal-btn" id="kids-new-round">New Round</button>
+        </div>
+      </div>
+
+      <div class="kids-quad-square" id="kids-quad-board" role="group" aria-label="4-section quiz square"></div>
+
+      <div class="kids-quiz-panel" id="kids-quiz-panel" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+          <strong id="kids-quiz-topic" style="color:#1f4535;font-size:1rem;"></strong>
+          <button type="button" class="cal-btn" id="kids-quiz-close" style="padding:0.28rem 0.65rem;font-size:0.82rem;">Close</button>
+        </div>
+        <p id="kids-quiz-question" style="margin:0.55rem 0 0;font-weight:600;"></p>
+        <div class="kids-quiz-options" id="kids-quiz-options"></div>
+        <div class="kids-quiz-fact" id="kids-quiz-fact" hidden></div>
+      </div>
+    </section>
+
+    <div class="section-divider"><h2>Guest Reviews</h2></div>
     <section class="card" id="reviews">
       <p class="meta" style="margin-top:-0.4rem;">118+ guest reviews across platforms · Verified 5-star highlights from Evolve &amp; Vrbo stays.</p>
       <div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
@@ -2968,6 +3146,294 @@
         );
       }
     };
+
+  
+    // Kids 2x2 Woodland & Garden Quiz Game
+    (function initKidsQuizGame() {
+      const board = document.getElementById("kids-quad-board");
+      const panel = document.getElementById("kids-quiz-panel");
+      const topicEl = document.getElementById("kids-quiz-topic");
+      const questionEl = document.getElementById("kids-quiz-question");
+      const optionsEl = document.getElementById("kids-quiz-options");
+      const factEl = document.getElementById("kids-quiz-fact");
+      const scoreBadge = document.getElementById("kids-score-badge");
+      const newRoundBtn = document.getElementById("kids-new-round");
+      const closeBtn = document.getElementById("kids-quiz-close");
+      if (!board || !panel) return;
+
+      const SVG_ART = {
+        hawk: `<svg viewBox="0 0 240 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hawk comic illustration">
+          <rect x="2" y="2" width="236" height="151" rx="10" fill="#eef4ec" stroke="#1b221e" stroke-width="2.5"/>
+          <path d="M10 132 Q85 118 175 130 L230 136 L230 153 L10 153 Z" fill="#a8bfa8" stroke="#1b221e" stroke-width="2"/>
+          <path d="M138 42 Q178 30 218 58 Q186 78 154 78 Z" fill="#8b5e3c" stroke="#1b221e" stroke-width="2.5"/>
+          <path d="M106 48 Q128 45 144 68 L152 114 L116 118 L96 86 Z" fill="#a47148" stroke="#1b221e" stroke-width="2.5"/>
+          <circle cx="102" cy="56" r="16" fill="#c69c6d" stroke="#1b221e" stroke-width="2.5"/>
+          <path d="M86 54 L70 63 L88 68 Z" fill="#e9b44c" stroke="#1b221e" stroke-width="2.2"/>
+          <circle cx="98" cy="53" r="3" fill="#1b221e"/>
+          <path d="M116 118 L112 132 M132 118 L138 132" stroke="#1b221e" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+        deer: `<svg viewBox="0 0 240 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deer mother and fawn comic illustration">
+          <rect x="2" y="2" width="236" height="151" rx="10" fill="#f2efe3" stroke="#1b221e" stroke-width="2.5"/>
+          <path d="M0 124 Q120 112 240 126 L240 155 L0 155 Z" fill="#b7cbb3" stroke="#1b221e" stroke-width="2"/>
+          <ellipse cx="145" cy="96" rx="44" ry="24" fill="#c48f5a" stroke="#1b221e" stroke-width="2.5"/>
+          <path d="M112 82 L94 52 L114 48 L124 74 Z" fill="#c48f5a" stroke="#1b221e" stroke-width="2.5"/>
+          <circle cx="102" cy="56" r="2.6" fill="#1b221e"/>
+          <path d="M122 116 L118 142 M138 118 L136 142 M162 118 L166 142 M176 114 L182 142" stroke="#1b221e" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="66" cy="116" rx="25" ry="15" fill="#d4a373" stroke="#1b221e" stroke-width="2.3"/>
+          <circle cx="58" cy="112" r="2.4" fill="#fff8cf"/><circle cx="68" cy="110" r="2.4" fill="#fff8cf"/><circle cx="75" cy="115" r="2.4" fill="#fff8cf"/>
+          <circle cx="44" cy="103" r="10" fill="#d4a373" stroke="#1b221e" stroke-width="2.3"/>
+          <path d="M56 128 L54 144 M76 128 L80 144" stroke="#1b221e" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`,
+        plants: `<svg viewBox="0 0 240 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Banana plants, roses, and hydrangeas comic illustration">
+          <rect x="2" y="2" width="236" height="151" rx="10" fill="#edf4f0" stroke="#1b221e" stroke-width="2.5"/>
+          <path d="M44 148 Q56 80 34 22 Q86 38 92 92 Q66 96 58 148 Z" fill="#6b9e78" stroke="#1b221e" stroke-width="2.4"/>
+          <path d="M44 148 Q64 95 76 58" fill="none" stroke="#1b221e" stroke-width="1.6"/>
+          <circle cx="122" cy="104" r="16" fill="#e5989b" stroke="#1b221e" stroke-width="2.2"/>
+          <circle cx="142" cy="96" r="15" fill="#90b4d8" stroke="#1b221e" stroke-width="2.2"/>
+          <circle cx="132" cy="82" r="14" fill="#b8a9d9" stroke="#1b221e" stroke-width="2.2"/>
+          <circle cx="192" cy="88" r="18" fill="#d95d72" stroke="#1b221e" stroke-width="2.4"/>
+          <circle cx="192" cy="88" r="8" fill="#f29cb0" stroke="#1b221e" stroke-width="1.8"/>
+          <path d="M192 106 L192 148 M132 118 L132 148" stroke="#2d6a4f" stroke-width="3.5"/>
+        </svg>`,
+        koi: `<svg viewBox="0 0 240 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Koi fish in pond comic illustration">
+          <rect x="2" y="2" width="236" height="151" rx="10" fill="#d8e8e6" stroke="#1b221e" stroke-width="2.5"/>
+          <path d="M18 46 Q120 30 222 50" fill="none" stroke="#6f9694" stroke-width="2"/>
+          <path d="M30 116 Q120 134 214 112" fill="none" stroke="#6f9694" stroke-width="2"/>
+          <path d="M46 78 Q92 44 152 66 Q186 78 206 64 Q192 86 208 102 Q170 92 144 98 Q92 114 46 78 Z" fill="#e76f51" stroke="#1b221e" stroke-width="2.5"/>
+          <ellipse cx="118" cy="76" rx="18" ry="11" fill="#fbfaf5" stroke="#1b221e" stroke-width="1.8"/>
+          <circle cx="66" cy="74" r="3" fill="#1b221e"/>
+        </svg>`,
+        woodland: `<svg viewBox="0 0 240 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raccoon, opossum, and red-headed woodpecker comic illustration">
+          <rect x="2" y="2" width="236" height="151" rx="10" fill="#f2ede0" stroke="#1b221e" stroke-width="2.5"/>
+          <rect x="184" y="8" width="42" height="139" rx="6" fill="#9c7a54" stroke="#1b221e" stroke-width="2.4"/>
+          <circle cx="192" cy="54" r="14" fill="#c93b2b" stroke="#1b221e" stroke-width="2.2"/>
+          <ellipse cx="204" cy="72" rx="13" ry="18" fill="#fbfaf5" stroke="#1b221e" stroke-width="2.2"/>
+          <ellipse cx="64" cy="108" rx="30" ry="18" fill="#8d9994" stroke="#1b221e" stroke-width="2.3"/>
+          <path d="M42 96 L36 84 M56 94 L56 82" stroke="#1b221e" stroke-width="2.5"/>
+          <path d="M56 102 Q66 108 76 102" fill="none" stroke="#1b221e" stroke-width="4"/>
+          <ellipse cx="134" cy="118" rx="26" ry="15" fill="#d8d4c8" stroke="#1b221e" stroke-width="2.3"/>
+          <circle cx="114" cy="114" r="8" fill="#efeae0" stroke="#1b221e" stroke-width="2"/>
+        </svg>`
+      };
+
+      const POOLS = {
+        hawk: [
+          {
+            id: "hawk-1",
+            title: "Hawk Watch",
+            subtitle: "Raptors & keen eyesight",
+            art: SVG_ART.hawk,
+            q: "How do hawks usually spot small prey from high up in the trees?",
+            opts: [
+              "Sharp eyesight and diving from a perch",
+              "By barking like dogs",
+              "By hiding underground all day"
+            ],
+            answer: 0,
+            fact: "Hawks have ultra-sharp vision and strong curved talons so they can spot movement from far above and swoop in."
+          },
+          {
+            id: "hawk-2",
+            title: "Red-Tailed Hawk",
+            subtitle: "Gliding over the woods",
+            art: SVG_ART.hawk,
+            q: "What helps hawks ride warm air currents without flapping constantly?",
+            opts: [
+              "Wide wings and tail feathers for steering",
+              "Flippers on their back",
+              "Carrying balloons"
+            ],
+            answer: 0,
+            fact: "Rising warm air (thermals) lifts broad hawk wings so they can circle and scan the yard."
+          }
+        ],
+        deer: [
+          {
+            id: "deer-1",
+            title: "Mother & Fawn",
+            subtitle: "Spotted forest camouflage",
+            art: SVG_ART.deer,
+            q: "Why do young fawns have white spots on their coats?",
+            opts: [
+              "Spots blend with dappled sunlight on the forest floor",
+              "Spots glow in the dark like flashlights",
+              "Spots help them swim like whales"
+            ],
+            answer: 0,
+            fact: "A doe keeps her fawn hidden in tall grass or brush; white spots look like sunbeams filtering through leaves."
+          },
+          {
+            id: "deer-2",
+            title: "Woodland Foragers",
+            subtitle: "Quiet browsers at dusk",
+            art: SVG_ART.deer,
+            q: "When are deer most often spotted around the yard?",
+            opts: [
+              "Early morning and around dusk",
+              "Only at midnight with sirens",
+              "Inside the microwave"
+            ],
+            answer: 0,
+            fact: "Deer are crepuscular—most active at dawn and dusk while nibbling leaves, twigs, and acorns."
+          }
+        ],
+        plants: [
+          {
+            id: "plants-1",
+            title: "Banana Plants, Roses & Hydrangeas",
+            subtitle: "Soil pH color magic",
+            art: SVG_ART.plants,
+            q: "What can change bigleaf hydrangea blooms between pink and blue?",
+            opts: [
+              "Soil acidity (pH) and aluminum availability",
+              "Painting the leaves with crayons",
+              "Turning on the porch light"
+            ],
+            answer: 0,
+            fact: "More acidic soil (lower pH) often nudges bigleaf hydrangeas toward blue, while less acidic/alkaline soil leans pink. Banana plants love warmth, and roses thrive in sunny spots."
+          },
+          {
+            id: "plants-2",
+            title: "Garden Survivors",
+            subtitle: "Tropical leaves & blooms",
+            art: SVG_ART.plants,
+            q: "Which plant in the garden has huge paddle-like leaves that can tear in strong wind?",
+            opts: [
+              "Banana plant",
+              "Cactus needle",
+              "Pinecone"
+            ],
+            answer: 0,
+            fact: "Banana plants grow fast in warm weather; their big leaves naturally split a bit so wind passes through without snapping the stem."
+          }
+        ],
+        koi: [
+          {
+            id: "koi-1",
+            title: "Koi Pond",
+            subtitle: "Wintering & pond diet",
+            art: SVG_ART.koi,
+            q: "How do koi fish survive freezing Ohio winters in a pond?",
+            opts: [
+              "They slow down in deeper, unfrozen water and eat very little",
+              "They grow legs and walk to Florida",
+              "They turn into ice cubes until spring"
+            ],
+            answer: 0,
+            fact: "Koi are cold-blooded: as water cools, their metabolism slows down. In warm months they eat pellets, algae, plants, and insects; in winter they rest low."
+          }
+        ],
+        woodland: [
+          {
+            id: "woodland-1",
+            title: "Raccoons, Opossums & Woodpecker",
+            subtitle: "Night crew & drum solo",
+            art: SVG_ART.woodland,
+            q: "Which visitor is famous for drumming on tree trunks to find bugs?",
+            opts: [
+              "Red-headed woodpecker",
+              "Opossum",
+              "Koi fish"
+            ],
+            answer: 0,
+            fact: "Red-headed woodpeckers have bold crimson heads and strong beaks. Raccoons use nimble front paws like little hands, and opossums are North America's only marsupials."
+          }
+        ]
+      };
+
+      const SLOT_KEYS = ["hawk", "deer", "plants", "koi"];
+      const BONUS_KEYS = ["woodland"];
+      let currentRound = [];
+      let solvedIds = new Set();
+      let score = 0;
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function updateScore() {
+        if (scoreBadge) scoreBadge.textContent = `Score: ${score} / 4`;
+      }
+
+      function buildRound() {
+        const chosenKeys = SLOT_KEYS.slice();
+        // Swap one non-koi slot for the woodland (raccoons/opossums/woodpecker) square on alternating rounds so all 5 appear
+        const swapIdx = Math.floor(Math.random() * 3); // 0, 1, or 2
+        if (Math.random() < 0.65) {
+          chosenKeys[swapIdx] = pickRandom(BONUS_KEYS);
+        }
+        // Shuffle the 4 squares
+        for (let i = chosenKeys.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [chosenKeys[i], chosenKeys[j]] = [chosenKeys[j], chosenKeys[i]];
+        }
+        currentRound = chosenKeys.map((key) => pickRandom(POOLS[key]));
+        solvedIds = new Set();
+        score = 0;
+        panel.hidden = true;
+        updateScore();
+        renderBoard();
+      }
+
+      function renderBoard() {
+        board.innerHTML = currentRound.map((item, idx) => {
+          const isSolved = solvedIds.has(item.id);
+          return `
+            <button type="button" class="kids-quad-btn${isSolved ? " solved" : ""}" data-idx="${idx}" aria-label="${item.title} quiz">
+              <span class="kids-quad-badge">${isSolved ? "✓ Done" : "Quiz"}</span>
+              <span class="kids-quad-art">${item.art}</span>
+              <span class="kids-quad-title"><span class="notranslate">${item.title}</span></span>
+              <span class="kids-quad-sub">${item.subtitle}</span>
+            </button>
+          `;
+        }).join("");
+
+        board.querySelectorAll(".kids-quad-btn").forEach((btn) => {
+          btn.addEventListener("click", () => openQuestion(Number(btn.dataset.idx)));
+        });
+      }
+
+      function openQuestion(idx) {
+        const item = currentRound[idx];
+        if (!item) return;
+        panel.hidden = false;
+        topicEl.innerHTML = `<span class="notranslate">${item.title}</span> — ${item.subtitle}`;
+        questionEl.textContent = item.q;
+        factEl.hidden = true;
+        factEl.textContent = "";
+
+        optionsEl.innerHTML = item.opts.map((opt, oIdx) => `
+          <button type="button" class="kids-quiz-opt" data-opt="${oIdx}">${opt}</button>
+        `).join("");
+
+        optionsEl.querySelectorAll(".kids-quiz-opt").forEach((optBtn) => {
+          optBtn.addEventListener("click", () => {
+            const chosen = Number(optBtn.dataset.opt);
+            optionsEl.querySelectorAll(".kids-quiz-opt").forEach((b) => { b.disabled = true; });
+            if (chosen === item.answer) {
+              optBtn.classList.add("correct");
+              if (!solvedIds.has(item.id)) {
+                solvedIds.add(item.id);
+                score++;
+                updateScore();
+                renderBoard();
+              }
+              factEl.textContent = "Nice job! " + item.fact;
+            } else {
+              optBtn.classList.add("wrong");
+              const rightBtn = optionsEl.querySelector(`[data-opt="${item.answer}"]`);
+              rightBtn?.classList.add("correct");
+              factEl.textContent = "Good try! " + item.fact;
+            }
+            factEl.hidden = false;
+          });
+        });
+      }
+
+      newRoundBtn?.addEventListener("click", buildRound);
+      closeBtn?.addEventListener("click", () => { panel.hidden = true; });
+      buildRound();
+    })();
 
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
