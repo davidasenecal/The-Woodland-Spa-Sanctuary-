@@ -778,10 +778,10 @@
     }
     @media (min-width: 900px) {
       .site-header .brand-dock img {
-        width: min(64vw, 820px);
+        width: min(56vw, 720px);
         height: 100%;
         object-fit: cover;
-        transform: scale(1.23);
+        transform: scale(1.05);
         transform-origin: center center;
       }
     }
@@ -966,6 +966,132 @@
       }
     }
 
+  
+    /* Rebuilt 2x4 Section Button Menu & Attractions Sheet */
+    .below-avail-nav {
+      max-width: 1080px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 300;
+    }
+    .below-avail-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(23, 37, 29, 0.07);
+    }
+    .below-avail-nav-inner .nav-tile {
+      appearance: none;
+      -webkit-appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 10px 14px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .below-avail-nav-inner .nav-tile:hover,
+    .below-avail-nav-inner .nav-tile:focus-visible {
+      border-color: var(--green);
+      background: var(--surface);
+      color: var(--green);
+    }
+    @media (max-width: 780px) {
+      .below-avail-nav-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 14px;
+      }
+    }
+    .attractions-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 37, 29, 0.34);
+      z-index: 1900;
+    }
+    .attractions-sheet {
+      position: fixed;
+      top: calc(var(--header-h) + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      -webkit-transform: translateX(-50%);
+      width: min(92vw, 440px);
+      max-height: min(68vh, 520px);
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 22px 48px rgba(23, 37, 29, 0.26);
+      z-index: 2000;
+      overflow: hidden;
+    }
+    .attractions-sheet[hidden],
+    .attractions-backdrop[hidden] {
+      display: none;
+    }
+    .attractions-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--green);
+      font-size: 14px;
+    }
+    .attractions-sheet-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .attractions-sheet-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding: 8px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .attractions-sheet-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .attractions-sheet-list a:hover,
+    .attractions-sheet-list a:focus-visible {
+      background: var(--surface);
+      color: var(--green);
+    }
+
   </style>
 </head>
 <body id="top">
@@ -1039,42 +1165,43 @@
   </div>
   </div>
   <nav class="below-avail-nav" aria-label="Section navigation">
-    <div class="below-avail-nav-inner">
-      
-        <a href="#sleeping">Rooms</a>
-        <a href="#sanctuary">The Sanctuary</a>
-        <a href="#amenities">Amenities</a>
-        <div class="nav-dropdown" id="local-dropdown">
-          <button type="button" class="nav-dropbtn" aria-expanded="false" aria-haspopup="true">
-            Attractions <span aria-hidden="true">▾</span>
-          </button>
-          <div class="nav-dropmenu" role="menu">
-            <a href="#local-area" data-filter="attractions" role="menuitem">Nearby Attractions</a>
-            <a href="#local-area" data-filter="shopping" role="menuitem">Shopping</a>
-            <a href="#local-area" data-filter="wineries" role="menuitem">Wineries</a>
-            <a href="#local-area" data-filter="parks" role="menuitem">Fresh Air Fun &amp; Parks</a>
-            <a href="#local-area" data-filter="bars" role="menuitem">Bars &amp; Live Music</a>
-            <a href="#local-area" data-filter="food" role="menuitem">Restaurants &amp; Food</a>
-            <a href="#local-area" data-filter="coffee" role="menuitem">Coffee Shops</a>
-            <a href="#local-area" data-filter="bakery" role="menuitem">Bakery</a>
-            <a href="#local-area" data-filter="campus" role="menuitem">Campus, Work &amp; Sports</a>
-            <a href="#local-area" data-filter="downtown" role="menuitem">Downtown Columbus</a>
-            <a href="#local-area" data-filter="airports" role="menuitem">Local Airports</a>
-            <a href="#local-area" data-filter="national" role="menuitem">Ohio Events</a>
-            <a href="#local-area" data-filter="all" role="menuitem">Show All Places</a>
-            <a href="#kids-quiz-game" role="menuitem">Nature Quiz</a>
-            <a href="#history-section" role="menuitem">History</a>
-          </div>
-        </div>
-        <a href="#events-calendar-section">Events</a>
-        <a href="#gallery">Art Gallery</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#faqs">FAQs</a>
-        
-      
+    <div class="below-avail-nav-inner" role="group" aria-label="Quick section links">
+      <a class="nav-tile" href="#sleeping">Rooms</a>
+      <a class="nav-tile" href="#sanctuary">The Sanctuary</a>
+      <a class="nav-tile" href="#amenities">Amenities</a>
+      <button type="button" class="nav-tile nav-attractions-btn" id="attractions-menu-btn" aria-expanded="false" aria-controls="attractions-sheet">
+        Attractions <span aria-hidden="true">▾</span>
+      </button>
+      <a class="nav-tile" href="#events-calendar-section">Events</a>
+      <a class="nav-tile" href="#gallery">Art Gallery</a>
+      <a class="nav-tile" href="#reviews">Reviews</a>
+      <a class="nav-tile" href="#faqs">FAQs</a>
     </div>
   </nav>
-  <div class="below-avail-nav-backdrop" id="local-dropdown-backdrop" aria-hidden="true"></div>
+  <div class="attractions-backdrop" id="attractions-backdrop" hidden></div>
+  <div class="attractions-sheet" id="attractions-sheet" role="dialog" aria-modal="true" aria-label="Attractions and guides" hidden>
+    <div class="attractions-sheet-head">
+      <strong>Attractions &amp; Guides</strong>
+      <button type="button" class="attractions-sheet-close" id="attractions-sheet-close" aria-label="Close Attractions menu">✕</button>
+    </div>
+    <div class="attractions-sheet-list">
+      <a href="#local-area" data-filter="attractions">Nearby Attractions</a>
+      <a href="#local-area" data-filter="shopping">Shopping</a>
+      <a href="#local-area" data-filter="wineries">Wineries</a>
+      <a href="#local-area" data-filter="parks">Fresh Air Fun &amp; Parks</a>
+      <a href="#local-area" data-filter="bars">Bars &amp; Live Music</a>
+      <a href="#local-area" data-filter="food">Restaurants &amp; Food</a>
+      <a href="#local-area" data-filter="coffee">Coffee Shops</a>
+      <a href="#local-area" data-filter="bakery">Bakery</a>
+      <a href="#local-area" data-filter="campus">Campus, Work &amp; Sports</a>
+      <a href="#local-area" data-filter="downtown">Downtown Columbus</a>
+      <a href="#local-area" data-filter="airports">Local Airports</a>
+      <a href="#local-area" data-filter="national">Ohio Events</a>
+      <a href="#local-area" data-filter="all">Show All Places</a>
+      <a href="#kids-quiz-game">Nature Quiz</a>
+      <a href="#history-section">History</a>
+    </div>
+  </div>
 
 
   <div id="sleeping" style="scroll-margin-top: calc(var(--header-h) + 18px);">
@@ -2271,731 +2398,130 @@
     });
     if (areaSelect) applyAreaFilter(areaSelect.value);
 
-    const localBackdrop = document.getElementById("local-dropdown-backdrop");
+    const attractionsBtn = document.getElementById("attractions-menu-btn");
+    const attractionsSheet = document.getElementById("attractions-sheet");
+    const attractionsBackdrop = document.getElementById("attractions-backdrop");
+    const attractionsCloseBtn = document.getElementById("attractions-sheet-close");
+    const siteHeader = document.querySelector("header.site-header");
 
-    function positionNavDropmenu() {
-      const menu = localDropdown?.querySelector(".nav-dropmenu");
-      if (!menu || !localDropdown?.classList.contains("open")) return;
+    function syncHeaderHeightVar() {
+      if (!siteHeader) return;
+      const h = Math.ceil(siteHeader.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--header-h", `${h}px`);
+    }
+    syncHeaderHeightVar();
+    window.addEventListener("resize", syncHeaderHeightVar);
+
+    function positionAttractionsSheet() {
+      if (!attractionsSheet || attractionsSheet.hidden) return;
       syncHeaderHeightVar();
-      const headerRect = siteHeader?.getBoundingClientRect();
-      const headerBottom = headerRect ? headerRect.bottom : 140;
-      const topPx = Math.max(72, Math.ceil(headerBottom + 8));
-      const maxH = Math.max(200, Math.min(window.innerHeight - topPx - 18, Math.round(window.innerHeight * 0.64)));
+      const rect = siteHeader?.getBoundingClientRect();
+      const topPx = Math.max(72, Math.ceil((rect ? rect.bottom : 156) + 10));
+      const maxH = Math.max(220, Math.min(window.innerHeight - topPx - 18, 520));
+      attractionsSheet.style.top = `${topPx}px`;
+      attractionsSheet.style.maxHeight = `${maxH}px`;
+    }
 
-      menu.style.position = "fixed";
-      menu.style.top = `${topPx}px`;
-      menu.style.maxHeight = `${maxH}px`;
-      menu.style.zIndex = "2000";
-
-      if (window.innerWidth <= 780) {
-        menu.style.left = "16px";
-        menu.style.right = "16px";
-        menu.style.width = "auto";
-        menu.style.transform = "none";
-        menu.style.webkitTransform = "none";
-      } else {
-        menu.style.left = "50%";
-        menu.style.right = "auto";
-        menu.style.width = "min(92vw, 420px)";
-        menu.style.transform = "translateX(-50%)";
-        menu.style.webkitTransform = "translateX(-50%)";
+    function setAttractionsOpen(open) {
+      if (!attractionsSheet || !attractionsBtn) return;
+      attractionsSheet.hidden = !open;
+      if (attractionsBackdrop) attractionsBackdrop.hidden = !open;
+      attractionsBtn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        positionAttractionsSheet();
+        requestAnimationFrame(positionAttractionsSheet);
       }
     }
 
-    let lastDropdownToggleAt = 0;
-
-    function setLocalDropdownOpen(shouldOpen) {
-      if (!localDropdown || !localDropBtn) return;
-      const menu = localDropdown.querySelector(".nav-dropmenu");
-      if (shouldOpen) {
-        bookingDropdown?.classList.remove("open");
-        bookingBtn?.setAttribute("aria-expanded", "false");
-        document.getElementById("lang-switcher")?.classList.remove("open");
-        document.getElementById("lang-switcher-btn")?.setAttribute("aria-expanded", "false");
-      }
-      localDropdown.classList.toggle("open", shouldOpen);
-      localDropBtn.setAttribute("aria-expanded", String(shouldOpen));
-      localBackdrop?.classList.toggle("open", shouldOpen);
-      if (menu) {
-        menu.style.display = shouldOpen ? "grid" : "none";
-        if (shouldOpen) {
-          positionNavDropmenu();
-          requestAnimationFrame(positionNavDropmenu);
-        }
-      }
-    }
-
-    localDropBtn?.addEventListener("click", (e) => {
+    attractionsBtn?.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
-      const now = Date.now();
-      if (now - lastDropdownToggleAt < 250) return;
-      lastDropdownToggleAt = now;
-      const isOpen = localDropdown?.classList.contains("open");
-      setLocalDropdownOpen(!isOpen);
+      setAttractionsOpen(attractionsSheet.hidden);
     });
-
-    localBackdrop?.addEventListener("click", () => setLocalDropdownOpen(false));
+    attractionsCloseBtn?.addEventListener("click", () => setAttractionsOpen(false));
+    attractionsBackdrop?.addEventListener("click", () => setAttractionsOpen(false));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && localDropdown?.classList.contains("open")) {
-        setLocalDropdownOpen(false);
+      if (e.key === "Escape" && attractionsSheet && !attractionsSheet.hidden) {
+        setAttractionsOpen(false);
       }
     });
+    window.addEventListener("resize", positionAttractionsSheet);
+    window.addEventListener("scroll", positionAttractionsSheet, { passive: true });
 
-    window.addEventListener("resize", positionNavDropmenu);
-    window.addEventListener("scroll", positionNavDropmenu, { passive: true });
+    function scrollToSectionBelowHeader(targetEl) {
+      if (!targetEl) return;
+      syncHeaderHeightVar();
+      const headerH = siteHeader ? Math.ceil(siteHeader.getBoundingClientRect().height) : 0;
+      const top = window.scrollY + targetEl.getBoundingClientRect().top - headerH - 22;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
 
-    const bookingDropdown = document.getElementById("booking-dropdown");
-    const bookingBtn = bookingDropdown?.querySelector(".booking-dropbtn");
-    bookingBtn?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = bookingDropdown.classList.toggle("open");
-      bookingBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-    document.addEventListener("click", (e) => {
-      if (bookingDropdown && !bookingDropdown.contains(e.target)) {
-        bookingDropdown.classList.remove("open");
-        bookingBtn?.setAttribute("aria-expanded", "false");
-      }
-    });
-    bookingDropdown?.querySelectorAll(".booking-menu a").forEach((link) => {
-      const href = link.getAttribute("href");
-      if (!href) return;
-      const isAndroid = /Android/i.test(navigator.userAgent || "");
-      // On Android, Chrome/Custom Tabs often reuse or keep the current tab for certain
-      // domains (e.g., Evolve, Booking.com) when relying on target="_blank" inside menus.
-      // Use a named window + direct gesture launch with a safe fallback.
-      if (isAndroid) {
-        link.removeAttribute("target");
-      }
-      link.addEventListener("click", (e) => {
-        if (!isAndroid) return;
+    const HEADER_TO_HEADING = {
+      "#sleeping": "#sleeping .sleeping-editorial-header",
+      "#sanctuary": "#sanctuary h2",
+      "#amenities": "#amenities .section-divider",
+      "#events-calendar-section": "#events-title",
+      "#gallery": "#gallery .section-divider",
+      "#local-area": "#local-area .section-divider",
+      "#reviews": "#reviews .section-divider",
+      "#faqs": "#faqs .section-divider",
+      "#history-section": "#history-section h2",
+      "#kids-quiz-game": "#kids-quiz-game h2"
+    };
+
+    document.querySelectorAll('.below-avail-nav a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", (e) => {
+        const hash = a.getAttribute("href");
+        if (!hash || hash === "#") return;
+        const target = document.querySelector(HEADER_TO_HEADING[hash] || hash);
+        if (!target) return;
         e.preventDefault();
-        const host = (link.hostname || "").toLowerCase();
-        const prefersNewWindow = /evolve\.com|booking\.com/.test(host);
-        const winName = prefersNewWindow ? "woodland_booking_ext" : "_blank";
-        let opened = null;
-        try {
-          opened = window.open(href, winName, "noopener,noreferrer");
-        } catch (_) {
-          opened = null;
-        }
-        if (!opened) {
-          const tempA = document.createElement("a");
-          tempA.href = href;
-          tempA.target = "_blank";
-          tempA.rel = "noopener noreferrer";
-          tempA.style.display = "none";
-          document.body.appendChild(tempA);
-          tempA.click();
-          tempA.remove();
-        }
-        bookingDropdown.classList.remove("open");
-        bookingBtn?.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    document.querySelectorAll('header nav > a, a[href="#events-calendar-section"], a[href="#gallery"], a[href="#reviews"], a[href="#faqs"], a[href="#sleeping"], a[href="#amenities"], a[href="#top"]').forEach((a) => {
-      a.addEventListener("click", () => {
+        setAttractionsOpen(false);
         hideKidsGame();
+        const hist = document.getElementById("history-section");
+        if (hist) hist.hidden = true;
+        scrollToSectionBelowHeader(target);
+        try { history.replaceState(null, "", hash); } catch (_) {}
       });
     });
 
-    // Festivals & Events Calendar Widget (30-mile radius from 2241 Klondike Rd, Delaware, OH)
-    // Edit this array periodically to add or update upcoming events:
-    const LOCAL_EVENTS = [
-      {
-        month: 11, // 0 = Jan, 11 = Dec
-        day: "18–20",
-        year: 2026,
-        scope: "local",
-        title: "Christkindlmarkt",
-        location: "Dublin, OH (~16 mi)",
-        url: "https://visitdublinohio.com/",
-        desc: "Seasonal outdoor holiday market with crafts, food & live music."
-      },
-      {
-        month: 11,
-        day: "19",
-        year: 2026,
-        scope: "local",
-        title: "Downtown Delaware First Friday / Holiday Walk",
-        location: "Downtown Delaware (~5 mi)",
-        url: "https://www.mainstreetdelaware.com/",
-        desc: "Local shops, art, dining & seasonal lights."
-      },
-      {
-        month: 11,
-        day: "26",
-        year: 2026,
-        scope: "local",
-        title: "Wildlights at Columbus Zoo",
-        location: "Powell, OH (~10 mi)",
-        url: "https://www.columbuszoo.org/",
-        desc: "Millions of holiday lights across the zoo."
-      },
-      {
-        month: 0,
-        day: "02",
-        year: 2027,
-        scope: "local",
-        title: "First Friday in Downtown Delaware",
-        location: "Downtown Delaware (~5 mi)",
-        url: "https://www.mainstreetdelaware.com/",
-        desc: "Monthly evening of local art, shops & live entertainment."
-      },
-      {
-        month: 0,
-        day: "09–10",
-        year: 2027,
-        scope: "local",
-        title: "Columbus Winter Events & Conservatory Exhibits",
-        location: "Downtown Columbus (~30 mi)",
-        url: "https://www.fpconservatory.org/",
-        desc: "Indoor botanical exhibits & weekend activities."
-      },
-      {
-        month: 4,
-        day: "31–Jun 6",
-        year: 2027,
-        scope: "national",
-        title: "The Memorial Tournament presented by Workday",
-        location: "Muirfield Village, Dublin, OH (~15 mi)",
-        url: "https://www.thememorialtournament.com/",
-        desc: "PGA Tour Signature Event ($20M purse). Practice May 31–Jun 2 (from $25; Salute to Service Jun 2; Honoree Ceremony 1:30 PM); rounds Jun 3–6. Shuttles from Columbus Zoo, 6th Tee & Ashbaugh lots."
-      },
-      {
-        month: 7,
-        day: "06–08",
-        year: 2027,
-        scope: "local",
-        title: "Dublin Irish Festival",
-        location: "Coffman Park, Dublin, OH (~16 mi)",
-        url: "https://dublinirishfestival.org/",
-        desc: "Three-day Irish music, dance & cultural festival."
-      },
-      {
-        month: 8,
-        day: "23",
-        year: 2027,
-        scope: "national",
-        title: "Little Brown Jug (81st Harness Racing Showcase)",
-        location: "Delaware County Fairgrounds, OH (~6 mi)",
-        url: "https://www.littlebrownjug.com/",
-        desc: "81st running at Delaware County Fairgrounds ($1,000,000 purse); major draw for guests staying near Delaware."
-      },
-      {
-        month: 2,
-        day: "4–7",
-        year: 2027,
-        scope: "national",
-        title: "Arnold Sports Festival",
-        location: "Columbus Convention Ctr & Expo (~25–30 min)",
-        url: "https://www.arnoldsports.com/",
-        desc: "Multi-sport festival drawing 10,000+ athletes from 80+ countries."
-      },
-      {
-        month: 3,
-        day: "2–4",
-        year: 2027,
-        scope: "national",
-        title: "NCAA Women's Final Four",
-        location: "Nationwide Arena, Columbus (~30 min)",
-        url: "https://ncaa.com/",
-        desc: "National semifinals and championship game."
-      },
-      {
-        month: 4,
-        day: "13–16",
-        year: 2027,
-        scope: "national",
-        title: "Sonic Temple Art & Music Festival",
-        location: "Columbus, OH",
-        url: "https://sonictemplefestival.com/",
-        desc: "Four-day rock and metal festival."
-      },
-      {
-        month: 4,
-        day: "15–16",
-        year: 2027,
-        scope: "local",
-        title: "Delaware Arts Festival",
-        location: "Downtown Delaware, OH (~5 mi)",
-        url: "https://www.delawareartsfestival.org/",
-        desc: "Two-day juried fine arts and crafts street festival along Sandusky & Winter Sts."
-      },
-      {
-        month: 5,
-        day: "Early Jun",
-        year: 2027,
-        scope: "national",
-        title: "Columbus Arts Festival",
-        location: "Downtown Columbus Riverfront",
-        url: "https://www.columbusartsfestival.org/",
-        desc: "Juried fine arts festival featuring hundreds of national artists."
-      },
-      {
-        month: 5,
-        day: "Mid Jun",
-        year: 2027,
-        scope: "national",
-        title: "Origins Game Fair",
-        location: "Columbus, OH",
-        url: "https://originsgamefair.com/",
-        desc: "Tabletop, board game, and RPG convention."
-      },
-      {
-        month: 6,
-        day: "28–Aug 8",
-        year: 2027,
-        scope: "local",
-        title: "Ohio State Fair",
-        location: "Ohio Expo Center, Columbus",
-        url: "https://www.ohiostatefair.com/",
-        desc: "12-day fair with concerts, livestock competitions, and midway."
-      },
-      {
-        month: 7,
-        day: "Early Aug",
-        year: 2027,
-        scope: "national",
-        title: "Pelotonia",
-        location: "Columbus & Central Ohio",
-        url: "https://www.pelotonia.org/",
-        desc: "Cycling fundraiser for cancer research."
-      },
-      {
-        month: 8,
-        day: "24–Oct 23",
-        year: 2027,
-        scope: "national",
-        title: "All American Quarter Horse Congress",
-        location: "Ohio Expo Center, Columbus",
-        url: "https://www.quartercongress.com/",
-        desc: "Single-breed horse show attracting 500,000+ visitors."
-      }
-    ];
+    attractionsSheet?.querySelectorAll("a[href^="#"]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const href = link.getAttribute("href") || "";
+        setAttractionsOpen(false);
 
-    const MONTH_NAMES = [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
-    ];
-    const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-    let calMonth = 11; // Default to Dec 2026
-    let calYear = 2026;
-    let calShowAll = true;
-
-    const calLabel = document.getElementById("cal-month-label");
-    const calList = document.getElementById("cal-list");
-    const calSearch = document.getElementById("cal-search");
-    const calScope = document.getElementById("cal-scope");
-
-    function renderCalendar() {
-      if (!calList || !calLabel) return;
-      const query = (calSearch?.value || "").trim().toLowerCase();
-      const items = LOCAL_EVENTS.filter((e) => {
-        const monthMatch = calShowAll || query || (e.month === calMonth && e.year === calYear);
-        const hay = `${e.title} ${e.location} ${e.desc} ${MONTH_NAMES[e.month]} ${e.day} ${e.year}`.toLowerCase();
-        const searchMatch = !query || hay.includes(query);
-        return monthMatch && searchMatch;
-      });
-
-      calLabel.textContent = query
-        ? `Search Results (${items.length})`
-        : calShowAll
-          ? "Upcoming Events (All Dates)"
-          : `${MONTH_NAMES[calMonth]} ${calYear}`;
-
-      if (!items.length) {
-        calList.innerHTML = `<div class="cal-event"><div class="cal-info"><span class="cal-meta">No matching events found. Clear your search or click <strong>All</strong>.</span></div></div>`;
-        return;
-      }
-
-      calList.innerHTML = items.map((ev) => `
-        <div class="cal-event">
-          <div class="cal-date-badge">
-            <span class="cal-month">${MONTH_SHORT[ev.month]}</span>
-            <span class="cal-day">${ev.day}</span>
-          </div>
-          <div class="cal-info">
-            <a class="cal-name" translate="no" href="${ev.url}" target="_blank" rel="noopener noreferrer">${ev.title}</a>
-            <span class="cal-meta">${ev.location} · ${ev.desc}</span>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    calSearch?.addEventListener("input", renderCalendar);
-
-    document.getElementById("cal-prev")?.addEventListener("click", () => {
-      calShowAll = false;
-      calMonth--;
-      if (calMonth < 0) { calMonth = 11; calYear--; }
-      renderCalendar();
-    });
-    document.getElementById("cal-next")?.addEventListener("click", () => {
-      calShowAll = false;
-      calMonth++;
-      if (calMonth > 11) { calMonth = 0; calYear++; }
-      renderCalendar();
-    });
-    document.getElementById("cal-all")?.addEventListener("click", () => {
-      calShowAll = true;
-      renderCalendar();
-    });
-
-    renderCalendar();
-
-    // Show first 4 reviews by default to keep mobile scrolling light
-    const reviewCards = Array.from(document.querySelectorAll("#reviews .review"));
-    const toggleReviewsBtn = document.getElementById("toggle-reviews");
-    const INITIAL_REVIEWS = 6;
-    let reviewsExpanded = false;
-
-    function syncReviews() {
-      reviewCards.forEach((card, idx) => {
-        card.style.display = reviewsExpanded || idx < INITIAL_REVIEWS ? "" : "none";
-      });
-      if (toggleReviewsBtn) {
-        toggleReviewsBtn.textContent = reviewsExpanded ? "Show Fewer Reviews" : `Show All ${reviewCards.length} Reviews`;
-        toggleReviewsBtn.setAttribute("aria-expanded", String(reviewsExpanded));
-      }
-    }
-
-    // Real-time 7-day month grid + searchable Events Calendar mapped to local & national events
-    const spaGridEl = document.getElementById("spa-cal-grid");
-    const spaListEl = document.getElementById("spa-cal-list");
-    const spaLabelEl = document.getElementById("spa-cal-month-label");
-    const spaSearchEl = document.getElementById("spa-cal-search");
-    const spaScopeEl = document.getElementById("spa-cal-scope");
-    const spaPickMonthEl = document.getElementById("spa-pick-month");
-    const spaPickDayEl = document.getElementById("spa-pick-day");
-    const spaPickYearEl = document.getElementById("spa-pick-year");
-
-    const nowReal = new Date();
-    let spaMonth = nowReal.getMonth();
-    let spaYear = nowReal.getFullYear();
-    let spaShowAll = false;
-    let spaSelectedDay = nowReal.getDate();
-
-    if (spaPickMonthEl) {
-      spaPickMonthEl.innerHTML = MONTH_NAMES.map(
-        (name, idx) => `<option value="${idx}">${name}</option>`
-      ).join("");
-    }
-
-    function syncDatePickerControls() {
-      if (spaPickMonthEl) spaPickMonthEl.value = String(spaMonth);
-      if (spaPickYearEl) {
-        if (!Array.from(spaPickYearEl.options).some((o) => Number(o.value) === spaYear)) {
-          const opt = document.createElement("option");
-          opt.value = String(spaYear);
-          opt.textContent = String(spaYear);
-          spaPickYearEl.appendChild(opt);
-        }
-        spaPickYearEl.value = String(spaYear);
-      }
-      if (spaPickDayEl) {
-        const daysInM = new Date(spaYear, spaMonth + 1, 0).getDate();
-        const opts = ['<option value="">Any day</option>'];
-        for (let d = 1; d <= daysInM; d++) {
-          opts.push(`<option value="${d}">${d}</option>`);
-        }
-        spaPickDayEl.innerHTML = opts.join("");
-        spaPickDayEl.value = spaSelectedDay !== null ? String(spaSelectedDay) : "";
-      }
-    }
-
-    function getEventDaysInMonth(ev, month, year) {
-      if (ev.year !== year) return [];
-      const raw = String(ev.day).trim();
-      const rangeMatch = raw.match(/^(\d+)\s*[–-]\s*([A-Za-z]+\s+)?(\d+)$/);
-      if (rangeMatch) {
-        const start = parseInt(rangeMatch[1], 10);
-        const crossMonth = Boolean(rangeMatch[2]);
-        const end = crossMonth ? new Date(year, month + 1, 0).getDate() : parseInt(rangeMatch[3], 10);
-        if (ev.month === month) {
-          const days = [];
-          for (let d = start; d <= end; d++) days.push(d);
-          return days;
-        }
-        if (crossMonth && (ev.month + 1) % 12 === month) {
-          const endNext = parseInt(rangeMatch[3], 10);
-          const days = [];
-          for (let d = 1; d <= endNext; d++) days.push(d);
-          return days;
-        }
-        return [];
-      }
-      const singleMatch = raw.match(/^(\d+)$/);
-      if (singleMatch && ev.month === month) {
-        return [parseInt(singleMatch[1], 10)];
-      }
-      if (ev.month === month && /early/i.test(raw)) return [1, 2, 3, 4, 5, 6, 7];
-      if (ev.month === month && /mid/i.test(raw)) return [12, 13, 14, 15, 16, 17, 18];
-      return [];
-    }
-
-    function renderSpaCalendar() {
-      if (!spaGridEl || !spaListEl || !spaLabelEl) return;
-      const q = (spaSearchEl?.value || "").trim().toLowerCase();
-      const dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-      const firstDay = new Date(spaYear, spaMonth, 1).getDay();
-      const daysInMonth = new Date(spaYear, spaMonth + 1, 0).getDate();
-
-      const dayToEvents = new Map();
-      LOCAL_EVENTS.forEach((ev) => {
-        const matchedDays = getEventDaysInMonth(ev, spaMonth, spaYear);
-        matchedDays.forEach((d) => {
-          if (!dayToEvents.has(d)) dayToEvents.set(d, []);
-          dayToEvents.get(d).push(ev);
-        });
-      });
-
-      const isCurrentRealMonth = spaYear === nowReal.getFullYear() && spaMonth === nowReal.getMonth();
-      const todayDay = nowReal.getDate();
-
-      let gridHtml = dow.map((d) => `<div class="cal-dow">${d}</div>`).join("");
-      for (let i = 0; i < firstDay; i++) {
-        gridHtml += `<div class="cal-day-btn muted" aria-hidden="true">·</div>`;
-      }
-      for (let d = 1; d <= daysInMonth; d++) {
-        const hasEv = dayToEvents.has(d);
-        const isToday = isCurrentRealMonth && d === todayDay;
-        const sel = spaSelectedDay === d && !spaShowAll && !q;
-        gridHtml += `<button type="button" class="cal-day-btn${hasEv ? " has-event" : ""}${isToday ? " today" : ""}${sel ? " selected" : ""}" data-day="${d}">${d}${hasEv ? '<span class="cal-day-dot" aria-hidden="true"></span>' : ""}</button>`;
-      }
-      spaGridEl.innerHTML = gridHtml;
-      syncDatePickerControls();
-
-      spaGridEl.querySelectorAll(".cal-day-btn[data-day]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const clicked = parseInt(btn.dataset.day, 10);
-          spaSelectedDay = spaSelectedDay === clicked ? null : clicked;
-          spaShowAll = false;
-          renderSpaCalendar();
-        });
-      });
-
-      const items = LOCAL_EVENTS.filter((e) => {
-        const hay = `${e.title} ${e.location} ${e.desc} ${MONTH_NAMES[e.month]} ${e.day} ${e.year}`.toLowerCase();
-        const searchOk = !q || hay.includes(q);
-        if (!searchOk) return false;
-        if (q) return true;
-        if (spaShowAll) return true;
-        if (spaSelectedDay !== null) {
-          return getEventDaysInMonth(e, spaMonth, spaYear).includes(spaSelectedDay);
-        }
-        return getEventDaysInMonth(e, spaMonth, spaYear).length > 0;
-      });
-
-      const weekdayName = spaSelectedDay !== null
-        ? dow[new Date(spaYear, spaMonth, spaSelectedDay).getDay()]
-        : "";
-
-      spaLabelEl.textContent = q
-        ? `Matching Events (${items.length})`
-        : spaShowAll
-          ? `All Mapped Events · ${MONTH_NAMES[spaMonth]} ${spaYear}`
-          : spaSelectedDay !== null
-            ? `${weekdayName}, ${MONTH_SHORT[spaMonth]} ${spaSelectedDay}, ${spaYear}`
-            : `${MONTH_NAMES[spaMonth]} ${spaYear}`;
-
-      if (!items.length) {
-        const hint = spaSelectedDay !== null
-          ? `No events mapped to ${weekdayName}, ${MONTH_SHORT[spaMonth]} ${spaSelectedDay}. Click a highlighted date in ${MONTH_NAMES[spaMonth]} or <strong>All</strong>.`
-          : `No events mapped in ${MONTH_NAMES[spaMonth]} ${spaYear}. Use <strong>&rarr;</strong> to step months or click <strong>All</strong>.`;
-        spaListEl.innerHTML = `<div class="cal-event"><div class="cal-info"><span class="cal-meta">${hint}</span></div></div>`;
-        return;
-      }
-
-      spaListEl.innerHTML = items.map((ev) => `
-        <div class="cal-event">
-          <div class="cal-date-badge">
-            <span class="cal-month">${MONTH_SHORT[ev.month]}</span>
-            <span class="cal-day">${ev.day}</span>
-          </div>
-          <div class="cal-info">
-            <a class="cal-name" translate="no" href="${ev.url}" target="_blank" rel="noopener noreferrer">${ev.title}</a>
-            <span class="cal-meta">${ev.location} · ${ev.desc}</span>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    document.getElementById("spa-cal-prev")?.addEventListener("click", () => {
-      spaShowAll = false;
-      spaSelectedDay = null;
-      spaMonth--;
-      if (spaMonth < 0) { spaMonth = 11; spaYear--; }
-      renderSpaCalendar();
-    });
-    document.getElementById("spa-cal-today")?.addEventListener("click", () => {
-      const t = new Date();
-      spaMonth = t.getMonth();
-      spaYear = t.getFullYear();
-      spaSelectedDay = t.getDate();
-      spaShowAll = false;
-      renderSpaCalendar();
-    });
-    document.getElementById("spa-cal-next")?.addEventListener("click", () => {
-      spaShowAll = false;
-      spaSelectedDay = null;
-      spaMonth++;
-      if (spaMonth > 11) { spaMonth = 0; spaYear++; }
-      renderSpaCalendar();
-    });
-    document.getElementById("spa-cal-all")?.addEventListener("click", () => {
-      spaShowAll = true;
-      spaSelectedDay = null;
-      renderSpaCalendar();
-    });
-    spaPickMonthEl?.addEventListener("change", () => {
-      spaMonth = Number(spaPickMonthEl.value);
-      const maxD = new Date(spaYear, spaMonth + 1, 0).getDate();
-      if (spaSelectedDay !== null && spaSelectedDay > maxD) spaSelectedDay = maxD;
-      spaShowAll = false;
-      renderSpaCalendar();
-    });
-    spaPickDayEl?.addEventListener("change", () => {
-      spaSelectedDay = spaPickDayEl.value === "" ? null : Number(spaPickDayEl.value);
-      spaShowAll = false;
-      renderSpaCalendar();
-    });
-    spaPickYearEl?.addEventListener("change", () => {
-      spaYear = Number(spaPickYearEl.value);
-      const maxD = new Date(spaYear, spaMonth + 1, 0).getDate();
-      if (spaSelectedDay !== null && spaSelectedDay > maxD) spaSelectedDay = maxD;
-      spaShowAll = false;
-      renderSpaCalendar();
-    });
-    spaSearchEl?.addEventListener("input", renderSpaCalendar);
-    renderSpaCalendar();
-
-    if (reviewCards.length > INITIAL_REVIEWS && toggleReviewsBtn) {
-      syncReviews();
-      toggleReviewsBtn.addEventListener("click", () => {
-        reviewsExpanded = !reviewsExpanded;
-        syncReviews();
-      });
-    } else if (toggleReviewsBtn) {
-      toggleReviewsBtn.parentElement.style.display = "none";
-    }
-  
-    // Craving Finder: live keyword + synonym sorting for Nearby Bites & Brews
-    (function initCravingFinder() {
-      const grid = document.getElementById("food-grid");
-      const input = document.getElementById("craving-input");
-      const clearBtn = document.getElementById("craving-clear");
-      const statusEl = document.getElementById("craving-status");
-      if (!grid || !input) return;
-
-      const cards = Array.from(grid.querySelectorAll(".place-card"));
-      cards.forEach((card, idx) => { card.dataset.origIndex = String(idx); });
-
-      const TAGS = {
-        "benny's pizza": "pizza pepperoni cheese crust slice delivery marysville italian family dinner lunch",
-        "mohio pizza co": "pizza pepperoni cheese slice crust downtown delaware italian lunch dinner craft",
-        "amatos": "pizza wood-fired wood fired artisan neapolitan pasta salad italian wine dinner lunch delaware",
-        "midway market": "quick gas snack convenience food sandwich grab go close nearby market deli",
-        "buns": "burger burgers fries iconic classic downtown delaware brunch sandwich beer bar lunch dinner american",
-        "hamburger inn diner": "burger burgers diner breakfast classic historic downtown delaware eggs coffee pancakes lunch",
-        "rosebud's": "comfort american casual local favorite dinner lunch sandwich fries delaware",
-        "delaware diner": "diner breakfast brunch eggs waffles french toast pancakes benedict coffee lunch dinner comfort",
-        "longhorn steakhouse": "steak steakhouse ribeye beef grill meat dinner ribs salad potato",
-        "hank's texas bbq": "bbq barbecue texas brisket ribs smoked pulled pork meat comfort dinner lunch",
-        "scoreboard pub and grill": "sports bar pub grill wings beer tv game football burger nachos drinks casual dinner lunch",
-        "mi cerrito": "mexican tacos burritos salsa chips queso margaritas spicy enchiladas dinner lunch",
-        "el vaquero": "mexican tacos fajitas burritos margaritas queso chips salsa spicy enchiladas dinner lunch",
-        "las miches": "mexican micheladas tacos seafood drinks beer spicy casual dinner lunch",
-        "desI tadka": "indian curry tikka masala naan spicy vegetarian biryani rice dinner lunch",
-        "desi tadka": "indian curry tikka masala naan spicy vegetarian biryani rice dinner lunch",
-        "sip and spice": "indian curry tikka masala naan spicy vegetarian downtown delaware dinner lunch",
-        "ohana": "hawaiian poke bowl rice island tropical grilled chicken teriyaki lunch dinner fresh",
-        "typhoon": "asian sushi ramen thai curry noodles stir fry spicy delaware dinner lunch",
-        "dragon house": "chinese asian stir fry noodles fried rice lo mein orange chicken takeout dinner lunch",
-        "der dutchman": "bakery pie donuts pastries bread dessert sweet amish homestyle breakfast lunch comfort",
-        "opa's": "greek mediterranean gyro pita hummus salad tavern downtown delaware dinner lunch"
-      };
-
-      function getCardText(card) {
-        const nameEl = card.querySelector(".place-name");
-        const metaEl = card.querySelector(".place-meta");
-        const name = (nameEl?.textContent || "").trim().toLowerCase();
-        const meta = (metaEl?.textContent || "").trim().toLowerCase();
-        return `${name} ${meta} ${TAGS[name] || ""}`;
-      }
-
-      const cardSearchData = cards.map((card) => ({
-        card,
-        origIndex: Number(card.dataset.origIndex),
-        hay: getCardText(card)
-      }));
-
-      function scoreQuery(q) {
-        const tokens = q.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter(Boolean);
-        if (!tokens.length) return null;
-        return cardSearchData.map((item) => {
-          let score = 0;
-          tokens.forEach((tok) => {
-            if (item.hay.includes(tok)) {
-              score += 2;
-              const nameText = (item.card.querySelector(".place-name")?.textContent || "").toLowerCase();
-              if (nameText.includes(tok)) score += 2;
-            } else if (tok.length >= 5 && item.hay.includes(tok.slice(0, 5))) {
-              score += 1;
-            }
-          });
-          return { ...item, score };
-        });
-      }
-
-      function applyCravingSort() {
-        const raw = input.value.trim();
-        if (!raw) {
-          cards
-            .slice()
-            .sort((a, b) => Number(a.dataset.origIndex) - Number(b.dataset.origIndex))
-            .forEach((c) => {
-              c.classList.remove("craving-match", "craving-dim");
-              grid.appendChild(c);
-            });
-          if (statusEl) {
-            statusEl.textContent = "Showing all 28 food spots in category order. Type a craving above to sort by best match.";
+        if (href === "#kids-quiz-game") {
+          const hist = document.getElementById("history-section");
+          if (hist) hist.hidden = true;
+          const gameSection = document.getElementById("kids-quiz-game");
+          if (gameSection) {
+            gameSection.hidden = false;
+            gameSection.classList.add("active-game");
+            if (typeof window.buildKidsQuizRound === "function") window.buildKidsQuizRound();
+            scrollToSectionBelowHeader(gameSection);
           }
           return;
         }
 
-        const scored = scoreQuery(raw) || [];
-        scored.sort((a, b) => (b.score - a.score) || (a.origIndex - b.origIndex));
-        let matches = 0;
-        scored.forEach(({ card, score }) => {
-          card.classList.toggle("craving-match", score > 0);
-          card.classList.toggle("craving-dim", score === 0);
-          if (score > 0) matches++;
-          grid.appendChild(card);
-        });
-        if (statusEl) {
-          statusEl.textContent = matches > 0
-            ? `Sorted ${matches} best match${matches === 1 ? "" : "es"} to the top for "${raw}".`
-            : `No direct keyword matches for "${raw}". Try words like pizza, burger, bbq, mexican, spicy, diner, or bakery.`;
+        if (href === "#history-section") {
+          hideKidsGame();
+          const hist = document.getElementById("history-section");
+          if (hist) {
+            hist.hidden = false;
+            scrollToSectionBelowHeader(hist);
+          }
+          return;
         }
-      }
 
-      input.addEventListener("input", applyCravingSort);
-      clearBtn?.addEventListener("click", () => {
-        input.value = "";
-        applyCravingSort();
-        input.focus();
+        hideKidsGame();
+        const hist = document.getElementById("history-section");
+        if (hist) hist.hidden = true;
+        const filter = link.dataset.filter || "all";
+        applyAreaFilter(filter);
+        scrollToSectionBelowHeader(document.getElementById("local-area"));
       });
-      document.querySelectorAll(".craving-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          input.value = chip.dataset.craving || "";
-          applyCravingSort();
-        });
-      });
-    })();
+    });
 
   
     // Localization dropdown powered by Google Translate Widget
