@@ -50,7 +50,8 @@
       padding: 10px clamp(16px, 3.5vw, 40px);
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      position: relative;
       gap: 18px;
     }
     .brand-dock {
@@ -58,13 +59,13 @@
       align-items: center;
       text-decoration: none;
       flex-shrink: 0;
-      margin-right: auto;
+      margin: 0 auto;
     }
     .brand-dock img {
       display: block;
-      height: 62px;
+      height: 92px;
       width: auto;
-      max-width: 240px;
+      max-width: 360px;
       object-fit: contain;
       border-radius: 0;
     }
@@ -133,6 +134,7 @@
       gap: 10px;
       flex-shrink: 0;
     }
+    .site-header .header-actions { position: absolute; right: clamp(14px, 3.5vw, 40px); top: 50%; transform: translateY(-50%); }
     .book-now-btn {
       display: inline-flex;
       align-items: center;
@@ -549,6 +551,94 @@
       .showcase-grid { grid-template-columns: 1fr; }
       #reviews .grid { grid-template-columns: 1fr !important; }
     }
+  
+    /* Below-availability navigation strip */
+    .below-avail-nav {
+      max-width: 1080px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+    }
+    .below-avail-nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(23, 37, 29, 0.06);
+    }
+    .below-avail-nav-inner > a,
+    .below-avail-nav-inner .nav-dropbtn {
+      background: transparent;
+      border: 0;
+      color: var(--green);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .below-avail-nav-inner > a:hover,
+    .below-avail-nav-inner .nav-dropbtn:hover,
+    .below-avail-nav-inner .nav-dropdown.open .nav-dropbtn {
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .below-avail-nav-inner .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .below-avail-nav-inner .nav-dropmenu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 240px;
+      max-height: 70vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(23, 37, 29, 0.16);
+      padding: 6px;
+      z-index: 600;
+      text-align: left;
+    }
+    .below-avail-nav-inner .nav-dropdown.open .nav-dropmenu {
+      display: block;
+    }
+    .below-avail-nav-inner .nav-dropmenu a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .below-avail-nav-inner .nav-dropmenu a:hover {
+      background: var(--surface);
+      color: var(--green);
+    }
+    @media (max-width: 860px) {
+      .site-header .header-actions {
+        position: static;
+        transform: none;
+      }
+      .header-inner {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
   </style>
 </head>
 <body id="top">
@@ -559,37 +649,7 @@
       <a class="brand-dock" translate="no" href="#top" aria-label="The Woodland Spa Sanctuary">
         <img src="./logo_header.jpg" alt="The Woodland Spa Sanctuary" width="210" height="62" onerror="this.style.opacity='0.35';this.dataset.loadError='1';" />
       </a>
-      <nav class="main-nav" aria-label="Primary">
-        <a href="#sanctuary">The Sanctuary</a>
-        <a href="#sleeping">Rooms</a>
-        <a href="#amenities">Amenities</a>
-        <div class="nav-dropdown" id="local-dropdown">
-          <button type="button" class="nav-dropbtn" aria-expanded="false" aria-haspopup="true">
-            Attractions <span aria-hidden="true">▾</span>
-          </button>
-          <div class="nav-dropmenu" role="menu">
-            <a href="#local-area" data-filter="attractions" role="menuitem">Nearby Attractions</a>
-            <a href="#local-area" data-filter="shopping" role="menuitem">Shopping</a>
-            <a href="#local-area" data-filter="wineries" role="menuitem">Wineries</a>
-            <a href="#local-area" data-filter="parks" role="menuitem">Fresh Air Fun &amp; Parks</a>
-            <a href="#local-area" data-filter="bars" role="menuitem">Bars &amp; Live Music</a>
-            <a href="#local-area" data-filter="food" role="menuitem">Restaurants &amp; Food</a>
-            <a href="#local-area" data-filter="coffee" role="menuitem">Coffee Shops</a>
-            <a href="#local-area" data-filter="bakery" role="menuitem">Bakery</a>
-            <a href="#local-area" data-filter="campus" role="menuitem">Campus, Work &amp; Sports</a>
-            <a href="#local-area" data-filter="downtown" role="menuitem">Downtown Columbus</a>
-            <a href="#local-area" data-filter="airports" role="menuitem">Local Airports</a>
-            <a href="#local-area" data-filter="national" role="menuitem">Ohio Events</a>
-            <a href="#local-area" data-filter="all" role="menuitem">Show All Places</a>
-            <a href="#kids-quiz-game" role="menuitem">Nature Quiz</a>
-            <a href="#history-section" role="menuitem">History</a>
-          </div>
-        </div>
-        <a href="#events-calendar-section">Events</a>
-        <a href="#gallery">Art Gallery</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#faqs">FAQs</a>
-      </nav>
+      
       <div class="header-actions">
         <a class="book-now-btn" href="https://evolve.com/vacation-rentals/456643" target="_blank" rel="noopener noreferrer">Book Now</a>
         <div class="lang-switcher" id="lang-switcher" aria-label="Language selector">
@@ -655,6 +715,42 @@
       </div>
     </div>
   </div>
+  <nav class="below-avail-nav" aria-label="Section navigation">
+    <div class="below-avail-nav-inner">
+      
+        <a href="#sanctuary">The Sanctuary</a>
+        <a href="#sleeping">Rooms</a>
+        <a href="#amenities">Amenities</a>
+        <div class="nav-dropdown" id="local-dropdown">
+          <button type="button" class="nav-dropbtn" aria-expanded="false" aria-haspopup="true">
+            Attractions <span aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropmenu" role="menu">
+            <a href="#local-area" data-filter="attractions" role="menuitem">Nearby Attractions</a>
+            <a href="#local-area" data-filter="shopping" role="menuitem">Shopping</a>
+            <a href="#local-area" data-filter="wineries" role="menuitem">Wineries</a>
+            <a href="#local-area" data-filter="parks" role="menuitem">Fresh Air Fun &amp; Parks</a>
+            <a href="#local-area" data-filter="bars" role="menuitem">Bars &amp; Live Music</a>
+            <a href="#local-area" data-filter="food" role="menuitem">Restaurants &amp; Food</a>
+            <a href="#local-area" data-filter="coffee" role="menuitem">Coffee Shops</a>
+            <a href="#local-area" data-filter="bakery" role="menuitem">Bakery</a>
+            <a href="#local-area" data-filter="campus" role="menuitem">Campus, Work &amp; Sports</a>
+            <a href="#local-area" data-filter="downtown" role="menuitem">Downtown Columbus</a>
+            <a href="#local-area" data-filter="airports" role="menuitem">Local Airports</a>
+            <a href="#local-area" data-filter="national" role="menuitem">Ohio Events</a>
+            <a href="#local-area" data-filter="all" role="menuitem">Show All Places</a>
+            <a href="#kids-quiz-game" role="menuitem">Nature Quiz</a>
+            <a href="#history-section" role="menuitem">History</a>
+          </div>
+        </div>
+        <a href="#events-calendar-section">Events</a>
+        <a href="#gallery">Art Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faqs">FAQs</a>
+      
+    </div>
+  </nav>
+
 
   <section class="sanctuary-showcase" id="sanctuary">
     <div class="floral-mark" aria-hidden="true">❧ ✿ ❧</div>
