@@ -785,12 +785,12 @@
         height: 100%;
       }
       .site-header .brand-dock img {
-        width: min(53vw, 685px);
+        width: min(52vw, 678px);
         height: 100%;
         object-fit: cover;
         object-position: center center;
         margin: auto;
-        transform: scale(1.0);
+        transform: scale(0.99);
         transform-origin: center center;
       }
     }
@@ -1170,7 +1170,7 @@
         <button type="button" class="nav-pill nav-dropbtn" id="attractions-menu-btn" aria-expanded="false" aria-haspopup="true" aria-controls="attractions-dropmenu">
           Attractions <span aria-hidden="true">▾</span>
         </button>
-        <div class="nav-dropmenu" id="attractions-dropmenu" role="menu">
+        <div class="nav-dropmenu" id="attractions-dropmenu" role="menu" hidden>
           <a href="#local-area" data-filter="attractions" role="menuitem">Nearby Attractions</a>
           <a href="#local-area" data-filter="shopping" role="menuitem">Shopping</a>
           <a href="#local-area" data-filter="wineries" role="menuitem">Wineries</a>
@@ -1193,24 +1193,7 @@
       <a class="nav-pill" href="#reviews" role="menuitem">Reviews</a>
       <a class="nav-pill" href="#faqs" role="menuitem">FAQs</a>
     </div>
-  </nav><div class="attractions-sheet-list">
-      <a href="#local-area" data-filter="attractions">Nearby Attractions</a>
-      <a href="#local-area" data-filter="shopping">Shopping</a>
-      <a href="#local-area" data-filter="wineries">Wineries</a>
-      <a href="#local-area" data-filter="parks">Fresh Air Fun &amp; Parks</a>
-      <a href="#local-area" data-filter="bars">Bars &amp; Live Music</a>
-      <a href="#local-area" data-filter="food">Restaurants &amp; Food</a>
-      <a href="#local-area" data-filter="coffee">Coffee Shops</a>
-      <a href="#local-area" data-filter="bakery">Bakery</a>
-      <a href="#local-area" data-filter="campus">Campus, Work &amp; Sports</a>
-      <a href="#local-area" data-filter="downtown">Downtown Columbus</a>
-      <a href="#local-area" data-filter="airports">Local Airports</a>
-      <a href="#local-area" data-filter="national">Ohio Events</a>
-      <a href="#local-area" data-filter="all">Show All Places</a>
-      <a href="#kids-quiz-game">Nature Quiz</a>
-      <a href="#history-section">History</a>
-    </div>
-  </div>
+  </nav>
 
 
   <div id="sleeping" style="scroll-margin-top: calc(var(--header-h) + 18px);">
@@ -2441,6 +2424,7 @@
       if (!localDropdown || !attractionsBtn || !attractionsMenu) return;
       localDropdown.classList.toggle("open", open);
       attractionsBtn.setAttribute("aria-expanded", String(open));
+      attractionsMenu.hidden = !open;
       attractionsMenu.style.display = open ? "block" : "none";
       if (open) {
         positionAttractionsMenu();
@@ -2472,7 +2456,11 @@
       syncHeaderHeightVar();
       const headerH = siteHeader ? Math.ceil(siteHeader.getBoundingClientRect().height) : 0;
       const top = window.scrollY + targetEl.getBoundingClientRect().top - headerH - 22;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      try {
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      } catch (_) {
+        window.scrollTo(0, Math.max(0, top));
+      }
     }
 
     const HEADER_TO_HEADING = {
@@ -3993,6 +3981,58 @@
 
 
   
+
+
+    document.querySelector(".below-avail-nav")?.addEventListener("click", (e) => {
+      const dropLink = e.target.closest("#attractions-dropmenu a[href^=\"#\"]");
+      if (dropLink) {
+        e.preventDefault();
+        const href = dropLink.getAttribute("href") || "";
+        setAttractionsOpen(false);
+        if (href === "#kids-quiz-game") {
+          const hist = document.getElementById("history-section");
+          if (hist) hist.hidden = true;
+          const gameSection = document.getElementById("kids-quiz-game");
+          if (gameSection) {
+            gameSection.hidden = false;
+            gameSection.classList.add("active-game");
+            if (typeof window.buildKidsQuizRound === "function") window.buildKidsQuizRound();
+            scrollToSectionBelowHeader(gameSection);
+          }
+          return;
+        }
+        if (href === "#history-section") {
+          hideKidsGame();
+          const hist = document.getElementById("history-section");
+          if (hist) {
+            hist.hidden = false;
+            scrollToSectionBelowHeader(hist);
+          }
+          return;
+        }
+        hideKidsGame();
+        const hist = document.getElementById("history-section");
+        if (hist) hist.hidden = true;
+        applyAreaFilter(dropLink.dataset.filter || "all");
+        scrollToSectionBelowHeader(document.getElementById("local-area"));
+        return;
+      }
+
+      const pillLink = e.target.closest("a.nav-pill[href^=\"#\"]");
+      if (pillLink) {
+        const hash = pillLink.getAttribute("href");
+        if (!hash || hash === "#") return;
+        const target = document.querySelector(HEADER_TO_HEADING[hash] || hash);
+        if (!target) return;
+        e.preventDefault();
+        setAttractionsOpen(false);
+        hideKidsGame();
+        const hist = document.getElementById("history-section");
+        if (hist) hist.hidden = true;
+        scrollToSectionBelowHeader(target);
+        try { history.replaceState(null, "", hash); } catch (_) {}
+      }
+    });
 
     (function initExactAnchorScroll() {
       const navLinks = document.querySelectorAll('.below-avail-nav a[href^="#"], .nav-dropmenu a[href^="#"]');
