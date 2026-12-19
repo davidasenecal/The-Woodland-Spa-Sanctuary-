@@ -2394,17 +2394,6 @@
             </div>
           </div>
 
-      <!-- Bakery -->
-      <div class="area-group hidden" data-category="bakery">
-        <div class="area-group-title">Bakery</div>
-        <div class="place-grid">
-          <div class="place-card">
-            <div class="place-thumb">🍩</div>
-            <div class="place-body">
-              <span translate="no" class="place-name">Ciao Cafe</span>
-              <span class="place-meta">~5 miles · Bakery, coffee, gelato &amp; donuts</span>
-            </div>
-          </div>
           <div class="place-card">
             <div class="place-thumb">🍪</div>
             <div class="place-body">
@@ -2444,6 +2433,17 @@
           </div>
         </div>
       </div>
+      <!-- Bakery -->
+      <div class="area-group hidden" data-category="bakery">
+        <div class="area-group-title">Bakery</div>
+        <div class="place-grid">
+          <div class="place-card">
+            <div class="place-thumb">🍩</div>
+            <div class="place-body">
+              <span translate="no" class="place-name">Ciao Cafe</span>
+              <span class="place-meta">~5 miles · Bakery, coffee, gelato &amp; donuts</span>
+            </div>
+          </div>
 
       <!-- Campus, Work & Sports -->
       <div class="area-group hidden" data-category="campus">
@@ -2968,7 +2968,8 @@
       groups.forEach((group) => {
         const match = category === "all" || group.dataset.category === category;
         group.classList.toggle("hidden", !match);
-        group.style.display = match ? "" : "none";
+        group.hidden = !match;
+        group.style.display = match ? "block" : "none";
       });
       const sel = document.getElementById("area-select");
       if (sel && sel.value !== category) {
