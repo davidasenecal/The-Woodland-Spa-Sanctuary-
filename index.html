@@ -2383,6 +2383,16 @@
     const localDropBtn = localDropdown?.querySelector(".nav-dropbtn");
     const localMenuLinks = localDropdown?.querySelectorAll(".nav-dropmenu a") || [];
 
+    function hideKidsGame() {
+      const gameSection = document.getElementById("kids-quiz-game");
+      const panel = document.getElementById("kids-quiz-panel");
+      if (panel) panel.hidden = true;
+      if (gameSection) {
+        gameSection.hidden = true;
+        gameSection.classList.remove("active-game");
+      }
+    }
+
     function applyAreaFilter(category) {
       const groups = document.querySelectorAll("#local-area .area-group");
       groups.forEach((group) => {
@@ -2397,6 +2407,7 @@
     }
 
     areaSelect?.addEventListener("change", (e) => {
+      hideKidsGame();
       applyAreaFilter(e.target.value);
     });
     if (areaSelect) applyAreaFilter(areaSelect.value);
@@ -2457,6 +2468,7 @@
           }
           return;
         }
+        hideKidsGame();
         const filter = link.dataset.filter || "all";
         applyAreaFilter(filter);
         scrollToSectionBelowHeader(document.getElementById("local-area"));
@@ -2517,6 +2529,12 @@
         }
         bookingDropdown.classList.remove("open");
         bookingBtn?.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.querySelectorAll('header nav > a, a[href="#events-calendar-section"], a[href="#gallery"], a[href="#reviews"], a[href="#faqs"], a[href="#sleeping"], a[href="#amenities"], a[href="#top"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        hideKidsGame();
       });
     });
 
@@ -3503,6 +3521,7 @@
         }
       });
       buildRound();
+      hideKidsGame();
     })();
 
   </script>
