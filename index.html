@@ -1585,20 +1585,34 @@
       color: var(--accent);
     }
     .history-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.5rem;
       margin: 0.85rem 0 1.15rem;
+      justify-items: stretch;
+      align-items: stretch;
+      width: 100%;
     }
-    .history-tab {
-      padding: 0.42rem 0.82rem;
+    .history-tab,
+    #history-close-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0.6rem 0.9rem;
       border: 1px solid #b8c2a6;
       background: var(--surface-soft);
       color: var(--ink);
       font: inherit;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 700;
+      text-align: left;
       cursor: pointer;
+      width: 100%;
+      min-height: 2.9rem;
+      border-radius: 0;
+    }
+    #history-close-btn {
+      max-width: 16rem;
     }
     .history-tab.active {
       background: var(--accent);
@@ -2591,7 +2605,7 @@
     </section>
 
 <section class="history-card" id="history-section" aria-label="Delaware Ohio and Klondike Road History" hidden>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:0.65rem;">
         <div>
           <h2>History: Delaware, OH &amp; Klondike Road Corridor</h2>
           <p class="meta" style="margin:0;">Historic markers, heritage tours, and local context from the Delaware County Historic Markers Guide.</p>
