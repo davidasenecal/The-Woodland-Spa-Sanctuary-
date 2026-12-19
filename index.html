@@ -1265,13 +1265,25 @@
     /* Kids 2x2 Woodland & Garden Quiz Game */
     .kids-game-card[hidden] { display: none !important; }
     .kids-game-card {
-      background: #f4f1e6;
-      border: 2px solid #72887d;
+      background: linear-gradient(135deg, #2d6a4f 0%, #1f4535 100%);
+      border: 2px solid #8ea399;
       border-radius: 16px;
       padding: 1.35rem;
       margin-bottom: 1.35rem;
-      box-shadow: var(--shadow);
+      box-shadow: 0 10px 24px rgba(27, 34, 30, 0.2);
+      color: #f6f9f7;
       scroll-margin-top: calc(var(--header-h, 190px) + 16px);
+    }
+    .kids-game-card h2 {
+      color: #fff8cf !important;
+    }
+    .kids-game-card .meta {
+      color: #e6d7a8;
+    }
+    .kids-game-card .kids-game-score {
+      background: rgba(244, 241, 230, 0.94);
+      color: #1f4535;
+      border: 1px solid rgba(255, 248, 207, 0.55);
     }
     .kids-game-topbar {
       display: flex;
@@ -1352,6 +1364,7 @@
       width: 100%;
       flex: 1 1 auto;
       min-height: 0;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1480,7 +1493,7 @@
             <a href="#local-area" data-filter="attractions" role="menuitem">Nearby Attractions</a>
             <a href="#local-area" data-filter="shopping" role="menuitem">Shopping</a>
             <a href="#local-area" data-filter="parks" role="menuitem">Fresh Air Fun &amp; Parks</a>
-            <a href="#local-area" data-filter="bars" role="menuitem">Bars (Brews) &amp; Live Music</a>
+            <a href="#local-area" data-filter="bars" role="menuitem">Bars &amp; Live Music</a>
             <a href="#local-area" data-filter="food" role="menuitem">Restaurants &amp; Food</a>
             <a href="#local-area" data-filter="coffee" role="menuitem">Coffee Shops</a>
             <a href="#local-area" data-filter="campus" role="menuitem">Campus, Work &amp; Sports</a>
@@ -1760,7 +1773,7 @@
 
       <!-- Bars & Live Music -->
       <div class="area-group hidden" data-category="bars">
-        <div class="area-group-title">Bars (Brews) &amp; Live Music</div>
+        <div class="area-group-title">Bars &amp; Live Music</div>
         <div class="place-grid">
           <div class="place-card">
             <div class="place-thumb">🎸</div>
@@ -1815,7 +1828,7 @@
           <option value="attractions">Nearby Attractions</option>
           <option value="shopping">Shopping</option>
           <option value="parks">Fresh Air Fun &amp; Parks</option>
-          <option value="bars">Bars (Brews) &amp; Live Music</option>
+          <option value="bars">Bars &amp; Live Music</option>
           <option value="food">Restaurants &amp; Food</option>
           <option value="coffee">Coffee Shops</option>
           <option value="campus">Campus, Work &amp; Sports / Events</option>
@@ -3199,7 +3212,9 @@
         deer: `<img src="quiz_deer.jpg" alt="Deer mother and fawn quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
         plants: `<img src="quiz_plants.jpg" alt="Banana plants, roses, and hydrangeas quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
         koi: `<img src="quiz_koi.jpg" alt="Koi pond quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        woodland: `<img src="quiz_woodland.jpg" alt="Raccoons, opossums, and woodpecker quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`
+        woodland: `<img src="quiz_woodland.jpg" alt="Raccoons, opossums, and woodpecker quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        frogs: `<img src="quiz_frogs.jpg" alt="Frogs quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        squirrels: `<img src="quiz_squirrels.jpg" alt="Squirrels quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:cover;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`
       };
       const POOLS = {
         hawk: [
@@ -3323,11 +3338,42 @@
             answer: 0,
             fact: "Red-headed woodpeckers have bold crimson heads and strong beaks. Raccoons use nimble front paws like little hands, and opossums are North America's only marsupials."
           }
+        ],
+        frogs: [
+          {
+            id: "frogs-1",
+            title: "Pond Frogs",
+            subtitle: "Amphibians & damp banks",
+            art: SVG_ART.frogs,
+            q: "Why do frogs stay near ponds and damp garden edges?",
+            opts: [
+              "Their thin skin absorbs moisture and helps them breathe",
+              "They need salt water to grow shells",
+              "They cannot walk on grass"
+            ],
+            answer: 0,
+            fact: "Frogs are amphibians and can take in water and some oxygen through their skin, so staying moist keeps them healthy."
+          }
+        ],
+        squirrels: [
+          {
+            id: "squirrels-1",
+            title: "Tree Squirrels",
+            subtitle: "Acorn stashes & balance",
+            art: SVG_ART.squirrels,
+            q: "How does a bushy tail help squirrels in the trees?",
+            opts: [
+              "Balance when leaping and warmth in cold weather",
+              "Digging underwater tunnels",
+              "Camouflaging as tree bark"
+            ],
+            answer: 0,
+            fact: "A squirrel's tail acts like a rudder and counterweight on branches, and can wrap around its body like a blanket."
+          }
         ]
       };
 
-      const SLOT_KEYS = ["hawk", "deer", "plants", "koi"];
-      const BONUS_KEYS = ["woodland"];
+      const ALL_KEYS = ["hawk", "deer", "plants", "koi", "woodland", "frogs", "squirrels"];
       let currentRound = [];
       let solvedIds = new Set();
       let score = 0;
@@ -3341,17 +3387,12 @@
       }
 
       function buildRound() {
-        const chosenKeys = SLOT_KEYS.slice();
-        // Swap one non-koi slot for the woodland (raccoons/opossums/woodpecker) square on alternating rounds so all 5 appear
-        const swapIdx = Math.floor(Math.random() * 3); // 0, 1, or 2
-        if (Math.random() < 0.65) {
-          chosenKeys[swapIdx] = pickRandom(BONUS_KEYS);
-        }
-        // Shuffle the 4 squares
-        for (let i = chosenKeys.length - 1; i > 0; i--) {
+        const pool = ALL_KEYS.slice();
+        for (let i = pool.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [chosenKeys[i], chosenKeys[j]] = [chosenKeys[j], chosenKeys[i]];
+          [pool[i], pool[j]] = [pool[j], pool[i]];
         }
+        const chosenKeys = pool.slice(0, 4);
         currentRound = chosenKeys.map((key) => pickRandom(POOLS[key]));
         solvedIds = new Set();
         score = 0;
@@ -3369,7 +3410,7 @@
               <span class="kids-quad-badge">${isSolved ? `✓ ${label}` : label}</span>
               <span class="kids-quad-art">${item.art}</span>
               <span class="kids-quad-title"><span class="notranslate">${item.title}</span></span>
-              <span class="kids-quad-sub">${item.subtitle}</span>
+              <span class="kids-quad-sub notranslate">${item.subtitle}</span>
             </button>
           `;
         }).join("");
