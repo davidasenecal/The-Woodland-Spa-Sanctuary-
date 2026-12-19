@@ -788,24 +788,10 @@
 
   <div class="availability-wrap">
     <div class="availability-card">
-      <form class="availability-form" id="avail-form">
-        <label class="avail-field"><input type="date" id="avail-checkin" aria-label="Check-in date" required /></label>
-        <label class="avail-field"><input type="date" id="avail-checkout" aria-label="Check-out date" required /></label>
-        <label class="avail-field">
-          <select id="avail-guests" aria-label="Guests">
-            <option value="">GUESTS</option>
-            <option>1–2 Guests</option>
-            <option>3–6 Guests</option>
-            <option>7–10 Guests</option>
-            <option>11–12 Guests</option>
-          </select>
-        </label>
-        <button type="submit" class="avail-submit">Check Availability</button>
-      </form>
-      <div class="avail-status" id="avail-status" hidden style="display:none;">
-        <span id="avail-summary"></span>
-        <label class="avail-field" id="avail-platform-wrap" style="flex:1 1 280px;max-width:420px;margin:0;">
-          <select id="avail-platform-select" aria-label="Choose booking platform">
+      <div class="avail-status" id="avail-status" style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:0;">
+        <label for="avail-platform-select" id="avail-summary" style="font-size:14.5px;color:var(--muted);font-weight:500;">Choose where to book:</label>
+        <label class="avail-field" id="avail-platform-wrap" style="width:100%;max-width:none;height:52px;margin:0;">
+          <select id="avail-platform-select" aria-label="Choose where to book">
             <option value="">Choose a booking platform…</option>
             <option value="https://evolve.com/vacation-rentals/456643">Evolve</option>
             <option value="https://airbnb.com/rooms/53718560">Airbnb</option>
@@ -813,8 +799,10 @@
             <option value="https://booking.com/hotel/us/large-family-home-with-patios-grill-and-fire-pit.en.html">Booking.com</option>
           </select>
         </label>
+        <a id="avail-launch-btn" target="_blank" rel="noopener noreferrer" class="avail-submit" style="display:none;text-decoration:none;align-items:center;justify-content:center;height:46px;padding:0 22px;font-size:12.5px;">Open →</a>
       </div>
     </div>
+  </div>
   </div>
   <nav class="below-avail-nav" aria-label="Section navigation">
     <div class="below-avail-nav-inner">
@@ -2017,43 +2005,7 @@
   </footer>
 
   <script>
-    (function() {
-      const form = document.getElementById("avail-form");
-      const status = document.getElementById("avail-status");
-      const summary = document.getElementById("avail-summary");
-      const select = document.getElementById("avail-platform-select");
-
-      form?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const ci = document.getElementById("avail-checkin")?.value;
-        const co = document.getElementById("avail-checkout")?.value;
-        const g = document.getElementById("avail-guests")?.value || "Guests";
-        if (!status) return;
-
-        if (ci && co && co <= ci) {
-          status.hidden = false;
-          status.style.display = "flex";
-          if (summary) {
-            summary.innerHTML = `<span style="color:#8b4528;font-weight:600;">Check-out must be after check-in.</span>`;
-          }
-          if (select) {
-            select.value = "";
-            select.parentElement.style.display = "none";
-          }
-          return;
-        }
-
-        if (summary) {
-          summary.innerHTML = `<span>Dates selected: <strong>${ci || "TBD"} → ${co || "TBD"}</strong> (${g}). Choose where to book:</span>`;
-        }
-        if (select) {
-          select.value = "";
-          select.parentElement.style.display = "flex";
-        }
-        status.hidden = false;
-        status.style.display = "flex";
-      });
-    })();
+    
 
     // Video embed loader
     const wrap = document.querySelector(".video-wrap");
@@ -4353,19 +4305,8 @@
 <script>
     (function() {
       const sel = document.getElementById("avail-platform-select");
-      const status = document.getElementById("avail-status");
-      if (!sel || !status) return;
-
-      let launchBtn = document.getElementById("avail-launch-btn");
-      if (!launchBtn) {
-        launchBtn = document.createElement("a");
-        launchBtn.id = "avail-launch-btn";
-        launchBtn.target = "_blank";
-        launchBtn.rel = "noopener noreferrer";
-        launchBtn.className = "avail-submit";
-        launchBtn.style.cssText = "display:none;text-decoration:none;align-items:center;justify-content:center;height:40px;padding:0 16px;font-size:12px;";
-        status.appendChild(launchBtn);
-      }
+      const launchBtn = document.getElementById("avail-launch-btn");
+      if (!sel || !launchBtn) return;
 
       function syncPlatformLaunch() {
         const href = sel.value;
@@ -4375,16 +4316,8 @@
           return;
         }
         launchBtn.href = href;
-        launchBtn.textContent = `Open ${label} →`;
+        launchBtn.textContent = `OPEN ${label.toUpperCase()} →`;
         launchBtn.style.display = "inline-flex";
-
-        // Attempt new window (works on desktop; iOS Safari may block and rely on the visible link above)
-        try {
-          const w = window.open(href, "_blank", "noopener,noreferrer");
-          if (w) {
-            setTimeout(() => { sel.value = ""; }, 200);
-          }
-        } catch (_) {}
       }
 
       sel.addEventListener("change", syncPlatformLaunch);
