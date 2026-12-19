@@ -1078,6 +1078,94 @@
       max-width: none;
       margin: 0;
     }
+  
+    /* Craving Finder inside Nearby Bites & Brews */
+    .craving-box {
+      margin: 0 0 1rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid #b8c2a6;
+      border-radius: 12px;
+      background: #fbfaf5;
+    }
+    .craving-box label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-green);
+      margin-bottom: 0.45rem;
+    }
+    .craving-input-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .craving-input {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 0.58rem 0.82rem;
+      border: 1px solid #b8c2a6;
+      border-radius: 8px;
+      background: #f4f1e6;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.94rem;
+    }
+    .craving-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .craving-clear {
+      padding: 0.55rem 0.9rem;
+      border: 1px solid #b8c2a6;
+      border-radius: 8px;
+      background: #e8e5d5;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .craving-clear:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .craving-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-top: 0.6rem;
+    }
+    .craving-chip {
+      padding: 0.24rem 0.62rem;
+      border: 1px solid #b8c2a6;
+      border-radius: 999px;
+      background: #e8e5d5;
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .craving-chip:hover {
+      background: #dce7d8;
+      border-color: var(--brand-green);
+    }
+    .craving-status {
+      margin: 0.55rem 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .place-card.craving-match {
+      border-color: var(--brand-green);
+      background: #e4ece1;
+      box-shadow: 0 4px 14px rgba(31, 69, 53, 0.12);
+    }
+    .place-card.craving-dim {
+      opacity: 0.42;
+    }
+  
   </style>
 </head>
 <body>
@@ -1424,7 +1512,25 @@
       <!-- Nearby Bites & Brews -->
       <div class="area-group hidden" data-category="food">
         <div class="area-group-title">Nearby Bites &amp; Brews</div>
-        <div class="place-grid">
+        <div class="craving-box" id="craving-finder">
+          <label for="craving-input">What are you hungry for?</label>
+          <div class="craving-input-row">
+            <input type="search" id="craving-input" class="craving-input" placeholder="e.g., spicy mexican, pizza, bbq, burgers, breakfast, pie..." aria-label="What are you hungry for?" />
+            <button type="button" id="craving-clear" class="craving-clear">Reset</button>
+          </div>
+          <div class="craving-chips" aria-label="Quick craving suggestions">
+            <button type="button" class="craving-chip" data-craving="pizza">Pizza</button>
+            <button type="button" class="craving-chip" data-craving="burger">Burgers</button>
+            <button type="button" class="craving-chip" data-craving="bbq steak">BBQ &amp; Steak</button>
+            <button type="button" class="craving-chip" data-craving="mexican margaritas">Mexican</button>
+            <button type="button" class="craving-chip" data-craving="spicy indian">Spicy / Indian</button>
+            <button type="button" class="craving-chip" data-craving="breakfast diner">Breakfast / Diner</button>
+            <button type="button" class="craving-chip" data-craving="bakery dessert pie">Bakery &amp; Sweet</button>
+            <button type="button" class="craving-chip" data-craving="drinks sports bar">Sports Bar</button>
+          </div>
+          <p class="craving-status" id="craving-status">Showing all 21 spots in category order. Type a craving above to sort by best match.</p>
+        </div>
+        <div class="place-grid" id="food-grid">
           <div class="place-card">
             <div class="place-thumb">🍕</div>
             <div class="place-body">
@@ -2530,6 +2636,121 @@
     } else if (toggleReviewsBtn) {
       toggleReviewsBtn.parentElement.style.display = "none";
     }
+  
+    // Craving Finder: live keyword + synonym sorting for Nearby Bites & Brews
+    (function initCravingFinder() {
+      const grid = document.getElementById("food-grid");
+      const input = document.getElementById("craving-input");
+      const clearBtn = document.getElementById("craving-clear");
+      const statusEl = document.getElementById("craving-status");
+      if (!grid || !input) return;
+
+      const cards = Array.from(grid.querySelectorAll(".place-card"));
+      cards.forEach((card, idx) => { card.dataset.origIndex = String(idx); });
+
+      const TAGS = {
+        "benny's pizza": "pizza pepperoni cheese crust slice delivery marysville italian family dinner lunch",
+        "mohio pizza co": "pizza pepperoni cheese slice crust downtown delaware italian lunch dinner craft",
+        "amatos": "pizza wood-fired wood fired artisan neapolitan pasta salad italian wine dinner lunch delaware",
+        "midway market": "quick gas snack convenience food sandwich grab go close nearby market deli",
+        "buns": "burger burgers fries iconic classic downtown delaware brunch sandwich beer bar lunch dinner american",
+        "hamburger inn diner": "burger burgers diner breakfast classic historic downtown delaware eggs coffee pancakes lunch",
+        "rosebud's": "comfort american casual local favorite dinner lunch sandwich fries delaware",
+        "delaware diner": "diner breakfast brunch eggs waffles french toast pancakes benedict coffee lunch dinner comfort",
+        "longhorn steakhouse": "steak steakhouse ribeye beef grill meat dinner ribs salad potato baked",
+        "hank's texas bbq": "bbq barbecue texas brisket ribs smoked pulled pork meat comfort dinner lunch",
+        "scoreboard pub and grill": "sports bar pub grill wings beer tv game football burger nachos drinks casual dinner lunch",
+        "mi cerrito": "mexican tacos burritos salsa chips queso margaritas spicy enchiladas dinner lunch",
+        "el vaquero": "mexican tacos fajitas burritos margaritas queso chips salsa spicy enchiladas dinner lunch",
+        "las miches": "mexican micheladas tacos seafood drinks beer spicy casual dinner lunch",
+        "desI tadka": "indian curry tikka masala naan spicy vegetarian biryani rice dinner lunch",
+        "desi tadka": "indian curry tikka masala naan spicy vegetarian biryani rice dinner lunch",
+        "sip and spice": "indian curry tikka masala naan spicy vegetarian downtown delaware dinner lunch",
+        "ohana": "hawaiian poke bowl rice island tropical grilled chicken teriyaki lunch dinner fresh",
+        "typhoon": "asian sushi ramen thai curry noodles stir fry spicy delaware dinner lunch",
+        "dragon house": "chinese asian stir fry noodles fried rice lo mein orange chicken takeout dinner lunch",
+        "der dutchman": "bakery pie donuts pastries bread dessert sweet amish homestyle breakfast lunch comfort",
+        "opa's": "greek mediterranean gyro pita hummus salad tavern downtown delaware dinner lunch"
+      };
+
+      function getCardText(card) {
+        const nameEl = card.querySelector(".place-name");
+        const metaEl = card.querySelector(".place-meta");
+        const name = (nameEl?.textContent || "").trim().toLowerCase();
+        const meta = (metaEl?.textContent || "").trim().toLowerCase();
+        return `${name} ${meta} ${TAGS[name] || ""}`;
+      }
+
+      const cardSearchData = cards.map((card) => ({
+        card,
+        origIndex: Number(card.dataset.origIndex),
+        hay: getCardText(card)
+      }));
+
+      function scoreQuery(q) {
+        const tokens = q.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter(Boolean);
+        if (!tokens.length) return null;
+        return cardSearchData.map((item) => {
+          let score = 0;
+          tokens.forEach((tok) => {
+            if (item.hay.includes(tok)) {
+              score += 2;
+              const nameText = (item.card.querySelector(".place-name")?.textContent || "").toLowerCase();
+              if (nameText.includes(tok)) score += 2;
+            } else if (tok.length >= 4 && item.hay.includes(tok.slice(0, 4))) {
+              score += 1;
+            }
+          });
+          return { ...item, score };
+        });
+      }
+
+      function applyCravingSort() {
+        const raw = input.value.trim();
+        if (!raw) {
+          cards
+            .slice()
+            .sort((a, b) => Number(a.dataset.origIndex) - Number(b.dataset.origIndex))
+            .forEach((c) => {
+              c.classList.remove("craving-match", "craving-dim");
+              grid.appendChild(c);
+            });
+          if (statusEl) {
+            statusEl.textContent = "Showing all 21 spots in category order. Type a craving above to sort by best match.";
+          }
+          return;
+        }
+
+        const scored = scoreQuery(raw) || [];
+        scored.sort((a, b) => (b.score - a.score) || (a.origIndex - b.origIndex));
+        let matches = 0;
+        scored.forEach(({ card, score }) => {
+          card.classList.toggle("craving-match", score > 0);
+          card.classList.toggle("craving-dim", score === 0);
+          if (score > 0) matches++;
+          grid.appendChild(card);
+        });
+        if (statusEl) {
+          statusEl.textContent = matches > 0
+            ? `Sorted ${matches} best match${matches === 1 ? "" : "es"} to the top for "${raw}".`
+            : `No direct keyword matches for "${raw}". Try words like pizza, burger, bbq, mexican, spicy, diner, or bakery.`;
+        }
+      }
+
+      input.addEventListener("input", applyCravingSort);
+      clearBtn?.addEventListener("click", () => {
+        input.value = "";
+        applyCravingSort();
+        input.focus();
+      });
+      document.querySelectorAll(".craving-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          input.value = chip.dataset.craving || "";
+          applyCravingSort();
+        });
+      });
+    })();
+
   </script>
 </body>
 </html>
