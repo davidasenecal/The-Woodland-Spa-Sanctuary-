@@ -1562,6 +1562,74 @@
       }
     }
 
+
+    .history-card[hidden] { display: none !important; }
+    .history-card {
+      background: #f4f1e6;
+      border: 2px solid #8ea399;
+      border-radius: 16px;
+      padding: 1.45rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 12px 30px rgba(27, 34, 30, 0.14);
+      scroll-margin-top: calc(var(--header-h, 190px) + 16px);
+    }
+    .history-card h2 {
+      margin: 0 0 0.45rem;
+      color: var(--accent);
+    }
+    .history-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.85rem 0 1.15rem;
+    }
+    .history-tab {
+      padding: 0.42rem 0.82rem;
+      border: 1px solid #b8c2a6;
+      background: var(--surface-soft);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .history-tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .history-panel[hidden] { display: none; }
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+    .history-item {
+      border: 1px solid #b8c2a6;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: var(--surface-soft);
+    }
+    .history-item strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 0.22rem;
+    }
+    .history-loc {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #8b4528;
+      margin-bottom: 0.35rem;
+    }
+    .history-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
   </style>
 </head>
 <body>
@@ -1624,6 +1692,7 @@
             <a href="#local-area" data-filter="national" role="menuitem">Ohio Events</a>
             <a href="#local-area" data-filter="all" role="menuitem">Show All Places</a>
             <a href="#kids-quiz-game" role="menuitem">Nature Quiz</a>
+            <a href="#history-section" role="menuitem">History</a>
           </div>
         </div>
         <a href="#events-calendar-section">Events</a>
@@ -2478,7 +2547,139 @@
       </div>
     </section>
 
-<section class="kids-game-card notranslate" id="kids-quiz-game" translate="no" aria-label="Nature Quiz 2 by 2 wildlife and garden quiz game" hidden>
+<section class="history-card" id="history-section" aria-label="Delaware Ohio and Klondike Road History" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <div>
+          <h2>History: Delaware, OH &amp; Klondike Road Corridor</h2>
+          <p class="meta" style="margin:0;">Historic markers, heritage tours, and local context from the Delaware County Historic Markers Guide.</p>
+        </div>
+        <button type="button" class="cal-btn" id="history-close-btn">Close</button>
+      </div>
+
+      <div class="history-tabs" role="tablist" aria-label="History topics">
+        <button type="button" class="history-tab active" data-htab="klondike" role="tab" aria-selected="true">Klondike &amp; Delaware</button>
+        <button type="button" class="history-tab" data-htab="core" role="tab" aria-selected="false">Downtown Core (0–5 mi)</button>
+        <button type="button" class="history-tab" data-htab="county" role="tab" aria-selected="false">County &amp; Markers (5–15 mi)</button>
+        <button type="button" class="history-tab" data-htab="regional" role="tab" aria-selected="false">Regional &amp; Loops</button>
+      </div>
+
+      <div class="history-panel" data-hpanel="klondike">
+        <div class="history-grid">
+          <div class="history-item">
+            <strong>Delaware Founding &amp; Sulphur Springs</strong>
+            <span class="history-loc">Delaware, OH · Founded 1808</span>
+            <p>Surveyed and platted in 1808 by Moses Byxbe and Henry Baldwin around mineral sulphur springs, Delaware grew into a historic riverfront and college town anchored by Ohio Wesleyan University.</p>
+          </div>
+          <div class="history-item">
+            <strong>Klondike Road Corridor</strong>
+            <span class="history-loc">Western Delaware County</span>
+            <p>Positioned along the rural western edge of Delaware County between the Olentangy and Scioto River valleys, Klondike Road sits minutes from Bellpoint, Radnor's Welsh heritage, and historic river crossings.</p>
+          </div>
+          <div class="history-item">
+            <strong>Driving Tour Loops from Klondike Rd</strong>
+            <span class="history-loc">Heritage Itineraries</span>
+            <p>Loop A (~2.5 hrs): Klondike Rd → SR 257 South → Bellpoint → Lucy Depp Settlement → O'Shaughnessy Reservoir → Downtown Delaware. Loop B (~3 hrs): Presidential &amp; Civil War USCT heritage. Loop C (~4.5 hrs): Highbanks earthworks, Africa Rd &amp; Newark Earthworks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-panel" data-hpanel="core" hidden>
+        <div class="history-grid">
+          <div class="history-item">
+            <strong>Rutherford B. Hayes Birthplace</strong>
+            <span class="history-loc">17 E. William St, Delaware</span>
+            <p>Birthplace of the 19th U.S. President (born October 4, 1822), with a commemorative statue at William &amp; Sandusky Streets.</p>
+          </div>
+          <div class="history-item">
+            <strong>Camp Delaware (Marker 2-21)</strong>
+            <span class="history-loc">Olentangy River / S. Sandusky St</span>
+            <p>Established in 1862; in 1863 it served as a major assembly and training camp for African American Union recruits, including the 127th OVI (5th USCT).</p>
+          </div>
+          <div class="history-item">
+            <strong>Templar Hall (Douglass &amp; Sherman)</strong>
+            <span class="history-loc">Downtown Commercial District</span>
+            <p>Marks Frederick Douglass's June 6, 1856 speech on the third floor of Templar Hall, with General William Tecumseh Sherman also speaking at the venue.</p>
+          </div>
+          <div class="history-item">
+            <strong>University Hall &amp; Gray Chapel</strong>
+            <span class="history-loc">Ohio Wesleyan University</span>
+            <p>Completed in 1893 in Amherst sandstone with a 148-foot bell tower, near the natural Sulphur Spring where Hayes met Lucy Webb.</p>
+          </div>
+          <div class="history-item">
+            <strong>Old City Hall &amp; Opera House</strong>
+            <span class="history-loc">Downtown Delaware</span>
+            <p>Opened in 1882 with a 92-foot clock tower and a 1,050-seat second-floor opera house.</p>
+          </div>
+          <div class="history-item">
+            <strong>Pluggy's Town &amp; Co-Founders</strong>
+            <span class="history-loc">Olentangy Bluffs &amp; Courthouse Sq.</span>
+            <p>Honors 1770s Mingo Chief Pluggy's village (~300 residents) and co-founders Moses Byxbe &amp; Henry Baldwin.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-panel" data-hpanel="county" hidden>
+        <div class="history-grid">
+          <div class="history-item">
+            <strong>Harrison Trail &amp; Gooding House (Marker 17-21)</strong>
+            <span class="history-loc">US-23 / Olentangy Corridor</span>
+            <p>War of 1812 supply trail linked to Gen. William Henry Harrison, alongside the 1827 Gooding stagecoach tavern ("The Halfway House").</p>
+          </div>
+          <div class="history-item">
+            <strong>Pioneer Radio Telescope — "The Big Ear" (Marker 1-21)</strong>
+            <span class="history-loc">Olentangy River Rd Area</span>
+            <p>Dr. John D. Kraus's OSU observatory site that recorded the 1977 "Wow! Signal."</p>
+          </div>
+          <div class="history-item">
+            <strong>Highbanks Earthworks (Marker 21-21)</strong>
+            <span class="history-loc">9466 Columbus Pike, Lewis Center</span>
+            <p>Features Adena Culture mounds (800 BCE–100 CE) and a Late Woodland Cole Culture earthwork enclosure (800–1300 CE).</p>
+          </div>
+          <div class="history-item">
+            <strong>Lucy Depp Park (Marker 20-21) &amp; Africa Community (Marker 6-21)</strong>
+            <span class="history-loc">Southern Delaware County / Orange Twp.</span>
+            <p>Honors Abraham Depp's 1830s settlement and Underground Railroad stops along the Scioto River and Alum Creek.</p>
+          </div>
+          <div class="history-item">
+            <strong>Radnor Welsh Heritage (Marker 11-21) &amp; Bellpoint (Marker 16-21)</strong>
+            <span class="history-loc">Northwest Delaware County</span>
+            <p>Highlights Radnor's 1803 Welsh settlement &amp; lych gate and Bellpoint at the Scioto River and Mill Creek junction.</p>
+          </div>
+          <div class="history-item">
+            <strong>Sunbury Town Hall (Marker 9-21)</strong>
+            <span class="history-loc">Sunbury Square</span>
+            <p>Built in 1868 anchoring a historic New England-style village green and stagecoach hub.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-panel" data-hpanel="regional" hidden>
+        <div class="history-grid">
+          <div class="history-item">
+            <strong>Harding Presidential Library &amp; Tomb</strong>
+            <span class="history-loc">Marion, OH (~22 mi N)</span>
+            <p>White marble Greek circular monument housing President Warren G. Harding and First Lady Florence Harding.</p>
+          </div>
+          <div class="history-item">
+            <strong>Worthington Historic District</strong>
+            <span class="history-loc">Worthington, OH (~18 mi S)</span>
+            <p>Platted in 1803 with brick sidewalks and the 1811 Orange Johnson House.</p>
+          </div>
+          <div class="history-item">
+            <strong>Franklinton &amp; Camp Chase</strong>
+            <span class="history-loc">Columbus, OH (~30 mi S)</span>
+            <p>Central Ohio's 1797 founding settlement and Civil War Union/Confederate cemetery site.</p>
+          </div>
+          <div class="history-item">
+            <strong>Newark Earthworks (UNESCO) &amp; Bellefontaine</strong>
+            <span class="history-loc">Newark (~42 mi E) · Bellefontaine (~45 mi W)</span>
+            <p>Hopewell geometric earthworks (100 BCE–400 CE) and America's oldest concrete street (1891 Court Ave).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="kids-game-card" id="kids-quiz-game" aria-label="Nature Quiz 2 by 2 wildlife and garden quiz game" hidden>
       <h2 style="margin:0 0 0.45rem;color:#fff8cf;">Nature Quiz</h2>
       <div class="kids-game-topbar">
         <p class="meta" style="margin:0;font-size:clamp(0.8rem,2.2vw,0.94rem);white-space:normal;line-height:1.35;">Tap any of the 4 square sections to take a quiz.</p>
@@ -2495,9 +2696,9 @@
           <strong id="kids-quiz-topic" style="color:#1f4535;font-size:0.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></strong>
           <button type="button" class="cal-btn" id="kids-quiz-close" style="padding:0.28rem 0.65rem;font-size:0.82rem;">Close</button>
         </div>
-        <p id="kids-quiz-question" class="notranslate" style="margin:0.65rem 0 0;font-weight:600;color:#1b221e;"></p>
-        <div class="kids-quiz-options notranslate" id="kids-quiz-options"></div>
-        <div class="kids-quiz-fact notranslate" id="kids-quiz-fact" hidden></div>
+        <p id="kids-quiz-question" style="margin:0.65rem 0 0;font-weight:600;color:#1b221e;"></p>
+        <div class="kids-quiz-options" id="kids-quiz-options"></div>
+        <div class="kids-quiz-fact" id="kids-quiz-fact" hidden></div>
       </div>
     </section>
 
@@ -3990,8 +4191,8 @@
             <button type="button" class="kids-quad-btn${isSolved ? " solved" : ""}${isSelected ? " selected" : ""}" data-idx="${idx}" aria-pressed="${isSelected}" aria-label="${label}: ${item.title}">
               <span class="kids-quad-badge">${isSolved ? `✓ ${label}` : label}</span>
               <span class="kids-quad-art">${item.art}</span>
-              <span class="kids-quad-title"><span class="notranslate">${item.title}</span></span>
-              <span class="kids-quad-sub notranslate">${item.subtitle}</span>
+              <span class="kids-quad-title">${item.title}</span>
+              <span class="kids-quad-sub">${item.subtitle}</span>
             </button>
           `;
         }).join("");
@@ -3999,6 +4200,9 @@
         board.querySelectorAll(".kids-quad-btn").forEach((btn) => {
           btn.addEventListener("click", () => openQuestion(Number(btn.dataset.idx)));
         });
+        if (typeof window.triggerTranslateRescan === "function") {
+          window.triggerTranslateRescan();
+        }
       }
 
       function openQuestion(idx) {
@@ -4007,7 +4211,10 @@
         selectedIdx = idx;
         renderBoard();
         panel.hidden = false;
-        topicEl.innerHTML = `Quiz #${idx + 1} · <span class="notranslate">${item.title}</span>`;
+        if (typeof window.triggerTranslateRescan === "function") {
+          window.triggerTranslateRescan();
+        }
+        topicEl.textContent = `Quiz #${idx + 1} · ${item.title}`;
         questionEl.textContent = item.q;
         factEl.hidden = true;
         factEl.textContent = "";
@@ -4058,6 +4265,63 @@
       buildRound();
       hideKidsGame();
     })();
+
+
+    (function initHistorySection() {
+      const historySection = document.getElementById("history-section");
+      const closeBtn = document.getElementById("history-close-btn");
+      const tabs = Array.from(document.querySelectorAll(".history-tab"));
+      const panels = Array.from(document.querySelectorAll(".history-panel"));
+      if (!historySection) return;
+
+      function showHistory() {
+        if (typeof hideKidsGame === "function") hideKidsGame();
+        historySection.hidden = false;
+        if (typeof scrollToSectionBelowHeader === "function") {
+          scrollToSectionBelowHeader(historySection);
+        }
+      }
+
+      function hideHistory() {
+        historySection.hidden = true;
+      }
+
+      document.querySelectorAll('a[href="#history-section"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          localDropdown?.classList.remove("open");
+          localDropBtn?.setAttribute("aria-expanded", "false");
+          showHistory();
+        });
+      });
+
+      // Hide History whenever Nature Quiz or any other top-level/dropdown item is chosen
+      document.querySelectorAll('a[href="#kids-quiz-game"], header nav > a, .nav-dropmenu a[data-filter], #area-select').forEach((el) => {
+        const evt = el.tagName === "SELECT" ? "change" : "click";
+        el.addEventListener(evt, () => {
+          if (el.getAttribute("href") !== "#history-section") {
+            hideHistory();
+          }
+        });
+      });
+
+      closeBtn?.addEventListener("click", hideHistory);
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.htab;
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          panels.forEach((p) => {
+            p.hidden = p.dataset.hpanel !== target;
+          });
+        });
+      });
+    })();
+
 
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
