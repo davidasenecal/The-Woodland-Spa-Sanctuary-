@@ -776,6 +776,15 @@
       transform: scale(1.42);
       transform-origin: center center;
     }
+    @media (min-width: 900px) {
+      .site-header .brand-dock img {
+        width: min(94vw, 1180px);
+        height: 100%;
+        object-fit: cover;
+        transform: scale(2.05);
+        transform-origin: center center;
+      }
+    }
     @media (max-width: 640px) {
       .site-header {
         height: 132px;
