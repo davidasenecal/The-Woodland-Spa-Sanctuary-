@@ -40,33 +40,15 @@
 
     .top-brand-band {
       width: 100%;
-      min-height: 120px;
       background: #72887d;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      line-height: 0;
+      padding: 0.35rem 0;
       position: relative;
       z-index: 20;
     }
-    .top-brand-band::before {
-      content: "The Woodland Spa Sanctuary";
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem 4.5rem 1rem 1.25rem;
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(1.35rem, 3.2vw, 2.3rem);
-      font-weight: 700;
-      line-height: 1.15;
-      color: #fff8cf;
-      text-align: center;
-      pointer-events: none;
-      z-index: 0;
-    }
+    
     .top-brand-band .brand {
       position: relative;
       z-index: 1;
@@ -105,10 +87,10 @@
     }
     .brand-logo {
       display: block !important;
-      width: 100% !important;
-      max-width: 100% !important;
+      width: auto !important;
+      max-width: min(92vw, 760px) !important;
       height: auto !important;
-      max-height: 240px;
+      max-height: 150px;
       opacity: 1 !important;
       object-fit: contain;
       object-position: center;
@@ -777,15 +759,14 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
     .cal-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 0.55rem;
-      margin-bottom: 0.85rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: rgba(230, 236, 229, 0.98);
+      border-bottom: 1px solid rgba(27, 34, 30, 0.14);
+      box-shadow: 0 10px 24px rgba(18, 25, 21, 0.24);
+      padding-bottom: 0;
+      margin-bottom: 0;
     }
     .cal-title {
       font-weight: 700;
@@ -1127,8 +1108,14 @@
       overflow-x: clip;
     }
     header {
-      max-width: 100%;
-      overflow: visible;
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: rgba(230, 236, 229, 0.98);
+      border-bottom: 1px solid rgba(27, 34, 30, 0.14);
+      box-shadow: 0 10px 24px rgba(18, 25, 21, 0.24);
+      padding-bottom: 0;
+      margin-bottom: 0;
     }
 main .section-divider,
     main .cal-bleed-section {
@@ -1238,18 +1225,18 @@ main .section-divider,
     /* Localization Language Switcher */
     .lang-switcher {
       position: fixed;
-      top: 0.75rem;
+      top: 0.65rem;
       right: 0.75rem;
-      z-index: 80;
+      z-index: 400;
       display: flex;
       align-items: center;
       gap: 0.35rem;
-      background: rgba(114, 136, 125, 0.94);
+      background: rgba(98, 118, 109, 0.96);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 248, 207, 0.5);
+      border: 1px solid rgba(255, 248, 207, 0.55);
       border-radius: 999px;
-      padding: 0.28rem 0.65rem 0.28rem 0.5rem;
+      padding: 0.25rem 0.6rem 0.25rem 0.45rem;
       box-shadow: 0 6px 18px rgba(12, 16, 26, 0.32);
     }
     .lang-switcher-btn {
@@ -1615,8 +1602,20 @@ main .section-divider,
       text-align: right;
     }
     html[dir="rtl"] .lang-switcher {
-      right: auto;
-      left: 0.75rem;
+      position: fixed;
+      top: 0.65rem;
+      right: 0.75rem;
+      z-index: 400;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(98, 118, 109, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 248, 207, 0.55);
+      border-radius: 999px;
+      padding: 0.25rem 0.6rem 0.25rem 0.45rem;
+      box-shadow: 0 6px 18px rgba(12, 16, 26, 0.32);
     }
     html[dir="rtl"] .lang-menu {
       right: auto;
@@ -1772,8 +1771,15 @@ main .section-divider,
     /* Responsive layout tuning for Dell laptops (Inspiron FHD, 1024px–1536px CSS viewports) */
     @media (min-width: 1024px) {
       .brand-logo {
-        max-height: 200px;
-      }
+      display: block !important;
+      width: auto !important;
+      max-width: min(92vw, 760px) !important;
+      height: auto !important;
+      max-height: 150px;
+      opacity: 1 !important;
+      object-fit: contain;
+      object-position: center;
+    }
       .hero-bg {
         width: 100% !important;
         max-width: 100% !important;
@@ -1815,23 +1821,35 @@ main .section-divider,
     /* View Mode Switcher (Auto / Laptop / Mobile) */
     .view-switcher {
       position: fixed;
-      top: 0.75rem;
-      right: 5.4rem;
-      z-index: 80;
+      top: 0.65rem;
+      right: 5.5rem;
+      z-index: 400;
       display: flex;
       align-items: center;
       gap: 0.35rem;
-      background: rgba(114, 136, 125, 0.94);
+      background: rgba(98, 118, 109, 0.96);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 248, 207, 0.5);
+      border: 1px solid rgba(255, 248, 207, 0.55);
       border-radius: 999px;
-      padding: 0.28rem 0.65rem 0.28rem 0.5rem;
+      padding: 0.25rem 0.6rem 0.25rem 0.45rem;
       box-shadow: 0 6px 18px rgba(12, 16, 26, 0.32);
     }
     html[dir="rtl"] .view-switcher {
-      right: auto;
-      left: 5.4rem;
+      position: fixed;
+      top: 0.65rem;
+      right: 5.5rem;
+      z-index: 400;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(98, 118, 109, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 248, 207, 0.55);
+      border-radius: 999px;
+      padding: 0.25rem 0.6rem 0.25rem 0.45rem;
+      box-shadow: 0 6px 18px rgba(12, 16, 26, 0.32);
     }
     .view-switcher-btn {
       display: inline-flex;
