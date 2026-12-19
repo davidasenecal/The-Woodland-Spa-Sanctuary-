@@ -849,6 +849,7 @@
     @media (max-width: 780px) {
       .below-avail-nav {
         position: relative;
+        z-index: 700;
       }
       .below-avail-nav-inner {
         position: relative;
@@ -868,21 +869,29 @@
         border-radius: 8px;
       }
       .below-avail-nav-inner .nav-dropdown {
-        position: static;
+        position: relative;
         width: 100%;
+        z-index: 950;
       }
       .below-avail-nav-inner .nav-dropmenu {
         position: fixed;
-        top: calc(var(--header-h) + 6px) !important;
+        top: calc(var(--header-h) + 8px) !important;
         left: 16px !important;
         right: 16px !important;
         transform: none !important;
+        -webkit-transform: none !important;
         min-width: 0;
         width: auto;
         max-width: 680px;
         margin: 0 auto;
-        max-height: 60vh !important;
-        z-index: 900;
+        max-height: 62vh !important;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 1200;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 18px 40px rgba(23, 37, 29, 0.24);
       }
     }
 
@@ -2221,23 +2230,36 @@
       syncHeaderHeightVar();
       if (window.innerWidth <= 780) {
         const headerRect = siteHeader?.getBoundingClientRect();
-        const topPx = Math.max(64, Math.ceil((headerRect ? headerRect.bottom : 140) + 6));
-        const maxH = Math.max(180, window.innerHeight - topPx - 16);
+        const btnRect = localDropBtn?.getBoundingClientRect();
+        const headerBottom = headerRect ? headerRect.bottom : 140;
+        const topPx = Math.max(72, Math.ceil(headerBottom + 8));
+        const maxH = Math.max(200, Math.min(window.innerHeight - topPx - 18, Math.round(window.innerHeight * 0.64)));
         menu.style.position = "fixed";
         menu.style.top = `${topPx}px`;
         menu.style.left = "16px";
         menu.style.right = "16px";
         menu.style.transform = "none";
+        menu.style.webkitTransform = "none";
         menu.style.width = "auto";
+        menu.style.maxWidth = "680px";
+        menu.style.margin = "0 auto";
         menu.style.maxHeight = `${maxH}px`;
+        menu.style.zIndex = "1200";
+        if (btnRect && topPx < btnRect.top && window.scrollY < 40) {
+          menu.style.top = `${Math.max(72, Math.ceil(headerBottom + 8))}px`;
+        }
       } else {
         menu.style.position = "";
         menu.style.top = "";
         menu.style.left = "";
         menu.style.right = "";
         menu.style.transform = "";
+        menu.style.webkitTransform = "";
         menu.style.width = "";
+        menu.style.maxWidth = "";
+        menu.style.margin = "";
         menu.style.maxHeight = "";
+        menu.style.zIndex = "";
       }
     }
 
