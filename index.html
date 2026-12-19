@@ -69,9 +69,9 @@
       color: var(--brand-green);
       padding: 0 1.25rem;
     }
-    .botanical-divider {
+        .botanical-divider {
       width: 100%;
-      height: 54px;
+      height: 58px;
       margin: 0;
       padding: 0;
       display: block;
@@ -318,19 +318,17 @@
       margin-top: -1.6rem;
       margin-bottom: 1.25rem;
     }
-        .botanical-divider.botanical-band {
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
-      height: 68px;
+            .botanical-divider.botanical-band {
+      width: 100%;
+      height: 58px;
+      margin: 0;
       padding: 0;
-      margin-top: -1.75rem;
-      margin-bottom: -2rem;
+      display: block;
       background-color: #72887d;
       background-image: url("botanical.png");
       background-repeat: repeat-x;
       background-position: center;
-      background-size: cover;
+      background-size: auto 100%;
       border: 0;
       position: relative;
       z-index: 2;
@@ -433,8 +431,8 @@
     }
 
     #sleeping.card {
-      background: linear-gradient(180deg, #c6bccd 0%, #b5a9bf 100%);
-      border-color: #9f92ab;
+      background: linear-gradient(180deg, #bebcd2 0%, #a9a7c2 100%);
+      border-color: #8f8da9;
     }
     #sleeping .fact {
       background: #b5c4d6;
@@ -447,7 +445,7 @@
     main {
       max-width: 980px;
       margin: 0 auto;
-      padding: 1.75rem 1.25rem 3.5rem;
+      padding: 0 1.25rem 3.5rem;
     }
     .card {
       background: #f4f1e6;
@@ -1020,23 +1018,17 @@
       .area-controls { flex-direction: column; align-items: stretch; }
     }
   
-    /* Prevent iOS Safari 100vw scrollbar/overflow right-side bar */
+        /* Prevent iOS Safari 100vw scrollbar/overflow right-side bar */
     html, body, header, .hero-image-band, .hero-content-wrap, .hero-cta-panel,
     .section-divider, .cal-bleed-section, .botanical-divider, .botanical-divider.botanical-band {
       max-width: 100%;
       overflow-x: clip;
     }
-    .hero-cta-panel, .section-divider, .botanical-divider.botanical-band {
+    .hero-cta-panel, .section-divider, .botanical-divider.botanical-band, .cal-bleed-section {
       width: 100%;
       margin-left: 0;
       margin-right: 0;
     }
-    .cal-bleed-section {
-      width: 100%;
-      margin-left: 0;
-      margin-right: 0;
-    }
-
   </style>
 </head>
 <body>
@@ -1107,7 +1099,7 @@
 
   <main>
     <div class="botanical-divider botanical-band" aria-hidden="true"></div>
-    <div class="section-divider" style="margin-top:2rem;border-top:0;"><h2>Sleeping Arrangements</h2></div>
+    <div class="section-divider" style="margin-top:0;border-top:0;"><h2>Sleeping Arrangements</h2></div>
     <section class="card" id="sleeping">
       <div class="grid">
         <div class="fact" style="text-align:center;">
