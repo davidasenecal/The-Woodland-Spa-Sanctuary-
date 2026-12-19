@@ -3528,13 +3528,11 @@
       newRoundBtn?.addEventListener("click", buildRound);
       closeBtn?.addEventListener("click", () => {
         selectedIdx = null;
-        renderBoard();
         panel.hidden = true;
-        const gameSection = document.getElementById("kids-quiz-game");
-        if (gameSection) {
-          gameSection.hidden = true;
-          gameSection.classList.remove("active-game");
-        }
+        factEl.hidden = true;
+        factEl.textContent = "";
+        optionsEl.innerHTML = "";
+        renderBoard();
       });
       buildRound();
       hideKidsGame();
