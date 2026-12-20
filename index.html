@@ -1507,6 +1507,31 @@
       color: #fff8cf;
     }
 
+  
+    /* Keep Month / Day / Year selectors on a single row on mobile & desktop */
+    .cal-date-picker {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      width: 100% !important;
+    }
+    .cal-date-picker .cal-date-select,
+    #spa-pick-month,
+    #spa-pick-day,
+    #spa-pick-year {
+      min-width: 0 !important;
+      width: auto !important;
+      flex: 1 1 0 !important;
+      padding: 7px 6px !important;
+      font-size: 12.5px !important;
+      white-space: nowrap !important;
+    }
+    #spa-pick-month { flex: 1.55 1 0 !important; }
+    #spa-pick-day   { flex: 0.85 1 0 !important; }
+    #spa-pick-year  { flex: 1.15 1 0 !important; }
+
   </style>
 </head>
 <body id="top">
