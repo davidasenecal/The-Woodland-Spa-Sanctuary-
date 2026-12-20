@@ -1686,14 +1686,17 @@
     }
 
   
-    /* Interactive 25-photo Sanctuary Gallery & Lightbox */
+
+
+
+    /* 5x5 Property & House Photo Gallery + Lightbox */
     .gallery-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin: 0 0 18px;
+      margin: 0 0 16px;
     }
     .gallery-filters {
       display: flex;
@@ -1712,19 +1715,19 @@
     }
     .gallery-filter-btn:hover,
     .gallery-filter-btn.active {
-      background: var(--green);
-      color: #ffffff;
-      border-color: var(--green);
+      background: #8f8cb0;
+      color: #fff8cf;
+      border-color: #777499;
     }
     .gallery-count {
       font-size: 12.5px;
       color: var(--muted);
       font-weight: 600;
     }
-    .gallery-masonry {
+    .gallery-grid-5x5 {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
     }
     .gallery-tile {
       position: relative;
@@ -1737,11 +1740,6 @@
       padding: 0;
       text-align: left;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-    .gallery-tile.featured {
-      grid-column: span 2;
-      grid-row: span 2;
-      aspect-ratio: auto;
     }
     .gallery-tile[hidden] {
       display: none;
@@ -1763,40 +1761,41 @@
     .gallery-tile-caption {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 22px 12px 10px;
-      background: linear-gradient(180deg, transparent 0%, rgba(15, 25, 20, 0.82) 100%);
+      padding: 20px 9px 7px;
+      background: linear-gradient(180deg, transparent 0%, rgba(15, 25, 20, 0.84) 100%);
       color: #ffffff;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
+      gap: 6px;
+      font-size: 11.5px;
       font-weight: 600;
     }
     .gallery-tile-num {
-      font-size: 10.5px;
-      opacity: 0.78;
+      font-size: 10px;
+      opacity: 0.82;
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
     }
-    .gallery-expand-wrap {
-      margin-top: 16px;
+    .gallery-footer-link {
+      margin-top: 14px;
       text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .gallery-footer-link a {
+      color: var(--green);
+      font-weight: 600;
     }
     @media (max-width: 900px) {
-      .gallery-masonry {
+      .gallery-grid-5x5 {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
-    @media (max-width: 600px) {
-      .gallery-masonry {
+    @media (max-width: 560px) {
+      .gallery-grid-5x5 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
-      }
-      .gallery-tile.featured {
-        grid-column: span 2;
-        grid-row: span 1;
-        aspect-ratio: 16 / 10;
       }
     }
 
@@ -1815,9 +1814,7 @@
       padding: 16px;
       touch-action: pan-y;
     }
-    .ws-lightbox.open {
-      display: flex;
-    }
+    .ws-lightbox.open { display: flex; }
     .ws-lb-top {
       display: flex;
       align-items: center;
@@ -1834,10 +1831,7 @@
       color: rgba(248, 247, 242, 0.85);
       font-variant-numeric: tabular-nums;
     }
-    .ws-lb-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .ws-lb-actions { display: flex; gap: 8px; }
     .ws-lb-btn {
       height: 38px;
       min-width: 38px;
@@ -1878,10 +1872,7 @@
       user-select: none;
       -webkit-user-drag: none;
     }
-    .ws-lb-img.zoomed {
-      transform: scale(1.75);
-      cursor: zoom-out;
-    }
+    .ws-lb-img.zoomed { transform: scale(1.75); cursor: zoom-out; }
     .ws-lb-nav {
       position: absolute;
       top: 50%;
@@ -1937,16 +1928,8 @@
       padding: 0;
       background: transparent;
     }
-    .ws-lb-thumb.active {
-      border-color: #fff8cf;
-      opacity: 1;
-    }
-    .ws-lb-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .ws-lb-thumb.active { border-color: #fff8cf; opacity: 1; }
+    .ws-lb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   </style>
 </head>
@@ -2702,22 +2685,20 @@
     </div>
 
     <div id="gallery" style="scroll-margin-top: calc(var(--header-h) + 18px);">
-    <div class="section-divider"><h2>On-Site Original Art Gallery</h2></div>
+    <div class="section-divider"><h2>Photo Gallery</h2></div>
     <section class="card" id="gallery-card">
       <div class="gallery-toolbar">
-        <div class="gallery-filters" role="tablist" aria-label="Filter gallery photos">
+        <div class="gallery-filters" role="tablist" aria-label="Filter property photos">
           <button type="button" class="gallery-filter-btn active" data-gfilter="all">All (25)</button>
-          <button type="button" class="gallery-filter-btn" data-gfilter="outdoors">Pond &amp; Patio</button>
-          <button type="button" class="gallery-filter-btn" data-gfilter="spa">Swim Spa</button>
+          <button type="button" class="gallery-filter-btn" data-gfilter="exterior">House &amp; Grounds</button>
+          <button type="button" class="gallery-filter-btn" data-gfilter="spa">Swim Spa &amp; Pond</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="rooms">Rooms &amp; Loft</button>
-          <button type="button" class="gallery-filter-btn" data-gfilter="art">Art &amp; Details</button>
         </div>
-        <span class="gallery-count" id="gallery-count">25 photos · Tap any to zoom</span>
+        <span class="gallery-count" id="gallery-count">5×5 · 25 property photos</span>
       </div>
-      <div class="gallery-masonry" id="ws-gallery-grid"></div>
-      <div class="gallery-expand-wrap">
-        <button type="button" class="cal-btn" id="ws-gallery-toggle-view">Compact View</button>
-        <a class="cal-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://davidasenecal.square.site/the-woodland-spa-sanctuary" target="_blank" rel="noopener noreferrer">Artist Portfolio ↗</a>
+      <div class="gallery-grid-5x5" id="ws-gallery-grid"></div>
+      <div class="gallery-footer-link">
+        Separate artist portfolio: <a href="https://davidasenecal.square.site/the-woodland-spa-sanctuary" target="_blank" rel="noopener noreferrer">davidasenecal.square.site/the-woodland-spa-sanctuary</a>
       </div>
     </section>
     </div>
@@ -5913,7 +5894,10 @@
 </script>
 
 
-  <div class="ws-lightbox" id="ws-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+
+
+
+  <div class="ws-lightbox" id="ws-lightbox" role="dialog" aria-modal="true" aria-label="Property photo viewer">
     <div class="ws-lb-top">
       <span class="ws-lb-counter" id="ws-lb-counter">1 / 25</span>
       <div class="ws-lb-actions">
@@ -5934,40 +5918,66 @@
   </div>
 
   <script>
-    (function initSanctuaryGallery() {
+    (function initPropertyGallery5x5() {
       const PHOTOS = [
-        { src: "gallery/01-hero-twilight.jpg", fallback: "hero.jpg", cat: "outdoors", title: "Twilight Estate", caption: "Front & wooded approach at dusk" },
-        { src: "gallery/02-patio.jpg", fallback: "patio.jpg", cat: "outdoors", title: "Wooded Patio", caption: "Outdoor dining, umbrellas & canopy" },
-        { src: "gallery/03-koi-pond.jpg", fallback: "koi.jpg", cat: "outdoors", title: "Private Koi Pond", caption: "Stone-edged aquatic sanctuary" },
-        { src: "gallery/04-swim-spa.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Indoor Swim Spa", caption: "Year-round hydrotherapy in cedar" },
-        { src: "gallery/05-king-suite.jpg", fallback: "king_bed_01.jpg", cat: "rooms", title: "Primary King Suite", caption: "Bedroom 1 with king bed" },
-        { src: "gallery/06-queen-one.jpg", fallback: "queen_bed_01.jpg", cat: "rooms", title: "Garden Queen Room", caption: "Bedroom 2 with queen bed" },
-        { src: "gallery/07-queen-two.jpg", fallback: "queen_bed_02.jpg", cat: "rooms", title: "Woodland Queen Room", caption: "Bedroom 3 with queen bed" },
-        { src: "gallery/08-loft-queen.jpg", fallback: "queen_loft_area.jpg", cat: "rooms", title: "Upper Loft Queen", caption: "Open loft retreat" },
-        { src: "gallery/09-loft-twins.jpg", fallback: "2twin_bed.jpg", cat: "rooms", title: "Loft Twin Nook", caption: "Two twin beds for family stays" },
-        { src: "gallery/10-patio-firepit.jpg", fallback: "patio.jpg", cat: "outdoors", title: "Evening Fire Pit", caption: "Gatherings under the trees" },
-        { src: "gallery/11-patio-lounge.jpg", fallback: "patio.jpg", cat: "outdoors", title: "Canopy Lounge", caption: "Shaded seating & breeze" },
-        { src: "gallery/12-koi-waterfalls.jpg", fallback: "koi.jpg", cat: "outdoors", title: "Pond Spillway", caption: "Gentle water movement" },
-        { src: "gallery/13-koi-lilies.jpg", fallback: "koi.jpg", cat: "outdoors", title: "Lily Pads & Reflections", caption: "Quiet morning light" },
-        { src: "gallery/14-spa-jets.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Hydrotherapy Jets", caption: "Targeted recovery swim current" },
-        { src: "gallery/15-spa-evening.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Warm Spa Glow", caption: "Lit interior after dark" },
-        { src: "gallery/16-spa-towels.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Spa Prep Station", caption: "Robes, towels & calm" },
-        { src: "gallery/17-suite-light.jpg", fallback: "king_bed_01.jpg", cat: "rooms", title: "Morning Linens", caption: "Soft layered bedding" },
-        { src: "gallery/18-suite-view.jpg", fallback: "queen_bed_01.jpg", cat: "rooms", title: "Tree-Line View", caption: "Window framing the woods" },
-        { src: "gallery/19-guest-bath.jpg", fallback: "queen_bed_02.jpg", cat: "rooms", title: "Soak & Refresh", caption: "Spa-inspired bath details" },
-        { src: "gallery/20-loft-reading.jpg", fallback: "queen_loft_area.jpg", cat: "rooms", title: "Reading Corner", caption: "Books & board games" },
-        { src: "gallery/21-gallery-wall.jpg", fallback: "floral_01.jpg", cat: "art", title: "Original Canvas Work", caption: "Curated fine art on site" },
-        { src: "gallery/22-color-study.jpg", fallback: "floral_01.jpg", cat: "art", title: "Pigment & Form", caption: "Mixed-media study" },
-        { src: "gallery/23-glass-curio.jpg", fallback: "floral_01.jpg", cat: "art", title: "Eclectic Accents", caption: "Collected objects & light" },
-        { src: "gallery/24-botanical-note.jpg", fallback: "floral_01.jpg", cat: "art", title: "Botanical Motif", caption: "Sanctuary print detail" },
-        { src: "gallery/25-house-day.jpg", fallback: "house_day.jpg", cat: "outdoors", title: "Daylight Facade", caption: "Surrounded by Delaware woods" }
+        { src: "gallery/01-hero-twilight.jpg", fallback: "hero.jpg", cat: "exterior", title: "Twilight Facade", caption: "House & wooded approach at dusk" },
+        { src: "gallery/02-house-day.jpg", fallback: "house_day.jpg", cat: "exterior", title: "Daylight Exterior", caption: "Surrounded by Delaware trees" },
+        { src: "gallery/03-patio.jpg", fallback: "patio.jpg", cat: "exterior", title: "Wooded Patio", caption: "Outdoor dining & canopy" },
+        { src: "gallery/04-patio-firepit.jpg", fallback: "patio.jpg", cat: "exterior", title: "Fire Pit Area", caption: "Evening seating in the yard" },
+        { src: "gallery/05-driveway.jpg", fallback: "house_day.jpg", cat: "exterior", title: "Driveway & Arrival", caption: "Private parking & entry" },
+        { src: "gallery/06-koi-pond.jpg", fallback: "koi.jpg", cat: "spa", title: "Koi Pond", caption: "Stone-edged aquatic garden" },
+        { src: "gallery/07-koi-spillway.jpg", fallback: "koi.jpg", cat: "spa", title: "Pond Spillway", caption: "Gentle flowing water" },
+        { src: "gallery/08-koi-overlook.jpg", fallback: "koi.jpg", cat: "spa", title: "Pond Overlook", caption: "Quiet bench & reflections" },
+        { src: "gallery/09-swim-spa.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Indoor Swim Spa", caption: "Cedar-lined hydrotherapy room" },
+        { src: "gallery/10-spa-evening.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Spa After Dark", caption: "Warm interior lighting" },
+        { src: "gallery/11-king-suite.jpg", fallback: "king_bed_01.jpg", cat: "rooms", title: "Bedroom 1 · King", caption: "Primary suite" },
+        { src: "gallery/12-queen-one.jpg", fallback: "queen_bed_01.jpg", cat: "rooms", title: "Bedroom 2 · Queen", caption: "Garden-view bedroom" },
+        { src: "gallery/13-queen-two.jpg", fallback: "queen_bed_02.jpg", cat: "rooms", title: "Bedroom 3 · Queen", caption: "Woodland bedroom" },
+        { src: "gallery/14-loft-queen.jpg", fallback: "queen_loft_area.jpg", cat: "rooms", title: "Loft · Queen", caption: "Upper sleeping area" },
+        { src: "gallery/15-loft-twins.jpg", fallback: "2twin_bed.jpg", cat: "rooms", title: "Loft · Two Twins", caption: "Additional guest beds" },
+        { src: "gallery/16-front-porch.jpg", fallback: "house_eve.jpg", cat: "exterior", title: "Evening Porch", caption: "Soft dusk glow" },
+        { src: "gallery/17-back-yard.jpg", fallback: "patio.jpg", cat: "exterior", title: "Backyard Woods", caption: "Private tree line" },
+        { src: "gallery/18-grill-deck.jpg", fallback: "patio.jpg", cat: "exterior", title: "Grill & Deck", caption: "Outdoor cookout setup" },
+        { src: "gallery/19-yard-path.jpg", fallback: "koi.jpg", cat: "exterior", title: "Garden Path", caption: "Walkway between house & pond" },
+        { src: "gallery/20-garage-spa.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Spa Pavilion", caption: "Detached garage wellness space" },
+        { src: "gallery/21-living-room.jpg", fallback: "king_bed_01.jpg", cat: "rooms", title: "Living Area", caption: "Fireplace & seating" },
+        { src: "gallery/22-kitchen.jpg", fallback: "queen_bed_01.jpg", cat: "rooms", title: "Full Kitchen", caption: "Dining & prep space" },
+        { src: "gallery/23-media-room.jpg", fallback: "queen_loft_area.jpg", cat: "rooms", title: "Media Lounge", caption: "Smart TV & games" },
+        { src: "gallery/24-primary-bath.jpg", fallback: "queen_bed_02.jpg", cat: "rooms", title: "Soaking Bath", caption: "Jetted tub & vanity" },
+        { src: "gallery/25-house-night.jpg", fallback: "house_night.jpg", cat: "exterior", title: "Night Exterior", caption: "Illuminated estate at night" }
       ];
+
+      const PALETTES = {
+        exterior: ["#294a39", "#7c8d77", "#f8f7f2"],
+        spa:      ["#1d392c", "#5b7c6d", "#fff8cf"],
+        rooms:    ["#5b5973", "#8f8cb0", "#f8f7f2"]
+      };
+
+      const USE_PLACEHOLDERS = true;
+
+      function makePlaceholderUrl(p, idx) {
+        const [bg, accent, fg] = PALETTES[p.cat] || ["#294a39", "#7c8d77", "#f8f7f2"];
+        const num = String(idx + 1).padStart(2, "0");
+        const safeTitle = String(p.title).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+        const safeCaption = String(p.caption).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">` +
+          `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${accent}"/></linearGradient></defs>` +
+          `<rect width="1200" height="900" fill="url(#g)"/>` +
+          `<rect x="56" y="56" width="1088" height="788" rx="24" fill="none" stroke="${fg}" stroke-opacity="0.32" stroke-width="3"/>` +
+          `<text x="104" y="150" fill="${fg}" fill-opacity="0.82" font-family="sans-serif" font-size="28" font-weight="700" letter-spacing="5">PROPERTY · ${num}/25</text>` +
+          `<text x="104" y="445" fill="${fg}" font-family="Georgia, serif" font-size="70" font-weight="600">${safeTitle}</text>` +
+          `<text x="104" y="530" fill="${fg}" fill-opacity="0.86" font-family="sans-serif" font-size="34">${safeCaption}</text>` +
+          `</svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      function getPhotoSrc(p, idx) {
+        return USE_PLACEHOLDERS ? makePlaceholderUrl(p, idx) : p.src;
+      }
 
       const grid = document.getElementById("ws-gallery-grid");
       const countEl = document.getElementById("gallery-count");
       const filterBtns = Array.from(document.querySelectorAll(".gallery-filter-btn"));
-      const toggleViewBtn = document.getElementById("ws-gallery-toggle-view");
-
       const lb = document.getElementById("ws-lightbox");
       const lbImg = document.getElementById("ws-lb-img");
       const lbCounter = document.getElementById("ws-lb-counter");
@@ -5983,59 +5993,30 @@
       if (!grid || !lb) return;
 
       let activeFilter = "all";
-      let compactMode = false;
       let currentIdx = 0;
       let zoomed = false;
       let slideshowTimer = null;
 
-      const PALETTES = {
-        outdoors: ["#294a39", "#7c8d77", "#d8e3dc"],
-        spa:      ["#1d392c", "#5b7c6d", "#e3ece6"],
-        rooms:    ["#5b5973", "#8f8cb0", "#ebe8dc"],
-        art:      ["#4a3b52", "#b8860b", "#f4f1e6"]
-      };
-
-      function makePlaceholderUrl(p, idx) {
-        const [bg, accent, fg] = PALETTES[p.cat] || ["#294a39", "#8f8cb0", "#f8f7f2"];
-        const num = String(idx + 1).padStart(2, "0");
-        const safeTitle = String(p.title).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-        const safeCat = String(p.cat).toUpperCase();
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">` +
-          `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${accent}"/></linearGradient></defs>` +
-          `<rect width="1200" height="900" fill="url(#g)"/>` +
-          `<circle cx="980" cy="180" r="240" fill="${fg}" fill-opacity="0.09"/>` +
-          `<rect x="64" y="64" width="1072" height="772" rx="28" fill="none" stroke="${fg}" stroke-opacity="0.35" stroke-width="3"/>` +
-          `<text x="110" y="160" fill="${fg}" fill-opacity="0.82" font-family="sans-serif" font-size="30" font-weight="700" letter-spacing="6">PLACEHOLDER · ${safeCat} · ${num}/25</text>` +
-          `<text x="110" y="450" fill="${fg}" font-family="Georgia, serif" font-size="72" font-weight="600">${safeTitle}</text>` +
-          `<text x="110" y="535" fill="${fg}" fill-opacity="0.85" font-family="sans-serif" font-size="34">${String(p.caption).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>` +
-          `</svg>`;
-        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-      }
-
-      const USE_PLACEHOLDERS = true;
-
-      function getPhotoSrc(p, idx) {
-        return USE_PLACEHOLDERS ? makePlaceholderUrl(p, idx) : p.src;
-      }
-
       function renderGrid() {
         grid.innerHTML = PHOTOS.map((p, i) => {
           const match = activeFilter === "all" || p.cat === activeFilter;
-          const isFeatured = !compactMode && activeFilter === "all" && i === 0;
-          const imgSrc = getPhotoSrc(p, i);
           return `
-            <button type="button" class="gallery-tile${isFeatured ? " featured" : ""}" data-idx="${i}" ${match ? "" : "hidden"} aria-label="${p.title}: ${p.caption}">
-              <img src="${imgSrc}" alt="${p.title} — ${p.caption}" loading="lazy" decoding="async" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${p.fallback}';" />
+            <button type="button" class="gallery-tile" data-idx="${i}" ${match ? "" : "hidden"} aria-label="${p.title}: ${p.caption}">
+              <img src="${getPhotoSrc(p, i)}" alt="${p.title} — ${p.caption}" loading="lazy" decoding="async" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${p.fallback}';" />
               <span class="gallery-tile-caption">
                 <span>${p.title}</span>
-                <span class="gallery-tile-num">${String(i + 1).padStart(2, "0")}/25</span>
+                <span class="gallery-tile-num">${String(i + 1).padStart(2, "0")}</span>
               </span>
             </button>
           `;
         }).join("");
 
         const visible = PHOTOS.filter((p) => activeFilter === "all" || p.cat === activeFilter).length;
-        if (countEl) countEl.textContent = `${visible} photo${visible === 1 ? "" : "s"} · Tap any to zoom`;
+        if (countEl) {
+          countEl.textContent = activeFilter === "all"
+            ? "5×5 · 25 property photos"
+            : `${visible} property photo${visible === 1 ? "" : "s"}`;
+        }
 
         grid.querySelectorAll(".gallery-tile").forEach((tile) => {
           tile.addEventListener("click", () => openLightbox(Number(tile.dataset.idx)));
@@ -6055,8 +6036,7 @@
             syncLightbox();
           });
         });
-        const activeThumb = lbStrip.querySelector(".ws-lb-thumb.active");
-        activeThumb?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        lbStrip.querySelector(".ws-lb-thumb.active")?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }
 
       function stopSlideshow() {
@@ -6112,12 +6092,6 @@
           filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
           renderGrid();
         });
-      });
-
-      toggleViewBtn?.addEventListener("click", () => {
-        compactMode = !compactMode;
-        toggleViewBtn.textContent = compactMode ? "Featured Layout" : "Compact View";
-        renderGrid();
       });
 
       lbPrev?.addEventListener("click", () => step(-1));
