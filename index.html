@@ -1532,6 +1532,63 @@
     #spa-pick-day   { flex: 0.85 1 0 !important; }
     #spa-pick-year  { flex: 1.15 1 0 !important; }
 
+  
+    /* iOS Safari fix: stack label above the single-line Day / Month / Year row */
+    .cal-date-picker {
+      display: flex !important;
+      flex-direction: column !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+    }
+    .cal-date-picker-label {
+      display: block !important;
+      width: 100% !important;
+      text-align: center !important;
+      margin: 0 !important;
+      font-size: 13px !important;
+      color: var(--muted) !important;
+    }
+    .cal-date-picker-row {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: stretch !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+    }
+    .cal-date-picker-row .cal-date-select,
+    #spa-pick-day,
+    #spa-pick-month,
+    #spa-pick-year {
+      -webkit-appearance: menulist !important;
+      appearance: menulist !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      height: 40px !important;
+      padding: 6px 8px !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 8px !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      font-size: 14px !important;
+      line-height: 1.2 !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+    #spa-pick-day   { flex: 0.9 1 0 !important; }
+    #spa-pick-month { flex: 1.65 1 0 !important; }
+    #spa-pick-year  { flex: 1.15 1 0 !important; }
+
   </style>
 </head>
 <body id="top">
@@ -1705,16 +1762,18 @@
           <span class="cal-title" id="spa-cal-month-label">Interactive Events Calendar</span>
         </div>
         <div class="cal-date-picker" aria-label="Jump to any date">
-          <label for="spa-pick-month">Jump to any date</label>
-          <select id="spa-pick-day" class="cal-date-select" aria-label="Select day">
-            <option value="">Any day</option>
-          </select>
-          <select id="spa-pick-month" class="cal-date-select" aria-label="Select month"></select>
-          <select id="spa-pick-year" class="cal-date-select" aria-label="Select year">
-            <option value="2026">2026</option>
-            <option value="2027">2027</option>
-            <option value="2028">2028</option>
-          </select>
+          <label class="cal-date-picker-label" for="spa-pick-day">Jump to any date</label>
+          <div class="cal-date-picker-row">
+            <select id="spa-pick-day" class="cal-date-select" aria-label="Select day">
+              <option value="">Any day</option>
+            </select>
+            <select id="spa-pick-month" class="cal-date-select" aria-label="Select month"></select>
+            <select id="spa-pick-year" class="cal-date-select" aria-label="Select year">
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+            </select>
+          </div>
         </div>
         <div class="cal-controls" style="grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content:center; margin-bottom:0.85rem;">
           <button type="button" class="cal-btn" id="spa-cal-prev" aria-label="Previous month">&larr;</button>
