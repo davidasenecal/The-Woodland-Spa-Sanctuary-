@@ -1685,6 +1685,269 @@
       transform: translateX(18px);
     }
 
+  
+    /* Interactive 25-photo Sanctuary Gallery & Lightbox */
+    .gallery-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .gallery-filter-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font: 600 12.5px var(--sans);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .gallery-filter-btn:hover,
+    .gallery-filter-btn.active {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+    .gallery-count {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .gallery-tile {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .gallery-tile.featured {
+      grid-column: span 2;
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+    .gallery-tile[hidden] {
+      display: none;
+    }
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gallery-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(23, 37, 29, 0.14);
+    }
+    .gallery-tile:hover img {
+      transform: scale(1.04);
+    }
+    .gallery-tile-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 22px 12px 10px;
+      background: linear-gradient(180deg, transparent 0%, rgba(15, 25, 20, 0.82) 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .gallery-tile-num {
+      font-size: 10.5px;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .gallery-expand-wrap {
+      margin-top: 16px;
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .gallery-masonry {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .gallery-masonry {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .gallery-tile.featured {
+        grid-column: span 2;
+        grid-row: span 1;
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    /* Frosted Glass Lightbox Viewer */
+    .ws-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 4000;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(11, 18, 14, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: #f8f7f2;
+      padding: 16px;
+      touch-action: pan-y;
+    }
+    .ws-lightbox.open {
+      display: flex;
+    }
+    .ws-lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .ws-lb-counter {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(248, 247, 242, 0.85);
+      font-variant-numeric: tabular-nums;
+    }
+    .ws-lb-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .ws-lb-btn {
+      height: 38px;
+      min-width: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font: 600 13px var(--sans);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ws-lb-btn:hover,
+    .ws-lb-btn.active {
+      background: #8f8cb0;
+      color: #fff8cf;
+      border-color: #b8b3c8;
+    }
+    .ws-lb-stage {
+      position: relative;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .ws-lb-img {
+      max-width: 92vw;
+      max-height: 70dvh;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .ws-lb-img.zoomed {
+      transform: scale(1.75);
+      cursor: zoom-out;
+    }
+    .ws-lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(17, 29, 23, 0.72);
+      color: #ffffff;
+      font-size: 22px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .ws-lb-nav:hover { background: #8f8cb0; color: #fff8cf; }
+    .ws-lb-prev { left: 10px; }
+    .ws-lb-next { right: 10px; }
+    .ws-lb-bottom {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ws-lb-caption {
+      text-align: center;
+      font-size: 14px;
+      color: rgba(248, 247, 242, 0.92);
+    }
+    .ws-lb-caption strong {
+      font-family: var(--serif);
+      font-size: 17px;
+      color: #fff8cf;
+      margin-right: 8px;
+    }
+    .ws-lb-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 4px;
+      scrollbar-width: thin;
+    }
+    .ws-lb-thumb {
+      flex: 0 0 64px;
+      height: 46px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.55;
+      cursor: pointer;
+      padding: 0;
+      background: transparent;
+    }
+    .ws-lb-thumb.active {
+      border-color: #fff8cf;
+      opacity: 1;
+    }
+    .ws-lb-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
   </style>
 </head>
 <body id="top">
@@ -2441,10 +2704,20 @@
     <div id="gallery" style="scroll-margin-top: calc(var(--header-h) + 18px);">
     <div class="section-divider"><h2>On-Site Original Art Gallery</h2></div>
     <section class="card" id="gallery-card">
-      <p class="meta" style="margin-top:-0.4rem;">Original fine art curated throughout the home and outdoor living spaces.</p>
-      <div class="fact">
-        <strong>The Collection &amp; Artist Portfolio</strong>
-        Original paintings and works on view throughout the property—bringing a gallery atmosphere to your stay. Explore more works online at <a href="https://davidasenecal.square.site/the-woodland-spa-sanctuary" target="_blank" rel="noopener noreferrer">davidasenecal.square.site/the-woodland-spa-sanctuary</a>.
+      <div class="gallery-toolbar">
+        <div class="gallery-filters" role="tablist" aria-label="Filter gallery photos">
+          <button type="button" class="gallery-filter-btn active" data-gfilter="all">All (25)</button>
+          <button type="button" class="gallery-filter-btn" data-gfilter="outdoors">Pond &amp; Patio</button>
+          <button type="button" class="gallery-filter-btn" data-gfilter="spa">Swim Spa</button>
+          <button type="button" class="gallery-filter-btn" data-gfilter="rooms">Rooms &amp; Loft</button>
+          <button type="button" class="gallery-filter-btn" data-gfilter="art">Art &amp; Details</button>
+        </div>
+        <span class="gallery-count" id="gallery-count">25 photos · Tap any to zoom</span>
+      </div>
+      <div class="gallery-masonry" id="ws-gallery-grid"></div>
+      <div class="gallery-expand-wrap">
+        <button type="button" class="cal-btn" id="ws-gallery-toggle-view">Compact View</button>
+        <a class="cal-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://davidasenecal.square.site/the-woodland-spa-sanctuary" target="_blank" rel="noopener noreferrer">Artist Portfolio ↗</a>
       </div>
     </section>
     </div>
@@ -5638,6 +5911,259 @@
   }, 15 * 60 * 1000);
 })();
 </script>
+
+
+  <div class="ws-lightbox" id="ws-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="ws-lb-top">
+      <span class="ws-lb-counter" id="ws-lb-counter">1 / 25</span>
+      <div class="ws-lb-actions">
+        <button type="button" class="ws-lb-btn" id="ws-lb-zoom" aria-pressed="false">Zoom</button>
+        <button type="button" class="ws-lb-btn" id="ws-lb-play" aria-pressed="false">Slideshow</button>
+        <button type="button" class="ws-lb-btn" id="ws-lb-close" aria-label="Close photo viewer">✕ Close</button>
+      </div>
+    </div>
+    <div class="ws-lb-stage" id="ws-lb-stage">
+      <button type="button" class="ws-lb-nav ws-lb-prev" id="ws-lb-prev" aria-label="Previous photo">‹</button>
+      <img class="ws-lb-img" id="ws-lb-img" src="" alt="" />
+      <button type="button" class="ws-lb-nav ws-lb-next" id="ws-lb-next" aria-label="Next photo">›</button>
+    </div>
+    <div class="ws-lb-bottom">
+      <div class="ws-lb-caption" id="ws-lb-caption"></div>
+      <div class="ws-lb-strip" id="ws-lb-strip" role="listbox" aria-label="Photo filmstrip"></div>
+    </div>
+  </div>
+
+  <script>
+    (function initSanctuaryGallery() {
+      const PHOTOS = [
+        { src: "gallery/01-hero-twilight.jpg", fallback: "hero.jpg", cat: "outdoors", title: "Twilight Estate", caption: "Front & wooded approach at dusk" },
+        { src: "gallery/02-patio.jpg", fallback: "patio.jpg", cat: "outdoors", title: "Wooded Patio", caption: "Outdoor dining, umbrellas & canopy" },
+        { src: "gallery/03-koi-pond.jpg", fallback: "koi.jpg", cat: "outdoors", title: "Private Koi Pond", caption: "Stone-edged aquatic sanctuary" },
+        { src: "gallery/04-swim-spa.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Indoor Swim Spa", caption: "Year-round hydrotherapy in cedar" },
+        { src: "gallery/05-king-suite.jpg", fallback: "king_bed_01.jpg", cat: "rooms", title: "Primary King Suite", caption: "Bedroom 1 with king bed" },
+        { src: "gallery/06-queen-one.jpg", fallback: "queen_bed_01.jpg", cat: "rooms", title: "Garden Queen Room", caption: "Bedroom 2 with queen bed" },
+        { src: "gallery/07-queen-two.jpg", fallback: "queen_bed_02.jpg", cat: "rooms", title: "Woodland Queen Room", caption: "Bedroom 3 with queen bed" },
+        { src: "gallery/08-loft-queen.jpg", fallback: "queen_loft_area.jpg", cat: "rooms", title: "Upper Loft Queen", caption: "Open loft retreat" },
+        { src: "gallery/09-loft-twins.jpg", fallback: "2twin_bed.jpg", cat: "rooms", title: "Loft Twin Nook", caption: "Two twin beds for family stays" },
+        { src: "gallery/10-patio-firepit.jpg", fallback: "patio.jpg", cat: "outdoors", title: "Evening Fire Pit", caption: "Gatherings under the trees" },
+        { src: "gallery/11-patio-lounge.jpg", fallback: "patio.jpg", cat: "outdoors", title: "Canopy Lounge", caption: "Shaded seating & breeze" },
+        { src: "gallery/12-koi-waterfalls.jpg", fallback: "koi.jpg", cat: "outdoors", title: "Pond Spillway", caption: "Gentle water movement" },
+        { src: "gallery/13-koi-lilies.jpg", fallback: "koi.jpg", cat: "outdoors", title: "Lily Pads & Reflections", caption: "Quiet morning light" },
+        { src: "gallery/14-spa-jets.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Hydrotherapy Jets", caption: "Targeted recovery swim current" },
+        { src: "gallery/15-spa-evening.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Warm Spa Glow", caption: "Lit interior after dark" },
+        { src: "gallery/16-spa-towels.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Spa Prep Station", caption: "Robes, towels & calm" },
+        { src: "gallery/17-suite-light.jpg", fallback: "king_bed_01.jpg", cat: "rooms", title: "Morning Linens", caption: "Soft layered bedding" },
+        { src: "gallery/18-suite-view.jpg", fallback: "queen_bed_01.jpg", cat: "rooms", title: "Tree-Line View", caption: "Window framing the woods" },
+        { src: "gallery/19-guest-bath.jpg", fallback: "queen_bed_02.jpg", cat: "rooms", title: "Soak & Refresh", caption: "Spa-inspired bath details" },
+        { src: "gallery/20-loft-reading.jpg", fallback: "queen_loft_area.jpg", cat: "rooms", title: "Reading Corner", caption: "Books & board games" },
+        { src: "gallery/21-gallery-wall.jpg", fallback: "floral_01.jpg", cat: "art", title: "Original Canvas Work", caption: "Curated fine art on site" },
+        { src: "gallery/22-color-study.jpg", fallback: "floral_01.jpg", cat: "art", title: "Pigment & Form", caption: "Mixed-media study" },
+        { src: "gallery/23-glass-curio.jpg", fallback: "floral_01.jpg", cat: "art", title: "Eclectic Accents", caption: "Collected objects & light" },
+        { src: "gallery/24-botanical-note.jpg", fallback: "floral_01.jpg", cat: "art", title: "Botanical Motif", caption: "Sanctuary print detail" },
+        { src: "gallery/25-house-day.jpg", fallback: "house_day.jpg", cat: "outdoors", title: "Daylight Facade", caption: "Surrounded by Delaware woods" }
+      ];
+
+      const grid = document.getElementById("ws-gallery-grid");
+      const countEl = document.getElementById("gallery-count");
+      const filterBtns = Array.from(document.querySelectorAll(".gallery-filter-btn"));
+      const toggleViewBtn = document.getElementById("ws-gallery-toggle-view");
+
+      const lb = document.getElementById("ws-lightbox");
+      const lbImg = document.getElementById("ws-lb-img");
+      const lbCounter = document.getElementById("ws-lb-counter");
+      const lbCaption = document.getElementById("ws-lb-caption");
+      const lbStrip = document.getElementById("ws-lb-strip");
+      const lbPrev = document.getElementById("ws-lb-prev");
+      const lbNext = document.getElementById("ws-lb-next");
+      const lbClose = document.getElementById("ws-lb-close");
+      const lbZoom = document.getElementById("ws-lb-zoom");
+      const lbPlay = document.getElementById("ws-lb-play");
+      const lbStage = document.getElementById("ws-lb-stage");
+
+      if (!grid || !lb) return;
+
+      let activeFilter = "all";
+      let compactMode = false;
+      let currentIdx = 0;
+      let zoomed = false;
+      let slideshowTimer = null;
+
+      const PALETTES = {
+        outdoors: ["#294a39", "#7c8d77", "#d8e3dc"],
+        spa:      ["#1d392c", "#5b7c6d", "#e3ece6"],
+        rooms:    ["#5b5973", "#8f8cb0", "#ebe8dc"],
+        art:      ["#4a3b52", "#b8860b", "#f4f1e6"]
+      };
+
+      function makePlaceholderUrl(p, idx) {
+        const [bg, accent, fg] = PALETTES[p.cat] || ["#294a39", "#8f8cb0", "#f8f7f2"];
+        const num = String(idx + 1).padStart(2, "0");
+        const safeTitle = String(p.title).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+        const safeCat = String(p.cat).toUpperCase();
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">` +
+          `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${accent}"/></linearGradient></defs>` +
+          `<rect width="1200" height="900" fill="url(#g)"/>` +
+          `<circle cx="980" cy="180" r="240" fill="${fg}" fill-opacity="0.09"/>` +
+          `<rect x="64" y="64" width="1072" height="772" rx="28" fill="none" stroke="${fg}" stroke-opacity="0.35" stroke-width="3"/>` +
+          `<text x="110" y="160" fill="${fg}" fill-opacity="0.82" font-family="sans-serif" font-size="30" font-weight="700" letter-spacing="6">PLACEHOLDER · ${safeCat} · ${num}/25</text>` +
+          `<text x="110" y="450" fill="${fg}" font-family="Georgia, serif" font-size="72" font-weight="600">${safeTitle}</text>` +
+          `<text x="110" y="535" fill="${fg}" fill-opacity="0.85" font-family="sans-serif" font-size="34">${String(p.caption).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>` +
+          `</svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      const USE_PLACEHOLDERS = true;
+
+      function getPhotoSrc(p, idx) {
+        return USE_PLACEHOLDERS ? makePlaceholderUrl(p, idx) : p.src;
+      }
+
+      function renderGrid() {
+        grid.innerHTML = PHOTOS.map((p, i) => {
+          const match = activeFilter === "all" || p.cat === activeFilter;
+          const isFeatured = !compactMode && activeFilter === "all" && i === 0;
+          const imgSrc = getPhotoSrc(p, i);
+          return `
+            <button type="button" class="gallery-tile${isFeatured ? " featured" : ""}" data-idx="${i}" ${match ? "" : "hidden"} aria-label="${p.title}: ${p.caption}">
+              <img src="${imgSrc}" alt="${p.title} — ${p.caption}" loading="lazy" decoding="async" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${p.fallback}';" />
+              <span class="gallery-tile-caption">
+                <span>${p.title}</span>
+                <span class="gallery-tile-num">${String(i + 1).padStart(2, "0")}/25</span>
+              </span>
+            </button>
+          `;
+        }).join("");
+
+        const visible = PHOTOS.filter((p) => activeFilter === "all" || p.cat === activeFilter).length;
+        if (countEl) countEl.textContent = `${visible} photo${visible === 1 ? "" : "s"} · Tap any to zoom`;
+
+        grid.querySelectorAll(".gallery-tile").forEach((tile) => {
+          tile.addEventListener("click", () => openLightbox(Number(tile.dataset.idx)));
+        });
+      }
+
+      function renderStrip() {
+        if (!lbStrip) return;
+        lbStrip.innerHTML = PHOTOS.map((p, i) => `
+          <button type="button" class="ws-lb-thumb${i === currentIdx ? " active" : ""}" data-idx="${i}" aria-label="View ${p.title}">
+            <img src="${getPhotoSrc(p, i)}" alt="${p.title}" loading="lazy" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${p.fallback}';" />
+          </button>
+        `).join("");
+        lbStrip.querySelectorAll(".ws-lb-thumb").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentIdx = Number(btn.dataset.idx);
+            syncLightbox();
+          });
+        });
+        const activeThumb = lbStrip.querySelector(".ws-lb-thumb.active");
+        activeThumb?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+
+      function stopSlideshow() {
+        if (slideshowTimer) {
+          clearInterval(slideshowTimer);
+          slideshowTimer = null;
+        }
+        lbPlay?.classList.remove("active");
+        lbPlay?.setAttribute("aria-pressed", "false");
+      }
+
+      function syncLightbox() {
+        const p = PHOTOS[currentIdx];
+        if (!p) return;
+        zoomed = false;
+        lbImg.classList.remove("zoomed");
+        lbZoom?.classList.remove("active");
+        lbZoom?.setAttribute("aria-pressed", "false");
+        lbImg.dataset.fb = "";
+        lbImg.src = getPhotoSrc(p, currentIdx);
+        lbImg.onerror = function() {
+          if (lbImg.dataset.fb) return;
+          lbImg.dataset.fb = "1";
+          lbImg.src = p.fallback;
+        };
+        lbImg.alt = `${p.title} — ${p.caption}`;
+        lbCounter.textContent = `${currentIdx + 1} / ${PHOTOS.length}`;
+        lbCaption.innerHTML = `<strong>${p.title}</strong>${p.caption}`;
+        renderStrip();
+      }
+
+      function openLightbox(idx) {
+        currentIdx = (idx + PHOTOS.length) % PHOTOS.length;
+        lb.classList.add("open");
+        document.body.style.overflow = "hidden";
+        syncLightbox();
+      }
+
+      function closeLightbox() {
+        stopSlideshow();
+        lb.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function step(delta) {
+        currentIdx = (currentIdx + delta + PHOTOS.length) % PHOTOS.length;
+        syncLightbox();
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.gfilter || "all";
+          filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          renderGrid();
+        });
+      });
+
+      toggleViewBtn?.addEventListener("click", () => {
+        compactMode = !compactMode;
+        toggleViewBtn.textContent = compactMode ? "Featured Layout" : "Compact View";
+        renderGrid();
+      });
+
+      lbPrev?.addEventListener("click", () => step(-1));
+      lbNext?.addEventListener("click", () => step(1));
+      lbClose?.addEventListener("click", closeLightbox);
+      lbZoom?.addEventListener("click", () => {
+        zoomed = !zoomed;
+        lbImg.classList.toggle("zoomed", zoomed);
+        lbZoom.classList.toggle("active", zoomed);
+        lbZoom.setAttribute("aria-pressed", String(zoomed));
+      });
+      lbImg?.addEventListener("click", () => lbZoom?.click());
+
+      lbPlay?.addEventListener("click", () => {
+        if (slideshowTimer) {
+          stopSlideshow();
+        } else {
+          lbPlay.classList.add("active");
+          lbPlay.setAttribute("aria-pressed", "true");
+          slideshowTimer = setInterval(() => step(1), 3200);
+        }
+      });
+
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb || e.target === lbStage) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") step(-1);
+        if (e.key === "ArrowRight") step(1);
+      });
+
+      let touchStartX = 0;
+      lbStage?.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      lbStage?.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      renderGrid();
+    })();
+  </script>
 
 </body>
 </html>
