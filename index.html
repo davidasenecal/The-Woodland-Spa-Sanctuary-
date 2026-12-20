@@ -793,7 +793,7 @@
         object-fit: cover;
         object-position: center center;
         margin: auto;
-        transform: scale(0.99);
+        transform: scale(0.9702);
         transform-origin: center center;
       }
     }
@@ -1487,6 +1487,90 @@
     #quick-attractions-menu a:focus-visible {
       background: #849a90 !important;
       color: #fffce6 !important;
+    }
+
+  
+    /* Compact localization switcher + floating Back to Top control */
+    .site-header .header-lang-dock .lang-switcher-btn {
+      min-height: 30px !important;
+      padding: 4px 8px !important;
+      font-size: 11.5px !important;
+      gap: 4px !important;
+      border-radius: 6px !important;
+    }
+    .site-header .header-lang-dock .lang-flag {
+      font-size: 0.9rem !important;
+      line-height: 1 !important;
+    }
+    .back-to-top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 2100;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid #b8b3c8;
+      background: #efeae0;
+      color: #262433;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(23, 37, 29, 0.22);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, background 0.15s ease;
+    }
+    .back-to-top-btn.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .back-to-top-btn:hover,
+    .back-to-top-btn:focus-visible {
+      background: #8f8cb0;
+      color: #fff8cf;
+      border-color: #777499;
+    }
+
+  
+    /* Android & mobile viewport fit for Attractions dropdown */
+    @media (max-width: 780px) {
+      #quick-attractions-menu {
+        position: fixed !important;
+        left: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        padding: 0.45rem !important;
+        display: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.3rem !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+        padding-bottom: max(0.85rem, env(safe-area-inset-bottom)) !important;
+      }
+      .quick-nav-dropdown.open #quick-attractions-menu {
+        display: grid !important;
+      }
+      #quick-attractions-menu a {
+        padding: 0.46rem 0.6rem !important;
+        font-size: 0.82rem !important;
+        line-height: 1.2 !important;
+        border-radius: 6px !important;
+      }
+      #quick-attractions-menu a[href="#local-area"][data-filter="all"] {
+        grid-column: 1 / -1;
+        background: rgba(255, 248, 207, 0.14);
+        font-weight: 700;
+      }
     }
 
   </style>
@@ -5214,11 +5298,22 @@
     if (!localDropdown.classList.contains("open")) return;
     syncHeaderHeightVar();
     if (window.innerWidth < 780) {
+      const vv = window.visualViewport;
+      const vpTop = vv ? vv.offsetTop : 0;
+      const vpHeight = vv ? vv.height : window.innerHeight;
       const headerRect = siteHeader ? siteHeader.getBoundingClientRect() : null;
-      const topPx = Math.max(64, (headerRect ? headerRect.bottom : 156) + 4);
-      const maxH = Math.max(180, window.innerHeight - topPx - 12);
-      menu.style.top = topPx + "px";
-      menu.style.maxHeight = maxH + "px";
+      const btnRect = localDropBtn.getBoundingClientRect();
+      const desiredTop = Math.max(btnRect.bottom + 6, (headerRect ? headerRect.bottom : 156) + 4);
+      const maxAvailable = vpTop + vpHeight - desiredTop - 14;
+      let topPx = desiredTop;
+      let maxH = maxAvailable;
+      // If menu would be too short to show items cleanly, anchor higher below header
+      if (maxH < 210) {
+        topPx = Math.max(vpTop + 8, (headerRect ? headerRect.bottom : 132) + 4);
+        maxH = Math.max(160, vpTop + vpHeight - topPx - 14);
+      }
+      menu.style.top = Math.round(topPx) + "px";
+      menu.style.maxHeight = Math.round(maxH) + "px";
     } else {
       menu.style.top = "";
       menu.style.maxHeight = "";
@@ -5330,8 +5425,35 @@
   document.addEventListener("touchstart", handleOutsideNavClick, { passive: true });
   window.addEventListener("resize", positionNavDropmenu);
   window.addEventListener("scroll", positionNavDropmenu, { passive: true });
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", positionNavDropmenu, { passive: true });
+    window.visualViewport.addEventListener("scroll", positionNavDropmenu, { passive: true });
+  }
+
 })();
 </script>
+
+
+  <a href="#top" class="back-to-top-btn" id="back-to-top-btn" aria-label="Back to top">
+    <span aria-hidden="true">↑</span>
+    <span>Top</span>
+  </a>
+  <script>
+    (function initBackToTop() {
+      const btn = document.getElementById("back-to-top-btn");
+      if (!btn) return;
+      function toggleBtn() {
+        btn.classList.toggle("visible", window.scrollY > 360);
+      }
+      window.addEventListener("scroll", toggleBtn, { passive: true });
+      toggleBtn();
+      btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
 
 </body>
 </html>
