@@ -1582,9 +1582,23 @@
       text-overflow: ellipsis !important;
       white-space: nowrap !important;
     }
-    #spa-pick-day   { flex: 0.9 1 0 !important; }
-    #spa-pick-month { flex: 1.65 1 0 !important; }
-    #spa-pick-year  { flex: 1.15 1 0 !important; }
+    #spa-pick-day   { flex: 0.72 1 0 !important; min-width: 60px !important; }
+    #spa-pick-month { flex: 1.48 1 0 !important; }
+    #spa-pick-year  { flex: 1.42 1 0 !important; min-width: 92px !important; }
+    @media (max-width: 520px) {
+      .cal-date-picker-row { gap: 5px !important; }
+      .cal-date-picker-row .cal-date-select,
+      #spa-pick-day,
+      #spa-pick-month,
+      #spa-pick-year {
+        font-size: 12.5px !important;
+        padding: 6px 4px !important;
+        letter-spacing: -0.02em !important;
+      }
+      #spa-pick-day   { flex: 0 0 56px !important; min-width: 56px !important; }
+      #spa-pick-month { flex: 1 1 auto !important; min-width: 0 !important; }
+      #spa-pick-year  { flex: 0 0 88px !important; min-width: 88px !important; }
+    }
 
   
     /* Constrain Nature Quiz results screen inside the card & viewport */
