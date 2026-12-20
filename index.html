@@ -1611,6 +1611,64 @@
       border-radius: 12px !important;
     }
 
+  
+    /* Time-of-day hero toggle */
+    .hero-sky-toggle-wrap {
+      position: absolute;
+      top: 16px;
+      right: clamp(16px, 3vw, 32px);
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(11, 21, 29, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f8f7f2;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hero-sky-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 40px;
+      height: 22px;
+      cursor: pointer;
+    }
+    .hero-sky-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .hero-sky-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      transition: background 0.2s ease;
+    }
+    .hero-sky-slider::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff8cf;
+      transition: transform 0.2s ease;
+    }
+    .hero-sky-switch input:checked + .hero-sky-slider {
+      background: #8f8cb0;
+    }
+    .hero-sky-switch input:checked + .hero-sky-slider::before {
+      transform: translateX(18px);
+    }
+
   </style>
 </head>
 <body id="top">
@@ -1655,6 +1713,13 @@
     </header>
 
   <section class="hero" id="hero-photo" aria-label="The Woodland Spa Sanctuary exterior">
+    <div class="hero-sky-toggle-wrap" role="group" aria-label="Time-of-day hero image toggle">
+      <label class="hero-sky-switch" for="hero-sky-toggle">
+        <input type="checkbox" id="hero-sky-toggle" checked />
+        <span class="hero-sky-slider" aria-hidden="true"></span>
+      </label>
+      <span id="hero-sky-label">Sky Time: Auto</span>
+    </div>
     <div class="hero-content">
       <p class="hero-eyebrow">Cabin &amp; Estate · Delaware, Ohio</p>
       <h1>Where quiet luxury meets the woods.</h1>
@@ -5496,6 +5561,71 @@
 
   window.addEventListener("scroll", syncVisibility, { passive: true });
   syncVisibility();
+})();
+</script>
+
+
+<script>
+(function initTimeOfDayHero() {
+  var hero = document.getElementById("hero-photo");
+  var toggle = document.getElementById("hero-sky-toggle");
+  var label = document.getElementById("hero-sky-label");
+  if (!hero || !toggle) return;
+
+  var STORAGE_KEY = "woodland_hero_sky_auto";
+  var HERO_GRADIENT =
+    "linear-gradient(180deg, rgba(11, 21, 29, 0.04) 0%, rgba(11, 21, 29, 0.14) 44%, rgba(11, 21, 29, 0.72) 72%, #0b151d 100%)";
+
+  function pickSkyImageForHour(hour) {
+    // Daytime: 09:00 - 16:59 -> house_day.jpg (fallback to hero.jpg)
+    // Early morning / evening: 05:00 - 08:59 or 17:00 - 20:59 -> house_eve.jpg
+    // Night: 21:00 - 04:59 -> house_night.jpg
+    if (hour >= 9 && hour < 17) {
+      return { file: "house_day.jpg", fallback: "hero.jpg", mode: "Day" };
+    }
+    if ((hour >= 5 && hour < 9) || (hour >= 17 && hour < 21)) {
+      return { file: "house_eve.jpg", fallback: "hero.jpg", mode: "Dawn/Eve" };
+    }
+    return { file: "house_night.jpg", fallback: "hero.jpg", mode: "Night" };
+  }
+
+  function applyHeroImage(file, fallback) {
+    var probe = new Image();
+    probe.onload = function() {
+      hero.style.backgroundImage = HERO_GRADIENT + ', url("' + file + '")';
+    };
+    probe.onerror = function() {
+      hero.style.backgroundImage = HERO_GRADIENT + ', url("' + fallback + '")';
+    };
+    probe.src = file;
+  }
+
+  function syncHeroSky() {
+    var autoEnabled = Boolean(toggle.checked);
+    try { localStorage.setItem(STORAGE_KEY, autoEnabled ? "1" : "0"); } catch (_) {}
+
+    if (!autoEnabled) {
+      hero.style.backgroundImage = HERO_GRADIENT + ', url("hero.jpg")';
+      if (label) label.textContent = "Sky Time: Off";
+      return;
+    }
+
+    var hour = new Date().getHours();
+    var chosen = pickSkyImageForHour(hour);
+    applyHeroImage(chosen.file, chosen.fallback);
+    if (label) label.textContent = "Sky Time: " + chosen.mode;
+  }
+
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "0") toggle.checked = false;
+  } catch (_) {}
+
+  toggle.addEventListener("change", syncHeroSky);
+  syncHeroSky();
+  setInterval(function() {
+    if (toggle.checked) syncHeroSky();
+  }, 15 * 60 * 1000);
 })();
 </script>
 
