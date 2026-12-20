@@ -1476,6 +1476,37 @@
       color: #fffce6 !important;
     }
 
+  
+    /* Isolated Back-to-Menu button (does not touch #quick-attractions-menu or its listeners) */
+    #menu-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 1800;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid #8f8cb0;
+      background: #efeae0;
+      color: #262433;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(23, 37, 29, 0.22);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #menu-top-btn.visible {
+      display: inline-flex;
+    }
+    #menu-top-btn:hover,
+    #menu-top-btn:focus-visible {
+      background: #8f8cb0;
+      color: #fff8cf;
+    }
+
   </style>
 </head>
 <body id="top">
@@ -5327,5 +5358,44 @@
   window.addEventListener("scroll", function() { if (!localDropdown.classList.contains("open")) return; syncHeaderHeightVar(); }, { passive: true });
 })();
 </script>
+<button type="button" id="menu-top-btn" aria-label="Back to menu">↑ Menu</button>
+
+<script>
+(function initMenuTopButton() {
+  var btn = document.getElementById("menu-top-btn");
+  var drop = document.getElementById("quick-attractions-dropdown");
+  var menu = document.getElementById("quick-attractions-menu");
+  var dropBtn = document.getElementById("quick-attractions-btn");
+  if (!btn) return;
+
+  btn.setAttribute("aria-label", "Jump to top of site");
+  btn.textContent = "↑ Top";
+
+  function syncVisibility() {
+    btn.classList.toggle("visible", window.scrollY > 420);
+  }
+
+  btn.addEventListener("click", function(e) {
+    e.preventDefault();
+    if (drop && drop.classList.contains("open")) {
+      drop.classList.remove("open");
+      if (dropBtn) dropBtn.setAttribute("aria-expanded", "false");
+      if (menu) {
+        menu.style.display = "none";
+        menu.hidden = true;
+      }
+    }
+    try {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (_) {
+      window.scrollTo(0, 0);
+    }
+  });
+
+  window.addEventListener("scroll", syncVisibility, { passive: true });
+  syncVisibility();
+})();
+</script>
+
 </body>
 </html>
