@@ -5056,11 +5056,7 @@
         }
       }
 
-      btn?.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setOpen(!drop.classList.contains("open"));
-      });
+      // Attractions toggle owned by initBackup4AttractionsDropdown
       document.addEventListener("click", (e) => {
         if (drop && !drop.contains(e.target)) setOpen(false);
       });
@@ -5321,27 +5317,51 @@
   function positionNavDropmenu() {
     if (!localDropdown.classList.contains("open")) return;
     syncHeaderHeightVar();
+    const headerRect = siteHeader ? siteHeader.getBoundingClientRect() : null;
+    const btnRect = localDropBtn.getBoundingClientRect();
+    const topPx = Math.max(64, (headerRect ? headerRect.bottom : 156) + 6, btnRect.bottom + 6);
+    const maxH = Math.max(200, window.innerHeight - topPx - 16);
+    menu.style.top = Math.round(topPx) + "px";
+    menu.style.maxHeight = Math.round(maxH) + "px";
     if (window.innerWidth < 780) {
-      const headerRect = siteHeader ? siteHeader.getBoundingClientRect() : null;
-      const topPx = Math.max(64, (headerRect ? headerRect.bottom : 156) + 4);
-      const maxH = Math.max(180, window.innerHeight - topPx - 12);
-      menu.style.top = topPx + "px";
-      menu.style.maxHeight = maxH + "px";
+      menu.style.left = "12px";
+      menu.style.right = "12px";
+      menu.style.width = "auto";
+      menu.style.transform = "none";
     } else {
-      menu.style.top = "";
-      menu.style.maxHeight = "";
+      const menuW = Math.min(340, window.innerWidth - 24);
+      const leftPx = Math.max(12, Math.min(window.innerWidth - menuW - 12, btnRect.left + btnRect.width / 2 - menuW / 2));
+      menu.style.left = Math.round(leftPx) + "px";
+      menu.style.right = "auto";
+      menu.style.width = menuW + "px";
+      menu.style.transform = "none";
     }
   }
 
+  const menuHomeParent = menu.parentNode;
+  const menuHomeNext = menu.nextSibling;
+
   function syncLocalMenuInlineDisplay(isOpen) {
     if (isOpen) {
+      if (menu.parentNode !== document.body) {
+        document.body.appendChild(menu);
+      }
+      menu.classList.add("is-open");
+      menu.style.position = "fixed";
+      menu.style.zIndex = "4000";
       menu.style.display = "block";
+      menu.style.visibility = "visible";
+      menu.style.opacity = "1";
       menu.hidden = false;
       positionNavDropmenu();
       requestAnimationFrame(positionNavDropmenu);
     } else {
+      menu.classList.remove("is-open");
       menu.style.display = "none";
       menu.hidden = true;
+      if (menuHomeParent && menu.parentNode === document.body) {
+        menuHomeParent.insertBefore(menu, menuHomeNext);
+      }
     }
   }
 
@@ -5430,7 +5450,7 @@
 
   function handleOutsideNavClick(e) {
     if (suppressNextOutsideClose || Date.now() - lastDropdownToggleAt < 400) return;
-    if (!localDropdown.contains(e.target)) {
+    if (!localDropdown.contains(e.target) && !menu.contains(e.target)) {
       setLocalDropdownOpen(false);
     }
   }
