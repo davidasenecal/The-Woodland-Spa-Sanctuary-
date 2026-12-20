@@ -1860,8 +1860,9 @@
             </select>
           </div>
         </div>
-        <div class="cal-controls" style="grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content:center; margin-bottom:0.85rem;">
+        <div class="cal-controls" style="grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content:center; margin-bottom:0.85rem;">
           <button type="button" class="cal-btn" id="spa-cal-prev" aria-label="Previous month">&larr;</button>
+          <button type="button" class="cal-btn" id="spa-cal-all" aria-label="Show all events">ALL</button>
           <button type="button" class="cal-btn" id="spa-cal-next" aria-label="Next month">&rarr;</button>
         </div>
         <div class="cal-toolbar">
@@ -2337,6 +2338,7 @@
     document.getElementById("spa-cal-all")?.addEventListener("click", () => {
       spaShowAll = true;
       spaSelectedDay = null;
+      if (spaSearchEl) spaSearchEl.value = "";
       renderSpaCalendar();
     });
     spaPickMonthEl?.addEventListener("change", () => {
