@@ -1437,18 +1437,16 @@
       left: 50%;
       right: auto;
       transform: translateX(-50%);
-      width: min(92vw, 360px);
-      max-width: calc(100vw - 1.5rem);
-      max-height: calc(100dvh - var(--header-h, 156px) - 2rem);
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-      touch-action: pan-y;
+      width: min(94vw, 420px);
+      max-width: calc(100vw - 1rem);
+      max-height: none;
+      height: auto;
+      overflow-y: visible;
       background: #72887d !important;
       border: 1px solid #b8c2a6 !important;
       border-radius: 12px !important;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
-      padding: 0.5rem 0.5rem 1.25rem !important;
+      padding: 0.45rem 0.55rem 0.65rem !important;
       z-index: 2500 !important;
       text-align: left;
     }
@@ -1460,15 +1458,14 @@
     }
     #quick-attractions-menu a {
       display: block;
-      padding: 0.6rem 0.85rem;
-      border-radius: 8px;
+      padding: 0.34rem 0.75rem;
+      border-radius: 7px;
       color: #fff8cf !important;
-      font-size: 0.95rem;
+      font-size: clamp(0.82rem, 2.2vw, 0.92rem);
       font-weight: 500;
       text-decoration: none;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      line-height: 1.3;
+      white-space: nowrap;
+      line-height: 1.25;
     }
     #quick-attractions-menu a:hover,
     #quick-attractions-menu a:focus-visible {
@@ -5389,25 +5386,25 @@
     var headerRect = siteHeader ? siteHeader.getBoundingClientRect() : null;
     var headerBottom = headerRect ? Math.max(0, headerRect.bottom) : 156;
     var btnRect = localDropBtn.getBoundingClientRect();
-    var preferredTop = Math.max(headerBottom + 8, btnRect.bottom + 8);
-    var maxAllowedTop = Math.max(headerBottom + 8, window.innerHeight - 240);
-    var topPx = Math.min(preferredTop, maxAllowedTop);
-    var availH = Math.max(220, window.innerHeight - topPx - 16);
-    var menuW = Math.min(360, window.innerWidth - 24);
-    var leftPx = Math.max(12, Math.min(window.innerWidth - menuW - 12, (window.innerWidth - menuW) / 2));
-
+    var menuW = Math.min(420, window.innerWidth - 16);
+    var leftPx = Math.max(8, Math.min(window.innerWidth - menuW - 8, (window.innerWidth - menuW) / 2));
+    var preferredTop = Math.max(headerBottom + 6, btnRect.bottom + 6);
     menu.style.position = "fixed";
-    menu.style.top = topPx + "px";
+    menu.style.top = preferredTop + "px";
     menu.style.left = leftPx + "px";
     menu.style.right = "auto";
     menu.style.width = menuW + "px";
     menu.style.transform = "none";
-    menu.style.maxHeight = availH + "px";
-    menu.style.overflowY = "auto";
-    menu.style.webkitOverflowScrolling = "touch";
-    menu.style.overscrollBehavior = "contain";
-    menu.style.touchAction = "pan-y";
+    menu.style.maxHeight = "none";
+    menu.style.height = "auto";
+    menu.style.overflowY = "visible";
     menu.scrollTop = 0;
+    var rect = menu.getBoundingClientRect();
+    var overflowBottom = rect.bottom - (window.innerHeight - 10);
+    if (overflowBottom > 0) {
+      var adjustedTop = Math.max(10, preferredTop - overflowBottom);
+      menu.style.top = adjustedTop + "px";
+    }
   }
 
   function syncLocalMenuInlineDisplay(isOpen) {
