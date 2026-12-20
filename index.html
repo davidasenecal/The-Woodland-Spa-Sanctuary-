@@ -1379,6 +1379,22 @@
         padding: 1px 2px;
       }
     }
+  
+    /* Strict summon-only visibility for Attractions subcategories & drawers */
+    #local-area[hidden],
+    #local-area:not(.summoned) {
+      display: none !important;
+      visibility: hidden !important;
+    }
+    #local-area .area-group.hidden,
+    #local-area .area-group[hidden] {
+      display: none !important;
+    }
+    #history-section[hidden],
+    #kids-quiz-game[hidden] {
+      display: none !important;
+    }
+
   </style>
 </head>
 <body id="top">
@@ -2136,7 +2152,7 @@
     </section>
     </div>
 
-<div id="local-area" hidden style="display:none;scroll-margin-top: calc(var(--header-h) + 22px);">
+<div id="local-area" hidden aria-hidden="true" style="display:none;scroll-margin-top: calc(var(--header-h) + 22px);">
 <div class="section-divider" style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><h2>Location Details &amp; Distances</h2><button type="button" class="cal-btn" id="local-area-close-btn">Close</button></div>
     <section class="card" id="local-area-card">
             <!-- Nearby Attractions -->
@@ -3326,6 +3342,7 @@
       const la = document.getElementById("local-area");
       if (la) {
         la.hidden = true;
+        la.classList.remove("summoned");
         la.style.display = "none";
       }
     }
@@ -3334,6 +3351,7 @@
       const la = document.getElementById("local-area");
       if (la) {
         la.hidden = false;
+        la.classList.add("summoned");
         la.style.display = "block";
       }
       const groups = document.querySelectorAll("#local-area .area-group");
@@ -5243,6 +5261,17 @@
       const hist = document.getElementById("history-section");
       if (hist) hist.hidden = true;
     })();
+</script>
+
+
+<script>
+  (function() {
+    var la = document.getElementById("local-area");
+    if (la && !la.classList.contains("summoned")) {
+      la.hidden = true;
+      la.style.display = "none";
+    }
+  })();
 </script>
 
 </body>
