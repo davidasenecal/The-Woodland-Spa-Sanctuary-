@@ -1834,6 +1834,7 @@
     let reviewsExpanded = false;
 
     function syncReviews() {
+      if (!reviewCards.length) return;
       reviewCards.forEach((card, idx) => {
         card.style.display = reviewsExpanded || idx < INITIAL_REVIEWS ? "" : "none";
       });
@@ -2515,8 +2516,7 @@
               <a translate="no" class="place-name" href="https://www.yokairamenbistro.com" target="_blank" rel="noopener noreferrer">Yokai</a>
               <span class="place-meta">~5 miles · Delaware, OH</span>
             </div>
-          </div>
-        </div>
+          
           <div class="place-card">
             <div class="place-thumb">🦪</div>
             <div class="place-body">
@@ -2581,7 +2581,6 @@
               <span class="place-meta">~5 miles · Delaware</span>
             </div>
           </div>
-
           <div class="place-card">
             <div class="place-thumb">🍪</div>
             <div class="place-body">
@@ -3059,7 +3058,7 @@
       </div>
     </section>
 
-    <div id="reviews" style="scroll-margin-top: calc(var(--header-h) + 18px);">
+    <div id="reviews" style="display:block;visibility:visible;scroll-margin-top: calc(var(--header-h) + 22px);">
     <div class="section-divider"><h2>Guest Reviews</h2></div>
     <section class="card" id="reviews-card">
       <p class="meta" style="margin-top:-0.4rem;">118+ guest reviews across platforms · Verified 5-star highlights from Evolve &amp; Vrbo stays.</p>
@@ -4892,7 +4891,7 @@
       bar.querySelectorAll("a.quick-nav-btn[href^=\"#\"]").forEach((a) => {
         a.addEventListener("click", (e) => {
           const hash = a.getAttribute("href");
-          const target = document.querySelector(SECTION_MAP[hash] || hash);
+          const target = document.querySelector(SECTION_MAP[hash] || hash) || document.getElementById("reviews-card");
           if (!target) return;
           e.preventDefault();
           setOpen(false);
@@ -4901,6 +4900,8 @@
           const hist = document.getElementById("history-section");
           if (hist) hist.hidden = true;
           scrollToTarget(target);
+          try { history.replaceState(null, "", hash); } catch (_) {}
+          requestAnimationFrame(() => a.blur());
         });
       });
 
@@ -4975,5 +4976,89 @@
       sel.addEventListener("input", syncPlatformLaunch);
     })();
 </script>
+
+<script>
+    (function initCravingFinder() {
+      const input = document.getElementById("craving-input");
+      const clearBtn = document.getElementById("craving-clear");
+      const statusEl = document.getElementById("craving-status");
+      const grid = document.getElementById("food-grid");
+      if (!grid) return;
+
+      const cards = Array.from(grid.querySelectorAll(".place-card"));
+      const totalCount = cards.length;
+
+      function scoreCard(card, query) {
+        const text = (card.textContent || "").toLowerCase();
+        const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        if (!terms.length) return 0;
+        let score = 0;
+        for (const t of terms) {
+          if (text.includes(t)) score += 10;
+          if (t === "pizza" && /pizza|amatos|mohio|dewey|benny/.test(text)) score += 15;
+          if (t === "burger" && /burger|buns|diner/.test(text)) score += 15;
+          if ((t === "bbq" || t === "steak") && /bbq|barbecue|steak|longhorn|hank/.test(text)) score += 15;
+          if ((t === "mexican" || t === "margaritas") && /mexican|cerrito|vaquero|miches/.test(text)) score += 15;
+          if ((t === "spicy" || t === "indian") && /indian|desi|sip and spice|typhoon/.test(text)) score += 15;
+          if ((t === "breakfast" || t === "diner") && /diner|breakfast|der dutchman|rosebud/.test(text)) score += 15;
+          if ((t === "bakery" || t === "dessert" || t === "pie") && /bakery|der dutchman|cheese|gouda|diner/.test(text)) score += 15;
+        }
+        return score;
+      }
+
+      function applyCraving(query) {
+        const q = (query || "").trim().toLowerCase();
+        if (!q) {
+          cards.forEach((c) => {
+            c.style.display = "";
+            c.style.order = "";
+          });
+          if (statusEl) {
+            statusEl.textContent = `Showing all ${totalCount} food spots in category order. Type a craving above to sort by best match.`;
+          }
+          return;
+        }
+
+        const scored = cards.map((card, idx) => ({ card, idx, score: scoreCard(card, q) }));
+        const matches = scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score || a.idx - b.idx);
+
+        if (!matches.length) {
+          cards.forEach((c) => {
+            c.style.display = "";
+            c.style.order = "";
+          });
+          if (statusEl) {
+            statusEl.textContent = `No exact match for "${query}" — showing all ${totalCount} food spots.`;
+          }
+          return;
+        }
+
+        const matchSet = new Set(matches.map((m) => m.card));
+        cards.forEach((c) => {
+          c.style.display = matchSet.has(c) ? "" : "none";
+        });
+        matches.forEach((m, rank) => {
+          m.card.style.order = String(rank);
+        });
+        if (statusEl) {
+          statusEl.textContent = `Showing ${matches.length} match${matches.length === 1 ? "" : "es"} for "${query}".`;
+        }
+      }
+
+      input?.addEventListener("input", () => applyCraving(input.value));
+      clearBtn?.addEventListener("click", () => {
+        if (input) input.value = "";
+        applyCraving("");
+      });
+      document.querySelectorAll(".craving-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const val = chip.dataset.craving || "";
+          if (input) input.value = val;
+          applyCraving(val);
+        });
+      });
+    })();
+</script>
+
 </body>
 </html>
