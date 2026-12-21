@@ -2969,12 +2969,13 @@
     <section class="card" id="gallery-card">
       <div class="gallery-toolbar">
         <div class="gallery-filters" role="tablist" aria-label="Filter property photos">
-          <button type="button" class="gallery-filter-btn active" data-gfilter="all">All (25)</button>
+          <button type="button" class="gallery-filter-btn active" data-gfilter="all">All (47)</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="exterior">House &amp; Grounds</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="spa">Swim Spa &amp; Pond</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="rooms">Rooms &amp; Loft</button>
+          <button type="button" class="gallery-filter-btn" data-gfilter="flowers">Flowers (22)</button>
         </div>
-        <span class="gallery-count" id="gallery-count">5×5 · 25 property photos</span>
+        <span class="gallery-count" id="gallery-count">47 photos · 25 property + 22 flowers</span>
       </div>
       <div class="gallery-grid-5x5" id="ws-gallery-grid"></div>
     </section>
@@ -6295,16 +6296,39 @@
         { src: "gallery/22-kitchen.jpg", fallback: "queen_bed_01.jpg", cat: "rooms", title: "Full Kitchen", caption: "Dining & prep space" },
         { src: "gallery/23-media-room.jpg", fallback: "queen_loft_area.jpg", cat: "rooms", title: "Media Lounge", caption: "Smart TV & games" },
         { src: "gallery/24-primary-bath.jpg", fallback: "queen_bed_02.jpg", cat: "rooms", title: "Soaking Bath", caption: "Jetted tub & vanity" },
-        { src: "gallery/25-house-night.jpg", fallback: "house_night.jpg", cat: "exterior", title: "Night Exterior", caption: "Illuminated estate at night" }
+        { src: "gallery/25-house-night.jpg", fallback: "house_night.jpg", cat: "exterior", title: "Night Exterior", caption: "Illuminated estate at night" },
+        { src: "Flower_001.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #1", caption: "Sanctuary garden bloom (001)" },
+        { src: "Flower_002.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #2", caption: "Sanctuary garden bloom (002)" },
+        { src: "Flower_003.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #3", caption: "Sanctuary garden bloom (003)" },
+        { src: "Flower_004.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #4", caption: "Sanctuary garden bloom (004)" },
+        { src: "Flower_005.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #5", caption: "Sanctuary garden bloom (005)" },
+        { src: "Flower_006.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #6", caption: "Sanctuary garden bloom (006)" },
+        { src: "Flower_007.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #7", caption: "Sanctuary garden bloom (007)" },
+        { src: "Flower_008.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #8", caption: "Sanctuary garden bloom (008)" },
+        { src: "Flower_009.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #9", caption: "Sanctuary garden bloom (009)" },
+        { src: "Flower_010.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #10", caption: "Sanctuary garden bloom (010)" },
+        { src: "Flower_011.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #11", caption: "Sanctuary garden bloom (011)" },
+        { src: "Flower_012.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #12", caption: "Sanctuary garden bloom (012)" },
+        { src: "Flower_013.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #13", caption: "Sanctuary garden bloom (013)" },
+        { src: "Flower_014.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #14", caption: "Sanctuary garden bloom (014)" },
+        { src: "Flower_015.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #15", caption: "Sanctuary garden bloom (015)" },
+        { src: "Flower_016.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #16", caption: "Sanctuary garden bloom (016)" },
+        { src: "Flower_017.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #17", caption: "Sanctuary garden bloom (017)" },
+        { src: "Flower_018.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #18", caption: "Sanctuary garden bloom (018)" },
+        { src: "Flower_019.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #19", caption: "Sanctuary garden bloom (019)" },
+        { src: "Flower_020.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #20", caption: "Sanctuary garden bloom (020)" },
+        { src: "Flower_021.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #21", caption: "Sanctuary garden bloom (021)" },
+        { src: "Flower_022.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #22", caption: "Sanctuary garden bloom (022)" }
       ];
 
       const PALETTES = {
         exterior: ["#294a39", "#7c8d77", "#f8f7f2"],
         spa:      ["#1d392c", "#5b7c6d", "#fff8cf"],
-        rooms:    ["#5b5973", "#8f8cb0", "#f8f7f2"]
+        rooms:    ["#5b5973", "#8f8cb0", "#f8f7f2"],
+        flowers:  ["#5a4c6e", "#9d7bb0", "#fff8cf"]
       };
 
-      const USE_PLACEHOLDERS = true;
+      const USE_PLACEHOLDERS = false;
 
       function makePlaceholderUrl(p, idx) {
         const [bg, accent, fg] = PALETTES[p.cat] || ["#294a39", "#7c8d77", "#f8f7f2"];
@@ -6365,8 +6389,10 @@
         const visible = PHOTOS.filter((p) => activeFilter === "all" || p.cat === activeFilter).length;
         if (countEl) {
           countEl.textContent = activeFilter === "all"
-            ? "5×5 · 25 property photos"
-            : `${visible} property photo${visible === 1 ? "" : "s"}`;
+            ? "47 photos · 25 property + 22 flowers"
+            : activeFilter === "flowers"
+              ? `${visible} flower photo${visible === 1 ? "" : "s"}`
+              : `${visible} property photo${visible === 1 ? "" : "s"}`;
         }
 
         grid.querySelectorAll(".gallery-tile").forEach((tile) => {
