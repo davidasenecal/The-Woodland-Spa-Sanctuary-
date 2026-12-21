@@ -1961,7 +1961,11 @@
       display: grid;
       place-items: center;
     }
-    .ws-lb-nav:hover { background: #f4f1e6; color: #fff8cf; }
+    .ws-lb-nav:active { background: #f4f1e6; color: #262433; }
+    @media (hover: hover) and (pointer: fine) {
+      .ws-lb-nav:hover { background: #f4f1e6; color: #262433; }
+    }
+    .ws-lb-nav:focus-visible { outline: 2px solid #fff8cf; outline-offset: 2px; }
     .ws-lb-prev { left: 10px; }
     .ws-lb-next { right: 10px; }
     .ws-lb-bottom {
@@ -6494,8 +6498,8 @@
         });
       });
 
-      lbPrev?.addEventListener("click", () => step(-1));
-      lbNext?.addEventListener("click", () => step(1));
+      lbPrev?.addEventListener("click", () => { step(-1); lbPrev.blur(); });
+      lbNext?.addEventListener("click", () => { step(1); lbNext.blur(); });
       lbClose?.addEventListener("click", closeLightbox);
       lbZoom?.addEventListener("click", () => {
         zoomed = !zoomed;
