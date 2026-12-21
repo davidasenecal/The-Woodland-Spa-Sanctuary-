@@ -6618,6 +6618,7 @@
 <script id="avail-dd-script">
 (function initBookingLogoDropdown() {
   var dd = document.getElementById("avail-dd");
+  var bookingSection = document.querySelector(".availability-wrap") || dd;
   var btn = document.getElementById("avail-dd-btn");
   var current = document.getElementById("avail-dd-current");
   var menu = document.getElementById("avail-dd-menu");
@@ -6625,10 +6626,50 @@
   if (!dd || !btn || !current || !menu) return;
 
   var options = Array.from(menu.querySelectorAll(".avail-dd-option"));
+  var defaultOpt = options[0];
 
   function setOpen(open) {
     dd.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", String(open));
+  }
+
+  function applyOption(opt) {
+    var href = opt.getAttribute("data-value") || "";
+    var label = opt.getAttribute("data-label") || "";
+    var logo = opt.querySelector("svg");
+
+    options.forEach(function(o) {
+      var isSel = o === opt;
+      o.classList.toggle("selected", isSel);
+      o.setAttribute("aria-selected", String(isSel));
+      var chk = o.querySelector(".avail-dd-check");
+      if (chk) chk.textContent = isSel ? "✓" : "";
+    });
+
+    current.innerHTML = "";
+    if (logo) {
+      current.appendChild(logo.cloneNode(true));
+    }
+    var span = document.createElement("span");
+    span.textContent = label;
+    current.appendChild(span);
+
+    if (launchBtn) {
+      if (!href) {
+        launchBtn.style.display = "none";
+      } else {
+        launchBtn.href = href;
+        launchBtn.textContent = "OPEN " + label.toUpperCase() + " →";
+        launchBtn.style.display = "inline-flex";
+      }
+    }
+  }
+
+  function resetToDefault() {
+    if (defaultOpt) {
+      applyOption(defaultOpt);
+    }
+    setOpen(false);
   }
 
   btn.addEventListener("click", function(e) {
@@ -6639,41 +6680,17 @@
   options.forEach(function(opt) {
     opt.addEventListener("click", function(e) {
       e.stopPropagation();
-      var href = opt.getAttribute("data-value") || "";
-      var label = opt.getAttribute("data-label") || "";
-      var logo = opt.querySelector("svg");
-
-      options.forEach(function(o) {
-        var isSel = o === opt;
-        o.classList.toggle("selected", isSel);
-        o.setAttribute("aria-selected", String(isSel));
-        var chk = o.querySelector(".avail-dd-check");
-        if (chk) chk.textContent = isSel ? "✓" : "";
-      });
-
-      current.innerHTML = "";
-      if (logo) {
-        current.appendChild(logo.cloneNode(true));
-      }
-      var span = document.createElement("span");
-      span.textContent = label;
-      current.appendChild(span);
-
-      if (launchBtn) {
-        if (!href) {
-          launchBtn.style.display = "none";
-        } else {
-          launchBtn.href = href;
-          launchBtn.textContent = "OPEN " + label.toUpperCase() + " →";
-          launchBtn.style.display = "inline-flex";
-        }
-      }
+      applyOption(opt);
       setOpen(false);
     });
   });
 
   document.addEventListener("click", function(e) {
-    if (!dd.contains(e.target)) setOpen(false);
+    if (bookingSection && !bookingSection.contains(e.target)) {
+      resetToDefault();
+    } else if (!dd.contains(e.target)) {
+      setOpen(false);
+    }
   });
   document.addEventListener("keydown", function(e) {
     if (e.key === "Escape") setOpen(false);
