@@ -234,6 +234,8 @@
         url("hero.jpg");
       background-size: cover;
       background-position: center 38%;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
       padding: 48px 0 88px;
     }
     .hero-content {
@@ -6202,17 +6204,26 @@
     "linear-gradient(180deg, rgba(11, 21, 29, 0.04) 0%, rgba(11, 21, 29, 0.14) 44%, rgba(11, 21, 29, 0.72) 72%, #0b151d 100%)";
 
   var SKY_MAP = {
-    day:   { file: "house_day.jpg",   fallback: "hero.jpg" },
-    eve:   { file: "house_eve.jpg",   fallback: "hero.jpg" },
-    night: { file: "house_night.jpg", fallback: "hero.jpg" }
+    day:   { file: "house_day.jpg",   fallback: "hero.jpg", pos: "center 38%" },
+    eve:   { file: "house_eve.jpg",   fallback: "hero.jpg", pos: "center 38%" },
+    night: { file: "house_night.jpg", fallback: "hero.jpg", pos: "center 38%" }
   };
 
-  function applyHeroImage(file, fallback) {
+  hero.style.backgroundSize = "cover";
+  hero.style.backgroundRepeat = "no-repeat";
+  hero.style.backgroundPosition = "center 38%";
+  hero.style.backgroundAttachment = "scroll";
+
+  function applyHeroImage(file, fallback, pos) {
+    var targetPos = pos || "center 38%";
+    hero.style.backgroundPosition = targetPos;
     var probe = new Image();
     probe.onload = function() {
+      hero.style.backgroundPosition = targetPos;
       hero.style.backgroundImage = HERO_GRADIENT + ', url("' + file + '")';
     };
     probe.onerror = function() {
+      hero.style.backgroundPosition = targetPos;
       hero.style.backgroundImage = HERO_GRADIENT + ', url("' + fallback + '")';
     };
     probe.src = file;
@@ -6226,7 +6237,7 @@
       btn.classList.toggle("active", isSel);
       btn.setAttribute("aria-pressed", String(isSel));
     });
-    applyHeroImage(chosen.file, chosen.fallback);
+    applyHeroImage(chosen.file, chosen.fallback, chosen.pos);
     try { localStorage.setItem(STORAGE_KEY, activeMode); } catch (_) {}
   }
 
