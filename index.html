@@ -2969,13 +2969,13 @@
     <section class="card" id="gallery-card">
       <div class="gallery-toolbar">
         <div class="gallery-filters" role="tablist" aria-label="Filter property photos">
-          <button type="button" class="gallery-filter-btn active" data-gfilter="all">All (47)</button>
+          <button type="button" class="gallery-filter-btn active" data-gfilter="all">All (54)</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="exterior">House &amp; Grounds</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="spa">Swim Spa &amp; Pond</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="rooms">Rooms &amp; Loft</button>
-          <button type="button" class="gallery-filter-btn" data-gfilter="flowers">Flowers (22)</button>
+          <button type="button" class="gallery-filter-btn" data-gfilter="flowers">Flowers (29)</button>
         </div>
-        <span class="gallery-count" id="gallery-count">47 photos · 25 property + 22 flowers</span>
+        <span class="gallery-count" id="gallery-count">54 photos · 25 property placeholders + 29 flowers</span>
       </div>
       <div class="gallery-grid-5x5" id="ws-gallery-grid"></div>
     </section>
@@ -6318,7 +6318,14 @@
         { src: "Flower_019.jpeg", fallback: "", cat: "flowers", title: "Flower #19", caption: "Sanctuary garden bloom (019)", placeholderOnly: false },
         { src: "Flower_020.jpeg", fallback: "", cat: "flowers", title: "Flower #20", caption: "Sanctuary garden bloom (020)", placeholderOnly: false },
         { src: "Flower_021.jpeg", fallback: "", cat: "flowers", title: "Flower #21", caption: "Sanctuary garden bloom (021)", placeholderOnly: false },
-        { src: "Flower_022.jpeg", fallback: "", cat: "flowers", title: "Flower #22", caption: "Sanctuary garden bloom (022)", placeholderOnly: false }
+        { src: "Flower_022.jpeg", fallback: "", cat: "flowers", title: "Flower #22", caption: "Sanctuary garden bloom (022)", placeholderOnly: false },
+        { src: "Flower_023.jpeg", fallback: "", cat: "flowers", title: "Flower #23", caption: "Sanctuary garden bloom (023)", placeholderOnly: false },
+        { src: "Flower_024.jpeg", fallback: "", cat: "flowers", title: "Flower #24", caption: "Sanctuary garden bloom (024)", placeholderOnly: false },
+        { src: "Flower_025.jpeg", fallback: "", cat: "flowers", title: "Flower #25", caption: "Sanctuary garden bloom (025)", placeholderOnly: false },
+        { src: "Flower_026.jpeg", fallback: "", cat: "flowers", title: "Flower #26", caption: "Sanctuary garden bloom (026)", placeholderOnly: false },
+        { src: "Flower_027.jpeg", fallback: "", cat: "flowers", title: "Flower #27", caption: "Sanctuary garden bloom (027)", placeholderOnly: false },
+        { src: "Flower_028.jpeg", fallback: "", cat: "flowers", title: "Flower #28", caption: "Sanctuary garden bloom (028)", placeholderOnly: false },
+        { src: "Flower_029.jpeg", fallback: "", cat: "flowers", title: "Flower #29", caption: "Sanctuary garden bloom (029)", placeholderOnly: false }
       ];
 
       const PALETTES = {
@@ -6390,7 +6397,7 @@
         const visible = PHOTOS.filter((p) => activeFilter === "all" || p.cat === activeFilter).length;
         if (countEl) {
           countEl.textContent = activeFilter === "all"
-            ? "47 photos · 25 property + 22 flowers"
+            ? "54 photos · 25 property placeholders + 29 flowers"
             : activeFilter === "flowers"
               ? `${visible} flower photo${visible === 1 ? "" : "s"}`
               : `${visible} property photo${visible === 1 ? "" : "s"}`;
