@@ -6374,14 +6374,20 @@
       let slideshowTimer = null;
 
       function renderGrid() {
-        grid.innerHTML = PHOTOS.map((p, i) => {
-          const match = activeFilter === "all" || p.cat === activeFilter;
+        const visibleEntries = PHOTOS
+          .map((p, i) => ({ p, i }))
+          .filter(({ p }) => activeFilter === "all" || p.cat === activeFilter);
+
+        grid.innerHTML = visibleEntries.map(({ p, i }, seqIdx) => {
+          const seqNum = seqIdx + 1;
+          const displayTitle = p.cat === "flowers" ? `Flower #${seqNum}` : p.title;
+          const ariaLabel = `${displayTitle}: ${p.caption}`;
           return `
-            <button type="button" class="gallery-tile" data-idx="${i}" ${match ? "" : "hidden"} aria-label="${p.title}: ${p.caption}">
-              <img src="${getPhotoSrc(p, i)}" alt="${p.title} — ${p.caption}" loading="lazy" decoding="async" onerror="this.style.opacity='0.25';" />
+            <button type="button" class="gallery-tile" data-idx="${i}" aria-label="${ariaLabel}">
+              <img src="${getPhotoSrc(p, i)}" alt="${displayTitle} — ${p.caption}" loading="lazy" decoding="async" onerror="this.style.opacity='0.25';" />
               <span class="gallery-tile-caption">
-                <span>${p.title}</span>
-                <span class="gallery-tile-num">${String(i + 1).padStart(2, "0")}</span>
+                <span>${displayTitle}</span>
+                <span class="gallery-tile-num">${String(seqNum).padStart(2, "0")}</span>
               </span>
             </button>
           `;
@@ -6403,11 +6409,15 @@
 
       function renderStrip() {
         if (!lbStrip) return;
-        lbStrip.innerHTML = PHOTOS.map((p, i) => `
-          <button type="button" class="ws-lb-thumb${i === currentIdx ? " active" : ""}" data-idx="${i}" aria-label="View ${p.title}">
-            <img src="${getPhotoSrc(p, i)}" alt="${p.title}" loading="lazy" onerror="this.style.opacity='0.25';" />
-          </button>
-        `).join("");
+        const list = getActiveList();
+        lbStrip.innerHTML = list.map(({ p, i }, seqIdx) => {
+          const displayTitle = p.cat === "flowers" ? `Flower #${seqIdx + 1}` : p.title;
+          return `
+            <button type="button" class="ws-lb-thumb${i === currentIdx ? " active" : ""}" data-idx="${i}" aria-label="View ${displayTitle}">
+              <img src="${getPhotoSrc(p, i)}" alt="${displayTitle}" loading="lazy" onerror="this.style.opacity='0.25';" />
+            </button>
+          `;
+        }).join("");
         lbStrip.querySelectorAll(".ws-lb-thumb").forEach((btn) => {
           btn.addEventListener("click", () => {
             currentIdx = Number(btn.dataset.idx);
@@ -6426,21 +6436,31 @@
         lbPlay?.setAttribute("aria-pressed", "false");
       }
 
+      function getActiveList() {
+        return PHOTOS
+          .map((p, i) => ({ p, i }))
+          .filter(({ p }) => activeFilter === "all" || p.cat === activeFilter);
+      }
+
       function syncLightbox() {
-        const p = PHOTOS[currentIdx];
-        if (!p) return;
+        const list = getActiveList();
+        if (!list.length) return;
+        const pos = Math.max(0, list.findIndex((entry) => entry.i === currentIdx));
+        const { p, i } = list[pos];
+        const seqNum = pos + 1;
+        const displayTitle = p.cat === "flowers" ? `Flower #${seqNum}` : p.title;
         zoomed = false;
         lbImg.classList.remove("zoomed");
         lbZoom?.classList.remove("active");
         lbZoom?.setAttribute("aria-pressed", "false");
         lbImg.dataset.fb = "";
-        lbImg.src = getPhotoSrc(p, currentIdx);
+        lbImg.src = getPhotoSrc(p, i);
         lbImg.onerror = function() {
           lbImg.style.opacity = "0.35";
         };
-        lbImg.alt = `${p.title} — ${p.caption}`;
-        lbCounter.textContent = `${currentIdx + 1} / ${PHOTOS.length}`;
-        lbCaption.innerHTML = `<strong>${p.title}</strong>${p.caption}`;
+        lbImg.alt = `${displayTitle} — ${p.caption}`;
+        lbCounter.textContent = `${seqNum} / ${list.length}`;
+        lbCaption.innerHTML = `<strong>${displayTitle}</strong>${p.caption}`;
         renderStrip();
       }
 
@@ -6458,7 +6478,11 @@
       }
 
       function step(delta) {
-        currentIdx = (currentIdx + delta + PHOTOS.length) % PHOTOS.length;
+        const list = getActiveList();
+        if (!list.length) return;
+        const pos = Math.max(0, list.findIndex((entry) => entry.i === currentIdx));
+        const nextPos = (pos + delta + list.length) % list.length;
+        currentIdx = list[nextPos].i;
         syncLightbox();
       }
 
