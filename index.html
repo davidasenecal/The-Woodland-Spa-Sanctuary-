@@ -2976,7 +2976,7 @@
     <section class="card" id="gallery-card">
       <div class="gallery-toolbar">
         <div class="gallery-filters" role="tablist" aria-label="Filter property photos">
-          <button type="button" class="gallery-filter-btn active" data-gfilter="all">All (26)</button>
+          <button type="button" class="gallery-filter-btn active" data-gfilter="all">All (32)</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="exterior">House &amp; Grounds</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="spa">Swim Spa &amp; Pond</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="rooms">Rooms &amp; Loft</button>
@@ -6288,7 +6288,7 @@
 
   <div class="ws-lightbox" id="ws-lightbox" role="dialog" aria-modal="true" aria-label="Property photo viewer">
     <div class="ws-lb-top">
-      <span class="ws-lb-counter" id="ws-lb-counter">1 / 26</span>
+      <span class="ws-lb-counter" id="ws-lb-counter">1 / 32</span>
       <div class="ws-lb-actions">
         <button type="button" class="ws-lb-btn" id="ws-lb-zoom" aria-pressed="false">Zoom</button>
         <button type="button" class="ws-lb-btn" id="ws-lb-play" aria-pressed="false">Slideshow</button>
@@ -6325,6 +6325,12 @@
         { src: "house_008.jpg", fallback: "", cat: "rooms", title: "House #8", caption: "Soaking tub & bath (008)", placeholderOnly: false },
         { src: "house_009.jpg", fallback: "", cat: "rooms", title: "House #9", caption: "Bedroom with window view (009)", placeholderOnly: false },
         { src: "house_010.jpg", fallback: "", cat: "rooms", title: "House #10", caption: "Loft & bunk/twin area (010)", placeholderOnly: false },
+        { src: "house_011.jpg", fallback: "", cat: "rooms", title: "House #11", caption: "Interior view (011)", placeholderOnly: false },
+        { src: "fish_001.jpg", fallback: "", cat: "spa", title: "Koi & Fish #1", caption: "Koi pond aquatic garden (001)", placeholderOnly: false },
+        { src: "fish_002.jpg", fallback: "", cat: "spa", title: "Koi & Fish #2", caption: "Koi pond aquatic garden (002)", placeholderOnly: false },
+        { src: "fish_003.jpg", fallback: "", cat: "spa", title: "Koi & Fish #3", caption: "Koi pond aquatic garden (003)", placeholderOnly: false },
+        { src: "fish_004.jpg", fallback: "", cat: "spa", title: "Koi & Fish #4", caption: "Koi pond aquatic garden (004)", placeholderOnly: false },
+        { src: "spa_002.jpg", fallback: "", cat: "spa", title: "Swim Spa #2", caption: "Indoor swim spa wellness room (002)", placeholderOnly: false },
         { src: "Flower_001.jpeg", fallback: "", cat: "flowers", title: "Flower #1", caption: "Sanctuary garden bloom (001)", placeholderOnly: false },
         { src: "Flower_003.jpeg", fallback: "", cat: "flowers", title: "Flower #3", caption: "Sanctuary garden bloom (003)", placeholderOnly: false },
         { src: "Flower_004.jpeg", fallback: "", cat: "flowers", title: "Flower #4", caption: "Sanctuary garden bloom (004)", placeholderOnly: false },
@@ -6412,7 +6418,7 @@
         const visible = PHOTOS.filter((p) => activeFilter === "all" || p.cat === activeFilter).length;
         if (countEl) {
           countEl.textContent = activeFilter === "all"
-            ? `26 actual photos`
+            ? `32 actual photos`
             : `${visible} photos in this category`;
         }
 
