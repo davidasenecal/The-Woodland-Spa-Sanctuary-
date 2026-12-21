@@ -1643,21 +1643,24 @@
       z-index: 60;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
+      align-items: stretch;
       gap: 8px;
     }
     .hero-weather-widget {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 10px;
       border-radius: 999px;
       background: rgba(11, 21, 29, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.24);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: #f8f7f2;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       white-space: nowrap;
       line-height: 1.2;
@@ -1978,62 +1981,100 @@
       }
     }
   
-    /* Booking platform logo buttons row */
-    .avail-booking-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px 16px;
+  
+    /* Custom booking platform dropdown with inline logos */
+    .avail-dd {
+      position: relative;
       width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
     }
-    .avail-booking-label {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--green);
-      white-space: nowrap;
-      margin: 0;
-    }
-    .avail-logo-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-    .avail-logo-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      height: 44px;
-      padding: 0 16px;
-      border-radius: 10px;
+    .avail-dd-btn {
+      width: 100%;
+      height: 52px;
+      padding: 0 14px 0 16px;
       border: 1px solid var(--border);
+      border-radius: 10px;
       background: #ffffff;
       color: var(--ink);
-      font: 700 13.5px var(--sans);
-      text-decoration: none;
+      font: 500 16px var(--sans);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .avail-dd-btn:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+    .avail-dd-current {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(23, 37, 29, 0.06);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
     }
-    .avail-logo-btn:hover,
-    .avail-logo-btn:focus-visible {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(23, 37, 29, 0.12);
-      border-color: var(--green);
-    }
-    .avail-logo-btn svg {
+    .avail-dd-chevron {
+      flex-shrink: 0;
       width: 18px;
       height: 18px;
+      color: var(--ink);
+      opacity: 0.72;
+    }
+    .avail-dd-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #fbfaf6;
+      border: 1px solid rgba(23, 37, 29, 0.14);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(23, 37, 29, 0.18);
+      padding: 6px;
+      z-index: 950;
+      text-align: left;
+    }
+    .avail-dd.open .avail-dd-menu {
+      display: block;
+    }
+    .avail-dd-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink);
+      font: 500 16px var(--sans);
+      cursor: pointer;
+      text-align: left;
+    }
+    .avail-dd-option:hover,
+    .avail-dd-option:focus-visible,
+    .avail-dd-option.selected {
+      background: rgba(29, 57, 44, 0.08);
+    }
+    .avail-dd-check {
+      width: 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+      flex-shrink: 0;
+    }
+    .avail-dd-logo {
+      width: 22px;
+      height: 22px;
       flex-shrink: 0;
       display: block;
     }
-    .avail-logo-btn--evolve { color: #1d392c; }
-    .avail-logo-btn--airbnb { color: #ff385c; }
-    .avail-logo-btn--vrbo { color: #1a237e; }
-    .avail-logo-btn--booking { color: #003580; }
 
   </style>
 </head>
@@ -2107,26 +2148,40 @@
 
   <div class="availability-wrap">
     <div class="availability-card">
-      <div class="avail-status avail-booking-row" id="avail-status" style="margin:0;width:100%;">
-        <span class="avail-booking-label" id="avail-booking-label">Choose a booking platform:</span>
-        <div class="avail-logo-group" role="group" aria-labelledby="avail-booking-label">
-          <a class="avail-logo-btn avail-logo-btn--evolve" href="https://evolve.com/vacation-rentals/456643" target="_blank" rel="noopener noreferrer" aria-label="Book on Evolve">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1d392c"/><text x="12" y="16" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="13" font-weight="700">E</text></svg>
-            <span>Evolve</span>
-          </a>
-          <a class="avail-logo-btn avail-logo-btn--airbnb" href="https://airbnb.com/rooms/53718560" target="_blank" rel="noopener noreferrer" aria-label="Book on Airbnb">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#ff385c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-2.2 0-4.2 3.5-5.7 7.1-1.3 3.1-2.2 5.4-1.5 7.4.6 1.7 2.2 2.5 3.9 2.5 1.8 0 2.7-.9 3.3-1.8.6.9 1.5 1.8 3.3 1.8 1.7 0 3.3-.8 3.9-2.5.7-2-.2-4.3-1.5-7.4-1.5-3.6-3.5-7.1-5.7-7.1z"/><circle cx="12" cy="13.5" r="2.2"/></svg>
-            <span>Airbnb</span>
-          </a>
-          <a class="avail-logo-btn avail-logo-btn--vrbo" href="https://vrbo.com/9636354ha" target="_blank" rel="noopener noreferrer" aria-label="Book on Vrbo">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1a237e"/><path d="M7.5 7.5l4.5 9.5 4.5-9.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Vrbo</span>
-          </a>
-          <a class="avail-logo-btn avail-logo-btn--booking" href="https://booking.com/hotel/us/large-family-home-with-patios-grill-and-fire-pit.en.html" target="_blank" rel="noopener noreferrer" aria-label="Book on Booking.com">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#003580"/><text x="11.5" y="16.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="800">B</text><circle cx="16.8" cy="15.8" r="1.6" fill="#009fe3"/></svg>
-            <span>Booking.com</span>
-          </a>
+      <div class="avail-status" id="avail-status" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin:0;width:100%;">
+        <div class="avail-dd" id="avail-dd">
+          <button type="button" class="avail-dd-btn" id="avail-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="avail-dd-menu">
+            <span class="avail-dd-current" id="avail-dd-current">Choose a booking platform…</span>
+            <svg class="avail-dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l4-4 4 4"/><path d="M8 15l4 4 4-4"/></svg>
+          </button>
+          <div class="avail-dd-menu" id="avail-dd-menu" role="listbox" aria-label="Choose where to book">
+            <button type="button" class="avail-dd-option selected" role="option" aria-selected="true" data-value="" data-label="Choose a booking platform…">
+              <span class="avail-dd-check" aria-hidden="true">✓</span>
+              <span>Choose a booking platform…</span>
+            </button>
+            <button type="button" class="avail-dd-option" role="option" aria-selected="false" data-value="https://evolve.com/vacation-rentals/456643" data-label="Evolve">
+              <span class="avail-dd-check" aria-hidden="true"></span>
+              <svg class="avail-dd-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1d392c"/><text x="12" y="16.2" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="13" font-weight="700">E</text></svg>
+              <span>Evolve</span>
+            </button>
+            <button type="button" class="avail-dd-option" role="option" aria-selected="false" data-value="https://airbnb.com/rooms/53718560" data-label="Airbnb">
+              <span class="avail-dd-check" aria-hidden="true"></span>
+              <svg class="avail-dd-logo" viewBox="0 0 24 24" fill="none" stroke="#ff385c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-2.2 0-4.2 3.5-5.7 7.1-1.3 3.1-2.2 5.4-1.5 7.4.6 1.7 2.2 2.5 3.9 2.5 1.8 0 2.7-.9 3.3-1.8.6.9 1.5 1.8 3.3 1.8 1.7 0 3.3-.8 3.9-2.5.7-2-.2-4.3-1.5-7.4-1.5-3.6-3.5-7.1-5.7-7.1z"/><circle cx="12" cy="13.5" r="2.2"/></svg>
+              <span>Airbnb</span>
+            </button>
+            <button type="button" class="avail-dd-option" role="option" aria-selected="false" data-value="https://vrbo.com/9636354ha" data-label="Vrbo">
+              <span class="avail-dd-check" aria-hidden="true"></span>
+              <svg class="avail-dd-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1a237e"/><path d="M7.5 7.5l4.5 9.5 4.5-9.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Vrbo</span>
+            </button>
+            <button type="button" class="avail-dd-option" role="option" aria-selected="false" data-value="https://booking.com/hotel/us/large-family-home-with-patios-grill-and-fire-pit.en.html" data-label="Booking.com">
+              <span class="avail-dd-check" aria-hidden="true"></span>
+              <svg class="avail-dd-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#003580"/><text x="11.5" y="16.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="800">B</text><circle cx="16.8" cy="15.8" r="1.6" fill="#009fe3"/></svg>
+              <span>Booking.com</span>
+            </button>
+          </div>
         </div>
+        <a id="avail-launch-btn" target="_blank" rel="noopener noreferrer" class="avail-submit" style="display:none;text-decoration:none;align-items:center;justify-content:center;height:46px;padding:0 26px;font-size:12.5px;margin:0 auto;">Open →</a>
       </div>
     </div>
   </div>
@@ -6551,6 +6606,73 @@
 
   fetchWeather();
   setInterval(fetchWeather, 15 * 60 * 1000);
+})();
+</script>
+
+
+<script id="avail-dd-script">
+(function initBookingLogoDropdown() {
+  var dd = document.getElementById("avail-dd");
+  var btn = document.getElementById("avail-dd-btn");
+  var current = document.getElementById("avail-dd-current");
+  var menu = document.getElementById("avail-dd-menu");
+  var launchBtn = document.getElementById("avail-launch-btn");
+  if (!dd || !btn || !current || !menu) return;
+
+  var options = Array.from(menu.querySelectorAll(".avail-dd-option"));
+
+  function setOpen(open) {
+    dd.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  }
+
+  btn.addEventListener("click", function(e) {
+    e.stopPropagation();
+    setOpen(!dd.classList.contains("open"));
+  });
+
+  options.forEach(function(opt) {
+    opt.addEventListener("click", function(e) {
+      e.stopPropagation();
+      var href = opt.getAttribute("data-value") || "";
+      var label = opt.getAttribute("data-label") || "";
+      var logo = opt.querySelector("svg");
+
+      options.forEach(function(o) {
+        var isSel = o === opt;
+        o.classList.toggle("selected", isSel);
+        o.setAttribute("aria-selected", String(isSel));
+        var chk = o.querySelector(".avail-dd-check");
+        if (chk) chk.textContent = isSel ? "✓" : "";
+      });
+
+      current.innerHTML = "";
+      if (logo) {
+        current.appendChild(logo.cloneNode(true));
+      }
+      var span = document.createElement("span");
+      span.textContent = label;
+      current.appendChild(span);
+
+      if (launchBtn) {
+        if (!href) {
+          launchBtn.style.display = "none";
+        } else {
+          launchBtn.href = href;
+          launchBtn.textContent = "OPEN " + label.toUpperCase() + " →";
+          launchBtn.style.display = "inline-flex";
+        }
+      }
+      setOpen(false);
+    });
+  });
+
+  document.addEventListener("click", function(e) {
+    if (!dd.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") setOpen(false);
+  });
 })();
 </script>
 
