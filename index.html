@@ -444,7 +444,8 @@
     .room-photo {
       width: 100%;
       aspect-ratio: 16 / 10;
-      object-fit: cover;
+      object-fit: contain;
+      background: var(--surface);
       border-radius: 8px;
       margin-bottom: 8px;
       display: block;
@@ -2418,11 +2419,11 @@
           <div class="room-label" data-room-key="queen2" style="font-weight:600;color:var(--ink);">Bedroom 3 - Queen Bed</div>
         </div>
         <div class="fact" style="text-align:center;">
-          <img class="room-photo" src="queen_loft_area.jpg" alt="Loft - Queen Bed" onerror="this.remove();" />
+          <img class="room-photo" src="queen_loft_area.jpg" alt="Loft - Queen Bed" style="object-fit:contain;background:var(--surface);" onerror="this.remove();" />
           <div class="room-label" data-room-key="loftQueen" style="font-weight:600;color:var(--ink);">Loft - Queen Bed</div>
         </div>
         <div class="fact" style="text-align:center;">
-          <img class="room-photo" src="2twin_bed.jpg" alt="Loft - Two Twin Beds" onerror="this.remove();" />
+          <img class="room-photo" src="2twin_bed.jpg" alt="Loft - Two Twin Beds" style="object-fit:contain;background:var(--surface);" onerror="this.remove();" />
           <div class="room-label" data-room-key="loftTwins" style="font-weight:600;color:var(--ink);">Loft - Two Twin Beds</div>
         </div>
       </div>
