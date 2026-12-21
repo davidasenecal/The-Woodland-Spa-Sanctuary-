@@ -6438,7 +6438,24 @@
         const visible = PHOTOS.filter((p) => activeFilter === "all" || p.cat === activeFilter).length;
         if (countEl) {
           countEl.textContent = activeFilter === "all"
-            ? "52 photos · 25 property placeholders + 6 patio + 10 house + 11 flowers<button type="button" class="ws-lb-thumb${i === currentIdx ? " active" : ""}" data-idx="${i}" aria-label="View ${displayTitle}">
+            ? "52 photos · 25 property placeholders + 6 patio + 10 house + 11 flowers"
+            : `${visible} photos in this category`;
+        }
+
+        grid.querySelectorAll(".gallery-tile").forEach((tile) => {
+          tile.addEventListener("click", () => {
+            openLightbox(Number(tile.dataset.idx));
+          });
+        });
+      }
+
+      function renderStrip() {
+        const list = getActiveList();
+        lbStrip.innerHTML = list.map(({ p, i }, seqIdx) => {
+          const seqNum = seqIdx + 1;
+          const displayTitle = p.cat === "flowers" ? `Flower #${seqNum}` : p.title;
+          return `
+            <button type="button" class="ws-lb-thumb${i === currentIdx ? " active" : ""}" data-idx="${i}" aria-label="View ${displayTitle}">
               <img src="${getPhotoSrc(p, i)}" alt="${displayTitle}" loading="lazy" onerror="this.style.opacity='0.25';" />
             </button>
           `;
