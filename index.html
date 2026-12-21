@@ -2976,7 +2976,7 @@
     <section class="card" id="gallery-card">
       <div class="gallery-toolbar">
         <div class="gallery-filters" role="tablist" aria-label="Filter property photos">
-          <button type="button" class="gallery-filter-btn active" data-gfilter="all">All (52)</button>
+          <button type="button" class="gallery-filter-btn active" data-gfilter="all">All (26)</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="exterior">House &amp; Grounds</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="spa">Swim Spa &amp; Pond</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="rooms">Rooms &amp; Loft</button>
@@ -6288,7 +6288,7 @@
 
   <div class="ws-lightbox" id="ws-lightbox" role="dialog" aria-modal="true" aria-label="Property photo viewer">
     <div class="ws-lb-top">
-      <span class="ws-lb-counter" id="ws-lb-counter">1 / 25</span>
+      <span class="ws-lb-counter" id="ws-lb-counter">1 / 26</span>
       <div class="ws-lb-actions">
         <button type="button" class="ws-lb-btn" id="ws-lb-zoom" aria-pressed="false">Zoom</button>
         <button type="button" class="ws-lb-btn" id="ws-lb-play" aria-pressed="false">Slideshow</button>
@@ -6309,37 +6309,12 @@
   <script>
     (function initPropertyGallery5x5() {
       const PHOTOS = [
-        { src: "", fallback: "", cat: "exterior", title: "Twilight Facade", caption: "House & wooded approach at dusk", placeholderOnly: true },
-        { src: "", fallback: "", cat: "exterior", title: "Daylight Exterior", caption: "Surrounded by Delaware trees", placeholderOnly: true },
-        { src: "", fallback: "", cat: "exterior", title: "Wooded Patio", caption: "Outdoor dining & canopy", placeholderOnly: true },
-        { src: "", fallback: "", cat: "exterior", title: "Fire Pit Area", caption: "Evening seating in the yard", placeholderOnly: true },
-        { src: "", fallback: "", cat: "exterior", title: "Driveway & Arrival", caption: "Private parking & entry", placeholderOnly: true },
-        { src: "", fallback: "", cat: "spa", title: "Koi Pond", caption: "Stone-edged aquatic garden", placeholderOnly: true },
-        { src: "", fallback: "", cat: "spa", title: "Pond Spillway", caption: "Gentle flowing water", placeholderOnly: true },
-        { src: "", fallback: "", cat: "spa", title: "Pond Overlook", caption: "Quiet bench & reflections", placeholderOnly: true },
-        { src: "", fallback: "", cat: "spa", title: "Indoor Swim Spa", caption: "Cedar-lined hydrotherapy room", placeholderOnly: true },
-        { src: "", fallback: "", cat: "spa", title: "Spa After Dark", caption: "Warm interior lighting", placeholderOnly: true },
-        { src: "", fallback: "", cat: "rooms", title: "Bedroom 1 · King", caption: "Primary suite", placeholderOnly: true },
-        { src: "", fallback: "", cat: "rooms", title: "Bedroom 2 · Queen", caption: "Garden-view bedroom", placeholderOnly: true },
-        { src: "", fallback: "", cat: "rooms", title: "Bedroom 3 · Queen", caption: "Woodland bedroom", placeholderOnly: true },
-        { src: "", fallback: "", cat: "rooms", title: "Loft · Queen", caption: "Upper sleeping area", placeholderOnly: true },
-        { src: "", fallback: "", cat: "rooms", title: "Loft · Two Twins", caption: "Additional guest beds", placeholderOnly: true },
-        { src: "", fallback: "", cat: "exterior", title: "Evening Porch", caption: "Soft dusk glow", placeholderOnly: true },
-        { src: "", fallback: "", cat: "exterior", title: "Backyard Woods", caption: "Private tree line", placeholderOnly: true },
-        { src: "", fallback: "", cat: "exterior", title: "Grill & Deck", caption: "Outdoor cookout setup", placeholderOnly: true },
-        { src: "", fallback: "", cat: "exterior", title: "Garden Path", caption: "Walkway between house & pond", placeholderOnly: true },
-        { src: "", fallback: "", cat: "spa", title: "Spa Pavilion", caption: "Detached garage wellness space", placeholderOnly: true },
-        { src: "", fallback: "", cat: "rooms", title: "Living Area", caption: "Fireplace & seating", placeholderOnly: true },
-        { src: "", fallback: "", cat: "rooms", title: "Full Kitchen", caption: "Dining & prep space", placeholderOnly: true },
-        { src: "", fallback: "", cat: "rooms", title: "Media Lounge", caption: "Smart TV & games", placeholderOnly: true },
-        { src: "", fallback: "", cat: "rooms", title: "Soaking Bath", caption: "Jetted tub & vanity", placeholderOnly: true },
-        { src: "", fallback: "", cat: "exterior", title: "Night Exterior", caption: "Illuminated estate at night", placeholderOnly: true },
         { src: "patio_001.jpg", fallback: "", cat: "exterior", title: "Patio Fire Pit", caption: "Wooded stone patio fire pit & lounge chairs", placeholderOnly: false },
         { src: "patio_002.jpg", fallback: "", cat: "exterior", title: "Garden Walkway", caption: "Shaded stone path along the backyard garden", placeholderOnly: false },
         { src: "patio_003.jpg", fallback: "", cat: "exterior", title: "Patio Dining", caption: "Outdoor dining table & red umbrella beside the house", placeholderOnly: false },
         { src: "patio_004.jpg", fallback: "", cat: "exterior", title: "Backyard Patio", caption: "Wide patio view with lounge seating & wooded backdrop", placeholderOnly: false },
         { src: "patio_005.jpg", fallback: "", cat: "exterior", title: "Umbrella Table", caption: "Outdoor dining set & garden view under the red umbrella", placeholderOnly: false },
-        { src: "patio_006.jpg", fallback: "", cat: "exterior", title: "Patio #6", caption: "Wooded patio view (006)", placeholderOnly: false },
+
         { src: "house_001.jpg", fallback: "", cat: "exterior", title: "House #1", caption: "Exterior & driveway approach (001)", placeholderOnly: false },
         { src: "house_002.jpg", fallback: "", cat: "rooms", title: "House #2", caption: "Entryway & interior view (002)", placeholderOnly: false },
         { src: "house_003.jpg", fallback: "", cat: "rooms", title: "House #3", caption: "Bedroom suite (003)", placeholderOnly: false },
@@ -6389,7 +6364,6 @@
       }
 
       function getPhotoSrc(p, idx) {
-        if (p && p.placeholderOnly) return makePlaceholderUrl(p, idx);
         return p.src;
       }
 
@@ -6438,7 +6412,7 @@
         const visible = PHOTOS.filter((p) => activeFilter === "all" || p.cat === activeFilter).length;
         if (countEl) {
           countEl.textContent = activeFilter === "all"
-            ? "52 photos · 25 property placeholders + 6 patio + 10 house + 11 flowers"
+            ? `26 actual photos`
             : `${visible} photos in this category`;
         }
 
