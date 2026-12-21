@@ -274,10 +274,10 @@
       z-index: 40;
     }
     .availability-card {
-      background: #ffffff;
-      border: 1px solid rgba(23, 37, 29, 0.08);
+      background: #8f8cb0;
+      border: 1px solid #777499;
       border-radius: 14px;
-      box-shadow: 0 14px 34px rgba(23, 37, 29, 0.12);
+      box-shadow: 0 14px 34px rgba(23, 37, 29, 0.16);
       padding: 16px 18px;
     }
     .availability-form {
@@ -685,11 +685,10 @@
       transform: translateX(-50%);
     }
     .below-hero-book-wrap {
-      max-width: 1080px;
-      margin: 14px auto 0;
-      padding: 0 20px;
-      display: flex;
-      justify-content: center;
+      margin: 34px auto 4px !important;
+      padding: 0 20px !important;
+      position: relative;
+      z-index: 10;
     }
     .below-hero-book-btn {
       display: inline-flex;
@@ -1409,7 +1408,7 @@
   
     /* Center availability booking controls & tuck/blend the Book Now button behind the card */
     .below-hero-book-wrap {
-      margin: 10px auto -34px !important;
+      margin: 26px auto -12px !important;
       padding: 0 20px !important;
       position: relative;
       z-index: 10;
@@ -2106,6 +2105,115 @@
       display: block;
     }
 
+  
+    /* Horizontal utility bar below the hero image: Weather | Language | Sky Time */
+    .hero-utility-bar-wrap {
+      max-width: 1080px;
+      margin: 12px auto 22px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 430;
+    }
+    .hero-utility-bar {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+    .hero-utility-bar .hero-weather-widget {
+      position: static;
+      width: auto;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 12px;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(23, 37, 29, 0.05);
+    }
+    .hero-utility-bar .hero-weather-temp {
+      color: var(--green);
+    }
+    .hero-utility-bar .hero-weather-cond {
+      color: var(--muted);
+    }
+    .hero-utility-bar .lang-switcher {
+      flex: 0 0 auto;
+    }
+    .hero-utility-bar .lang-switcher-btn {
+      height: 40px;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 10px !important;
+      background: #ffffff !important;
+      border: 1px solid var(--border) !important;
+      color: var(--ink) !important;
+      font-size: 12.5px;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(23, 37, 29, 0.05);
+    }
+    .hero-utility-bar .lang-menu {
+      top: calc(100% + 6px);
+      right: 0;
+      left: auto;
+      transform: none;
+    }
+    .hero-utility-bar .hero-sky-choices {
+      flex: 0 0 auto;
+      height: 40px;
+      padding: 3px;
+      gap: 3px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      box-shadow: 0 3px 10px rgba(23, 37, 29, 0.05);
+    }
+    .hero-utility-bar .hero-sky-choice-btn {
+      height: 100%;
+      padding: 0 10px;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 11.5px;
+    }
+    .hero-utility-bar .hero-sky-choice-btn:hover {
+      background: var(--surface);
+      color: var(--green);
+    }
+    .hero-utility-bar .hero-sky-choice-btn.active {
+      background: #8f8cb0;
+      color: #fff8cf;
+    }
+    @media (max-width: 640px) {
+      .hero-utility-bar {
+        gap: 6px;
+      }
+      .hero-utility-bar .hero-weather-widget {
+        padding: 0 8px;
+        font-size: 10.5px;
+        gap: 4px;
+      }
+      .hero-utility-bar .hero-weather-cond {
+        display: none;
+      }
+      .hero-utility-bar .lang-switcher-btn {
+        padding: 0 8px;
+        font-size: 11.5px;
+      }
+      .hero-utility-bar .hero-sky-choice-btn {
+        padding: 0 7px;
+        font-size: 10.5px;
+      }
+    }
+
   </style>
 </head>
 <body id="top">
@@ -2121,8 +2229,19 @@
       
     </div>
   
-      <div class="header-lang-dock">
-        <div class="lang-switcher" id="lang-switcher" aria-label="Language selector">
+      </header>
+
+  <section class="hero" id="hero-photo" aria-label="The Woodland Spa Sanctuary exterior">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Cabin &amp; Estate · Delaware, Ohio</p>
+      <h1>Where quiet luxury meets the woods…</h1>
+      <p class="hero-desc">A private Delaware, Ohio sanctuary featuring an indoor swim spa, koi pond, and wooded patio—just minutes from Columbus.</p>
+    </div>
+  </section>
+
+  <div class="hero-utility-bar-wrap" id="hero-utility-bar">
+    <div class="hero-utility-bar">
+      <div class="lang-switcher" id="lang-switcher" aria-label="Language selector">
           <button type="button" class="lang-switcher-btn" id="lang-switcher-btn" aria-expanded="false" aria-haspopup="listbox">
             <span class="lang-flag" id="lang-current-flag" aria-hidden="true">🇺🇸</span>
             <span id="lang-current-label">EN</span>
@@ -2146,11 +2265,6 @@
             <button type="button" class="lang-option" data-lang="vi" data-flag="🇻🇳" data-short="VI" role="option"><span class="lang-flag">🇻🇳</span><span>Tiếng Việt</span></button>
           </div>
         </div>
-      </div>
-    </header>
-
-  <section class="hero" id="hero-photo" aria-label="The Woodland Spa Sanctuary exterior">
-    <div class="hero-controls-stack">
       <div class="hero-weather-widget" id="hero-weather-widget" role="status" aria-live="polite" aria-label="Current weather in Delaware, Ohio">
         <span id="hero-weather-icon" aria-hidden="true">🌡️</span>
         <span>Delaware, OH</span>
@@ -2163,12 +2277,7 @@
         <button type="button" class="hero-sky-choice-btn" data-sky="night" aria-pressed="false">Night</button>
       </div>
     </div>
-    <div class="hero-content">
-      <p class="hero-eyebrow">Cabin &amp; Estate · Delaware, Ohio</p>
-      <h1>Where quiet luxury meets the woods…</h1>
-      <p class="hero-desc">A private Delaware, Ohio sanctuary featuring an indoor swim spa, koi pond, and wooded patio—just minutes from Columbus.</p>
-    </div>
-  </section>
+  </div>
 
   <div class="below-hero-book-wrap">
     <a class="below-hero-book-btn" href="https://evolve.com/vacation-rentals/456643" target="_blank" rel="noopener noreferrer">Book Now</a>
