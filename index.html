@@ -6272,53 +6272,53 @@
   <script>
     (function initPropertyGallery5x5() {
       const PHOTOS = [
-        { src: "gallery/01-hero-twilight.jpg", fallback: "hero.jpg", cat: "exterior", title: "Twilight Facade", caption: "House & wooded approach at dusk" },
-        { src: "gallery/02-house-day.jpg", fallback: "house_day.jpg", cat: "exterior", title: "Daylight Exterior", caption: "Surrounded by Delaware trees" },
-        { src: "gallery/03-patio.jpg", fallback: "patio.jpg", cat: "exterior", title: "Wooded Patio", caption: "Outdoor dining & canopy" },
-        { src: "gallery/04-patio-firepit.jpg", fallback: "patio.jpg", cat: "exterior", title: "Fire Pit Area", caption: "Evening seating in the yard" },
-        { src: "gallery/05-driveway.jpg", fallback: "house_day.jpg", cat: "exterior", title: "Driveway & Arrival", caption: "Private parking & entry" },
-        { src: "gallery/06-koi-pond.jpg", fallback: "koi.jpg", cat: "spa", title: "Koi Pond", caption: "Stone-edged aquatic garden" },
-        { src: "gallery/07-koi-spillway.jpg", fallback: "koi.jpg", cat: "spa", title: "Pond Spillway", caption: "Gentle flowing water" },
-        { src: "gallery/08-koi-overlook.jpg", fallback: "koi.jpg", cat: "spa", title: "Pond Overlook", caption: "Quiet bench & reflections" },
-        { src: "gallery/09-swim-spa.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Indoor Swim Spa", caption: "Cedar-lined hydrotherapy room" },
-        { src: "gallery/10-spa-evening.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Spa After Dark", caption: "Warm interior lighting" },
-        { src: "gallery/11-king-suite.jpg", fallback: "king_bed_01.jpg", cat: "rooms", title: "Bedroom 1 · King", caption: "Primary suite" },
-        { src: "gallery/12-queen-one.jpg", fallback: "queen_bed_01.jpg", cat: "rooms", title: "Bedroom 2 · Queen", caption: "Garden-view bedroom" },
-        { src: "gallery/13-queen-two.jpg", fallback: "queen_bed_02.jpg", cat: "rooms", title: "Bedroom 3 · Queen", caption: "Woodland bedroom" },
-        { src: "gallery/14-loft-queen.jpg", fallback: "queen_loft_area.jpg", cat: "rooms", title: "Loft · Queen", caption: "Upper sleeping area" },
-        { src: "gallery/15-loft-twins.jpg", fallback: "2twin_bed.jpg", cat: "rooms", title: "Loft · Two Twins", caption: "Additional guest beds" },
-        { src: "gallery/16-front-porch.jpg", fallback: "house_eve.jpg", cat: "exterior", title: "Evening Porch", caption: "Soft dusk glow" },
-        { src: "gallery/17-back-yard.jpg", fallback: "patio.jpg", cat: "exterior", title: "Backyard Woods", caption: "Private tree line" },
-        { src: "gallery/18-grill-deck.jpg", fallback: "patio.jpg", cat: "exterior", title: "Grill & Deck", caption: "Outdoor cookout setup" },
-        { src: "gallery/19-yard-path.jpg", fallback: "koi.jpg", cat: "exterior", title: "Garden Path", caption: "Walkway between house & pond" },
-        { src: "gallery/20-garage-spa.jpg", fallback: "swim_spa.jpg", cat: "spa", title: "Spa Pavilion", caption: "Detached garage wellness space" },
-        { src: "gallery/21-living-room.jpg", fallback: "king_bed_01.jpg", cat: "rooms", title: "Living Area", caption: "Fireplace & seating" },
-        { src: "gallery/22-kitchen.jpg", fallback: "queen_bed_01.jpg", cat: "rooms", title: "Full Kitchen", caption: "Dining & prep space" },
-        { src: "gallery/23-media-room.jpg", fallback: "queen_loft_area.jpg", cat: "rooms", title: "Media Lounge", caption: "Smart TV & games" },
-        { src: "gallery/24-primary-bath.jpg", fallback: "queen_bed_02.jpg", cat: "rooms", title: "Soaking Bath", caption: "Jetted tub & vanity" },
-        { src: "gallery/25-house-night.jpg", fallback: "house_night.jpg", cat: "exterior", title: "Night Exterior", caption: "Illuminated estate at night" },
-        { src: "Flower_001.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #1", caption: "Sanctuary garden bloom (001)" },
-        { src: "Flower_002.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #2", caption: "Sanctuary garden bloom (002)" },
-        { src: "Flower_003.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #3", caption: "Sanctuary garden bloom (003)" },
-        { src: "Flower_004.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #4", caption: "Sanctuary garden bloom (004)" },
-        { src: "Flower_005.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #5", caption: "Sanctuary garden bloom (005)" },
-        { src: "Flower_006.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #6", caption: "Sanctuary garden bloom (006)" },
-        { src: "Flower_007.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #7", caption: "Sanctuary garden bloom (007)" },
-        { src: "Flower_008.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #8", caption: "Sanctuary garden bloom (008)" },
-        { src: "Flower_009.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #9", caption: "Sanctuary garden bloom (009)" },
-        { src: "Flower_010.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #10", caption: "Sanctuary garden bloom (010)" },
-        { src: "Flower_011.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #11", caption: "Sanctuary garden bloom (011)" },
-        { src: "Flower_012.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #12", caption: "Sanctuary garden bloom (012)" },
-        { src: "Flower_013.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #13", caption: "Sanctuary garden bloom (013)" },
-        { src: "Flower_014.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #14", caption: "Sanctuary garden bloom (014)" },
-        { src: "Flower_015.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #15", caption: "Sanctuary garden bloom (015)" },
-        { src: "Flower_016.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #16", caption: "Sanctuary garden bloom (016)" },
-        { src: "Flower_017.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #17", caption: "Sanctuary garden bloom (017)" },
-        { src: "Flower_018.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #18", caption: "Sanctuary garden bloom (018)" },
-        { src: "Flower_019.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #19", caption: "Sanctuary garden bloom (019)" },
-        { src: "Flower_020.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #20", caption: "Sanctuary garden bloom (020)" },
-        { src: "Flower_021.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #21", caption: "Sanctuary garden bloom (021)" },
-        { src: "Flower_022.jpeg", fallback: "floral_01.jpg", cat: "flowers", title: "Flower #22", caption: "Sanctuary garden bloom (022)" }
+        { src: "", fallback: "", cat: "exterior", title: "Twilight Facade", caption: "House & wooded approach at dusk", placeholderOnly: true },
+        { src: "", fallback: "", cat: "exterior", title: "Daylight Exterior", caption: "Surrounded by Delaware trees", placeholderOnly: true },
+        { src: "", fallback: "", cat: "exterior", title: "Wooded Patio", caption: "Outdoor dining & canopy", placeholderOnly: true },
+        { src: "", fallback: "", cat: "exterior", title: "Fire Pit Area", caption: "Evening seating in the yard", placeholderOnly: true },
+        { src: "", fallback: "", cat: "exterior", title: "Driveway & Arrival", caption: "Private parking & entry", placeholderOnly: true },
+        { src: "", fallback: "", cat: "spa", title: "Koi Pond", caption: "Stone-edged aquatic garden", placeholderOnly: true },
+        { src: "", fallback: "", cat: "spa", title: "Pond Spillway", caption: "Gentle flowing water", placeholderOnly: true },
+        { src: "", fallback: "", cat: "spa", title: "Pond Overlook", caption: "Quiet bench & reflections", placeholderOnly: true },
+        { src: "", fallback: "", cat: "spa", title: "Indoor Swim Spa", caption: "Cedar-lined hydrotherapy room", placeholderOnly: true },
+        { src: "", fallback: "", cat: "spa", title: "Spa After Dark", caption: "Warm interior lighting", placeholderOnly: true },
+        { src: "", fallback: "", cat: "rooms", title: "Bedroom 1 · King", caption: "Primary suite", placeholderOnly: true },
+        { src: "", fallback: "", cat: "rooms", title: "Bedroom 2 · Queen", caption: "Garden-view bedroom", placeholderOnly: true },
+        { src: "", fallback: "", cat: "rooms", title: "Bedroom 3 · Queen", caption: "Woodland bedroom", placeholderOnly: true },
+        { src: "", fallback: "", cat: "rooms", title: "Loft · Queen", caption: "Upper sleeping area", placeholderOnly: true },
+        { src: "", fallback: "", cat: "rooms", title: "Loft · Two Twins", caption: "Additional guest beds", placeholderOnly: true },
+        { src: "", fallback: "", cat: "exterior", title: "Evening Porch", caption: "Soft dusk glow", placeholderOnly: true },
+        { src: "", fallback: "", cat: "exterior", title: "Backyard Woods", caption: "Private tree line", placeholderOnly: true },
+        { src: "", fallback: "", cat: "exterior", title: "Grill & Deck", caption: "Outdoor cookout setup", placeholderOnly: true },
+        { src: "", fallback: "", cat: "exterior", title: "Garden Path", caption: "Walkway between house & pond", placeholderOnly: true },
+        { src: "", fallback: "", cat: "spa", title: "Spa Pavilion", caption: "Detached garage wellness space", placeholderOnly: true },
+        { src: "", fallback: "", cat: "rooms", title: "Living Area", caption: "Fireplace & seating", placeholderOnly: true },
+        { src: "", fallback: "", cat: "rooms", title: "Full Kitchen", caption: "Dining & prep space", placeholderOnly: true },
+        { src: "", fallback: "", cat: "rooms", title: "Media Lounge", caption: "Smart TV & games", placeholderOnly: true },
+        { src: "", fallback: "", cat: "rooms", title: "Soaking Bath", caption: "Jetted tub & vanity", placeholderOnly: true },
+        { src: "", fallback: "", cat: "exterior", title: "Night Exterior", caption: "Illuminated estate at night", placeholderOnly: true },
+        { src: "Flower_001.jpeg", fallback: "", cat: "flowers", title: "Flower #1", caption: "Sanctuary garden bloom (001)", placeholderOnly: false },
+        { src: "Flower_002.jpeg", fallback: "", cat: "flowers", title: "Flower #2", caption: "Sanctuary garden bloom (002)", placeholderOnly: false },
+        { src: "Flower_003.jpeg", fallback: "", cat: "flowers", title: "Flower #3", caption: "Sanctuary garden bloom (003)", placeholderOnly: false },
+        { src: "Flower_004.jpeg", fallback: "", cat: "flowers", title: "Flower #4", caption: "Sanctuary garden bloom (004)", placeholderOnly: false },
+        { src: "Flower_005.jpeg", fallback: "", cat: "flowers", title: "Flower #5", caption: "Sanctuary garden bloom (005)", placeholderOnly: false },
+        { src: "Flower_006.jpeg", fallback: "", cat: "flowers", title: "Flower #6", caption: "Sanctuary garden bloom (006)", placeholderOnly: false },
+        { src: "Flower_007.jpeg", fallback: "", cat: "flowers", title: "Flower #7", caption: "Sanctuary garden bloom (007)", placeholderOnly: false },
+        { src: "Flower_008.jpeg", fallback: "", cat: "flowers", title: "Flower #8", caption: "Sanctuary garden bloom (008)", placeholderOnly: false },
+        { src: "Flower_009.jpeg", fallback: "", cat: "flowers", title: "Flower #9", caption: "Sanctuary garden bloom (009)", placeholderOnly: false },
+        { src: "Flower_010.jpeg", fallback: "", cat: "flowers", title: "Flower #10", caption: "Sanctuary garden bloom (010)", placeholderOnly: false },
+        { src: "Flower_011.jpeg", fallback: "", cat: "flowers", title: "Flower #11", caption: "Sanctuary garden bloom (011)", placeholderOnly: false },
+        { src: "Flower_012.jpeg", fallback: "", cat: "flowers", title: "Flower #12", caption: "Sanctuary garden bloom (012)", placeholderOnly: false },
+        { src: "Flower_013.jpeg", fallback: "", cat: "flowers", title: "Flower #13", caption: "Sanctuary garden bloom (013)", placeholderOnly: false },
+        { src: "Flower_014.jpeg", fallback: "", cat: "flowers", title: "Flower #14", caption: "Sanctuary garden bloom (014)", placeholderOnly: false },
+        { src: "Flower_015.jpeg", fallback: "", cat: "flowers", title: "Flower #15", caption: "Sanctuary garden bloom (015)", placeholderOnly: false },
+        { src: "Flower_016.jpeg", fallback: "", cat: "flowers", title: "Flower #16", caption: "Sanctuary garden bloom (016)", placeholderOnly: false },
+        { src: "Flower_017.jpeg", fallback: "", cat: "flowers", title: "Flower #17", caption: "Sanctuary garden bloom (017)", placeholderOnly: false },
+        { src: "Flower_018.jpeg", fallback: "", cat: "flowers", title: "Flower #18", caption: "Sanctuary garden bloom (018)", placeholderOnly: false },
+        { src: "Flower_019.jpeg", fallback: "", cat: "flowers", title: "Flower #19", caption: "Sanctuary garden bloom (019)", placeholderOnly: false },
+        { src: "Flower_020.jpeg", fallback: "", cat: "flowers", title: "Flower #20", caption: "Sanctuary garden bloom (020)", placeholderOnly: false },
+        { src: "Flower_021.jpeg", fallback: "", cat: "flowers", title: "Flower #21", caption: "Sanctuary garden bloom (021)", placeholderOnly: false },
+        { src: "Flower_022.jpeg", fallback: "", cat: "flowers", title: "Flower #22", caption: "Sanctuary garden bloom (022)", placeholderOnly: false }
       ];
 
       const PALETTES = {
@@ -6328,7 +6328,7 @@
         flowers:  ["#5a4c6e", "#9d7bb0", "#fff8cf"]
       };
 
-      const USE_PLACEHOLDERS = false;
+      const USE_PLACEHOLDERS = true;
 
       function makePlaceholderUrl(p, idx) {
         const [bg, accent, fg] = PALETTES[p.cat] || ["#294a39", "#7c8d77", "#f8f7f2"];
@@ -6347,7 +6347,8 @@
       }
 
       function getPhotoSrc(p, idx) {
-        return USE_PLACEHOLDERS ? makePlaceholderUrl(p, idx) : p.src;
+        if (p && p.placeholderOnly) return makePlaceholderUrl(p, idx);
+        return p.src;
       }
 
       const grid = document.getElementById("ws-gallery-grid");
@@ -6377,7 +6378,7 @@
           const match = activeFilter === "all" || p.cat === activeFilter;
           return `
             <button type="button" class="gallery-tile" data-idx="${i}" ${match ? "" : "hidden"} aria-label="${p.title}: ${p.caption}">
-              <img src="${getPhotoSrc(p, i)}" alt="${p.title} — ${p.caption}" loading="lazy" decoding="async" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${p.fallback}';" />
+              <img src="${getPhotoSrc(p, i)}" alt="${p.title} — ${p.caption}" loading="lazy" decoding="async" onerror="this.style.opacity='0.25';" />
               <span class="gallery-tile-caption">
                 <span>${p.title}</span>
                 <span class="gallery-tile-num">${String(i + 1).padStart(2, "0")}</span>
@@ -6404,7 +6405,7 @@
         if (!lbStrip) return;
         lbStrip.innerHTML = PHOTOS.map((p, i) => `
           <button type="button" class="ws-lb-thumb${i === currentIdx ? " active" : ""}" data-idx="${i}" aria-label="View ${p.title}">
-            <img src="${getPhotoSrc(p, i)}" alt="${p.title}" loading="lazy" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${p.fallback}';" />
+            <img src="${getPhotoSrc(p, i)}" alt="${p.title}" loading="lazy" onerror="this.style.opacity='0.25';" />
           </button>
         `).join("");
         lbStrip.querySelectorAll(".ws-lb-thumb").forEach((btn) => {
@@ -6435,9 +6436,7 @@
         lbImg.dataset.fb = "";
         lbImg.src = getPhotoSrc(p, currentIdx);
         lbImg.onerror = function() {
-          if (lbImg.dataset.fb) return;
-          lbImg.dataset.fb = "1";
-          lbImg.src = p.fallback;
+          lbImg.style.opacity = "0.35";
         };
         lbImg.alt = `${p.title} — ${p.caption}`;
         lbCounter.textContent = `${currentIdx + 1} / ${PHOTOS.length}`;
