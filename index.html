@@ -2975,13 +2975,13 @@
     <section class="card" id="gallery-card">
       <div class="gallery-toolbar">
         <div class="gallery-filters" role="tablist" aria-label="Filter property photos">
-          <button type="button" class="gallery-filter-btn active" data-gfilter="all">All (36)</button>
+          <button type="button" class="gallery-filter-btn active" data-gfilter="all">All (52)</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="exterior">House &amp; Grounds</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="spa">Swim Spa &amp; Pond</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="rooms">Rooms &amp; Loft</button>
           <button type="button" class="gallery-filter-btn" data-gfilter="flowers">Flowers (11)</button>
         </div>
-        <span class="gallery-count" id="gallery-count">36 photos · 25 property placeholders + 11 flowers</span>
+        <span class="gallery-count" id="gallery-count">52 photos · 25 property placeholders + 6 patio + 10 house + 11 flowers</span>
       </div>
       <div class="gallery-grid-5x5" id="ws-gallery-grid"></div>
     </section>
@@ -6333,6 +6333,22 @@
         { src: "", fallback: "", cat: "rooms", title: "Media Lounge", caption: "Smart TV & games", placeholderOnly: true },
         { src: "", fallback: "", cat: "rooms", title: "Soaking Bath", caption: "Jetted tub & vanity", placeholderOnly: true },
         { src: "", fallback: "", cat: "exterior", title: "Night Exterior", caption: "Illuminated estate at night", placeholderOnly: true },
+        { src: "patio_001.jpg", fallback: "", cat: "exterior", title: "Patio Fire Pit", caption: "Wooded stone patio fire pit & lounge chairs", placeholderOnly: false },
+        { src: "patio_002.jpg", fallback: "", cat: "exterior", title: "Garden Walkway", caption: "Shaded stone path along the backyard garden", placeholderOnly: false },
+        { src: "patio_003.jpg", fallback: "", cat: "exterior", title: "Patio Dining", caption: "Outdoor dining table & red umbrella beside the house", placeholderOnly: false },
+        { src: "patio_004.jpg", fallback: "", cat: "exterior", title: "Backyard Patio", caption: "Wide patio view with lounge seating & wooded backdrop", placeholderOnly: false },
+        { src: "patio_005.jpg", fallback: "", cat: "exterior", title: "Umbrella Table", caption: "Outdoor dining set & garden view under the red umbrella", placeholderOnly: false },
+        { src: "patio_006.jpg", fallback: "", cat: "exterior", title: "Patio #6", caption: "Wooded patio view (006)", placeholderOnly: false },
+        { src: "house_001.jpg", fallback: "", cat: "exterior", title: "House #1", caption: "Exterior & driveway approach (001)", placeholderOnly: false },
+        { src: "house_002.jpg", fallback: "", cat: "rooms", title: "House #2", caption: "Entryway & interior view (002)", placeholderOnly: false },
+        { src: "house_003.jpg", fallback: "", cat: "rooms", title: "House #3", caption: "Bedroom suite (003)", placeholderOnly: false },
+        { src: "house_004.jpg", fallback: "", cat: "rooms", title: "House #4", caption: "Bath & vanity (004)", placeholderOnly: false },
+        { src: "house_005.jpg", fallback: "", cat: "rooms", title: "House #5", caption: "Double vanity & mirror (005)", placeholderOnly: false },
+        { src: "house_006.jpg", fallback: "", cat: "rooms", title: "House #6", caption: "Dining & living space (006)", placeholderOnly: false },
+        { src: "house_007.jpg", fallback: "", cat: "rooms", title: "House #7", caption: "Guest bedroom (007)", placeholderOnly: false },
+        { src: "house_008.jpg", fallback: "", cat: "rooms", title: "House #8", caption: "Soaking tub & bath (008)", placeholderOnly: false },
+        { src: "house_009.jpg", fallback: "", cat: "rooms", title: "House #9", caption: "Bedroom with window view (009)", placeholderOnly: false },
+        { src: "house_010.jpg", fallback: "", cat: "rooms", title: "House #10", caption: "Loft & bunk/twin area (010)", placeholderOnly: false },
         { src: "Flower_001.jpeg", fallback: "", cat: "flowers", title: "Flower #1", caption: "Sanctuary garden bloom (001)", placeholderOnly: false },
         { src: "Flower_003.jpeg", fallback: "", cat: "flowers", title: "Flower #3", caption: "Sanctuary garden bloom (003)", placeholderOnly: false },
         { src: "Flower_004.jpeg", fallback: "", cat: "flowers", title: "Flower #4", caption: "Sanctuary garden bloom (004)", placeholderOnly: false },
@@ -6421,24 +6437,7 @@
         const visible = PHOTOS.filter((p) => activeFilter === "all" || p.cat === activeFilter).length;
         if (countEl) {
           countEl.textContent = activeFilter === "all"
-            ? "36 photos · 25 property placeholders + 11 flowers"
-            : activeFilter === "flowers"
-              ? `${visible} flower photo${visible === 1 ? "" : "s"}`
-              : `${visible} property photo${visible === 1 ? "" : "s"}`;
-        }
-
-        grid.querySelectorAll(".gallery-tile").forEach((tile) => {
-          tile.addEventListener("click", () => openLightbox(Number(tile.dataset.idx)));
-        });
-      }
-
-      function renderStrip() {
-        if (!lbStrip) return;
-        const list = getActiveList();
-        lbStrip.innerHTML = list.map(({ p, i }, seqIdx) => {
-          const displayTitle = p.cat === "flowers" ? `Flower #${seqIdx + 1}` : p.title;
-          return `
-            <button type="button" class="ws-lb-thumb${i === currentIdx ? " active" : ""}" data-idx="${i}" aria-label="View ${displayTitle}">
+            ? "52 photos · 25 property placeholders + 6 patio + 10 house + 11 flowers<button type="button" class="ws-lb-thumb${i === currentIdx ? " active" : ""}" data-idx="${i}" aria-label="View ${displayTitle}">
               <img src="${getPhotoSrc(p, i)}" alt="${displayTitle}" loading="lazy" onerror="this.style.opacity='0.25';" />
             </button>
           `;
