@@ -1641,6 +1641,16 @@
     }
 
   
+    #kids-quad-board .kids-result-es {
+      margin: 12px 0 0;
+      padding: 10px 14px;
+      color: #fff8cf;
+      font-size: clamp(1rem, 3.5vw, 1.3rem);
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+    }
+
     /* Weather widget stacked above Time-of-day hero toggle */
     .hero-controls-stack {
       position: absolute;
@@ -5627,7 +5637,8 @@
           selectedIdx = null;
           board.innerHTML = `
             <div class="kids-congrats-screen" role="status" aria-label="${window.wsText("Good Job! Congratulations! All 4 Nature Quizzes completed.","¡Felicidades! Has respondido correctamente las cuatro preguntas.")}">
-              ${window.woodlandSpanish() ? `<div style="display:grid;place-content:center;text-align:center;padding:24px;color:#1f4535;font-size:clamp(1.2rem,4vw,2rem);font-weight:700;">¡Felicidades!<br>Has acertado las cuatro preguntas.</div>` : `<img src="quiz-congrats.jpg" alt="Good Job! Congratulations! All 4 Nature Quizzes Completed" />`}
+              <img src="quiz-congrats.jpg" alt="${window.wsText("Good Job! Congratulations! All 4 Nature Quizzes Completed","Ilustración de felicitaciones")}" />
+              ${window.woodlandSpanish() ? `<p class="kids-result-es">¡Felicidades! Has acertado las cuatro preguntas.</p>` : ""}
             </div>
           `;
           return;
@@ -5637,7 +5648,8 @@
           selectedIdx = null;
           board.innerHTML = `
             <div class="kids-congrats-screen" role="status" aria-label="${window.wsText("Try again! Tap New Round to play Nature Quiz again.","¡Inténtalo de nuevo! Toca Nueva ronda para volver a jugar.")}">
-              ${window.woodlandSpanish() ? `<div style="display:grid;place-content:center;text-align:center;padding:24px;color:#1f4535;font-size:clamp(1.2rem,4vw,2rem);font-weight:700;">¡Buen intento!<br>Toca Nueva ronda para volver a jugar.</div>` : `<img src="quiz-try-again.jpg" alt="Nature Quiz Try Again" />`}
+              <img src="quiz-try-again.jpg" alt="${window.wsText("Nature Quiz Try Again","Ilustración de ánimo para volver a jugar")}" />
+              ${window.woodlandSpanish() ? `<p class="kids-result-es">¡Buen intento! Toca Nueva ronda para volver a jugar.</p>` : ""}
             </div>
           `;
           return;
