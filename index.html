@@ -2235,6 +2235,22 @@
     }
 
   </style>
+<script id="woodland-language-state">
+(function () {
+  // Localized renderers use the persisted selection, including on reload.
+  window.woodlandLanguage = function () {
+    try {
+      const saved = localStorage.getItem("woodland_lang");
+      if (saved) return saved;
+    } catch (_) {}
+    const cookie = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+    return cookie ? decodeURIComponent(cookie[1]).split("/").pop() : "en";
+  };
+  window.woodlandSpanish = () => window.woodlandLanguage() === "es";
+  window.wsText = (en, es) => window.woodlandSpanish() ? es : en;
+  if (window.woodlandSpanish()) document.documentElement.lang = "es";
+})();
+</script>
 </head>
 <body id="top">
   <div id="google_translate_element" aria-hidden="true"></div>
@@ -2485,7 +2501,8 @@
         title: "Christkindlmarkt",
         location: "Dublin, OH (~16 mi)",
         url: "https://visitdublinohio.com/",
-        desc: "Seasonal outdoor holiday market with crafts, food & live music."
+        desc: "Seasonal outdoor holiday market with crafts, food & live music.",
+        descEs: "Mercado navideño al aire libre con artesanías, comida y música en vivo."
       },
       {
         month: 11,
@@ -2495,7 +2512,8 @@
         title: "Downtown Delaware First Friday / Holiday Walk",
         location: "Downtown Delaware (~5 mi)",
         url: "https://www.mainstreetdelaware.com/",
-        desc: "Local shops, art, dining & seasonal lights."
+        desc: "Local shops, art, dining & seasonal lights.",
+        descEs: "Tiendas locales, arte, gastronomía y luces de temporada."
       },
       {
         month: 11,
@@ -2505,7 +2523,8 @@
         title: "Wildlights at Columbus Zoo",
         location: "Powell, OH (~10 mi)",
         url: "https://www.columbuszoo.org/",
-        desc: "Millions of holiday lights across the zoo."
+        desc: "Millions of holiday lights across the zoo.",
+        descEs: "Millones de luces navideñas por todo el zoológico."
       },
       {
         month: 0,
@@ -2515,7 +2534,8 @@
         title: "First Friday in Downtown Delaware",
         location: "Downtown Delaware (~5 mi)",
         url: "https://www.mainstreetdelaware.com/",
-        desc: "Monthly evening of local art, shops & live entertainment."
+        desc: "Monthly evening of local art, shops & live entertainment.",
+        descEs: "Noche mensual de arte local, tiendas y entretenimiento en vivo."
       },
       {
         month: 0,
@@ -2525,7 +2545,8 @@
         title: "Columbus Winter Events & Conservatory Exhibits",
         location: "Downtown Columbus (~30 mi)",
         url: "https://www.fpconservatory.org/",
-        desc: "Indoor botanical exhibits & weekend activities."
+        desc: "Indoor botanical exhibits & weekend activities.",
+        descEs: "Exposiciones botánicas bajo techo y actividades de fin de semana."
       },
       {
         month: 4,
@@ -2535,7 +2556,8 @@
         title: "The Memorial Tournament presented by Workday",
         location: "Muirfield Village, Dublin, OH (~15 mi)",
         url: "https://www.thememorialtournament.com/",
-        desc: "PGA Tour Signature Event ($20M purse). Practice May 31–Jun 2 (from $25; Salute to Service Jun 2; Honoree Ceremony 1:30 PM); rounds Jun 3–6. Shuttles from Columbus Zoo, 6th Tee & Ashbaugh lots."
+        desc: "PGA Tour Signature Event ($20M purse). Practice May 31–Jun 2 (from $25; Salute to Service Jun 2; Honoree Ceremony 1:30 PM); rounds Jun 3–6. Shuttles from Columbus Zoo, 6th Tee & Ashbaugh lots.",
+        descEs: "Evento destacado del PGA Tour (premios de $20 millones). Prácticas del 31 de mayo al 2 de junio (desde $25; Salute to Service el 2 de junio; ceremonia de homenaje a la 1:30 p. m.); rondas del 3 al 6 de junio. Transporte desde Columbus Zoo y los estacionamientos 6th Tee y Ashbaugh."
       },
       {
         month: 7,
@@ -2545,7 +2567,8 @@
         title: "Dublin Irish Festival",
         location: "Coffman Park, Dublin, OH (~16 mi)",
         url: "https://dublinirishfestival.org/",
-        desc: "Three-day Irish music, dance & cultural festival."
+        desc: "Three-day Irish music, dance & cultural festival.",
+        descEs: "Festival de tres días de música, danza y cultura irlandesas."
       },
       {
         month: 8,
@@ -2555,7 +2578,8 @@
         title: "Little Brown Jug (81st Harness Racing Showcase)",
         location: "Delaware County Fairgrounds, OH (~6 mi)",
         url: "https://www.littlebrownjug.com/",
-        desc: "81st running at Delaware County Fairgrounds ($1,000,000 purse); major draw for guests staying near Delaware."
+        desc: "81st running at Delaware County Fairgrounds ($1,000,000 purse); major draw for guests staying near Delaware.",
+        descEs: "81.ª edición en Delaware County Fairgrounds (premios de $1,000,000); gran atractivo para huéspedes que se alojan cerca de Delaware."
       },
       {
         month: 2,
@@ -2565,7 +2589,8 @@
         title: "Arnold Sports Festival",
         location: "Columbus Convention Ctr & Expo (~25–30 min)",
         url: "https://www.arnoldsports.com/",
-        desc: "Multi-sport festival drawing 10,000+ athletes from 80+ countries."
+        desc: "Multi-sport festival drawing 10,000+ athletes from 80+ countries.",
+        descEs: "Festival multideportivo con más de 10,000 atletas de más de 80 países."
       },
       {
         month: 3,
@@ -2575,7 +2600,8 @@
         title: "NCAA Women's Final Four",
         location: "Nationwide Arena, Columbus (~30 min)",
         url: "https://ncaa.com/",
-        desc: "National semifinals and championship game."
+        desc: "National semifinals and championship game.",
+        descEs: "Semifinales nacionales y partido de campeonato."
       },
       {
         month: 4,
@@ -2585,7 +2611,8 @@
         title: "Sonic Temple Art & Music Festival",
         location: "Columbus, OH",
         url: "https://sonictemplefestival.com/",
-        desc: "Four-day rock and metal festival."
+        desc: "Four-day rock and metal festival.",
+        descEs: "Festival de rock y metal de cuatro días."
       },
       {
         month: 4,
@@ -2595,7 +2622,8 @@
         title: "Delaware Arts Festival",
         location: "Downtown Delaware, OH (~5 mi)",
         url: "https://www.delawareartsfestival.org/",
-        desc: "Two-day juried fine arts and crafts street festival along Sandusky & Winter Sts."
+        desc: "Two-day juried fine arts and crafts street festival along Sandusky & Winter Sts.",
+        descEs: "Festival callejero de dos días de bellas artes y artesanía con jurado en Sandusky St y Winter St."
       },
       {
         month: 5,
@@ -2605,7 +2633,8 @@
         title: "Columbus Arts Festival",
         location: "Downtown Columbus Riverfront",
         url: "https://www.columbusartsfestival.org/",
-        desc: "Juried fine arts festival featuring hundreds of national artists."
+        desc: "Juried fine arts festival featuring hundreds of national artists.",
+        descEs: "Festival de bellas artes con jurado y cientos de artistas nacionales."
       },
       {
         month: 5,
@@ -2615,7 +2644,8 @@
         title: "Origins Game Fair",
         location: "Columbus, OH",
         url: "https://originsgamefair.com/",
-        desc: "Tabletop, board game, and RPG convention."
+        desc: "Tabletop, board game, and RPG convention.",
+        descEs: "Convención de juegos de mesa y de rol."
       },
       {
         month: 6,
@@ -2625,7 +2655,8 @@
         title: "Ohio State Fair",
         location: "Ohio Expo Center, Columbus",
         url: "https://www.ohiostatefair.com/",
-        desc: "12-day fair with concerts, livestock competitions, and midway."
+        desc: "12-day fair with concerts, livestock competitions, and midway.",
+        descEs: "Feria de 12 días con conciertos, concursos de ganado y atracciones."
       },
       {
         month: 7,
@@ -2635,7 +2666,8 @@
         title: "Pelotonia",
         location: "Columbus & Central Ohio",
         url: "https://www.pelotonia.org/",
-        desc: "Cycling fundraiser for cancer research."
+        desc: "Cycling fundraiser for cancer research.",
+        descEs: "Evento ciclista benéfico para la investigación del cáncer."
       },
       {
         month: 8,
@@ -2645,7 +2677,8 @@
         title: "All American Quarter Horse Congress",
         location: "Ohio Expo Center, Columbus",
         url: "https://www.quartercongress.com/",
-        desc: "Single-breed horse show attracting 500,000+ visitors."
+        desc: "Single-breed horse show attracting 500,000+ visitors.",
+        descEs: "Exposición ecuestre de una sola raza que atrae a más de 500,000 visitantes."
       }
     ];
 
@@ -2655,6 +2688,14 @@
     ];
     const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
+    const MES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    const CORTO_ES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+    const monthLabel = (m) => window.woodlandSpanish() ? MES_ES[m] : MONTH_NAMES[m];
+    const monthShort = (m) => window.woodlandSpanish() ? CORTO_ES[m] : MONTH_SHORT[m];
+    const eventLocation = (e) => window.woodlandSpanish() ? e.location.replace(/\bmi\b/g,"millas").replace("Downtown Delaware","Centro de Delaware").replace("Downtown Columbus","Centro de Columbus") : e.location;
+    const eventDesc = (e) => window.woodlandSpanish() ? e.descEs : e.desc;
+    const eventDay = (e) => window.woodlandSpanish() ? e.day.replace(/\bEarly\b/i,"Principios de").replace(/\bMid\b/i,"Mediados de").replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,m=>CORTO_ES[MONTH_SHORT.indexOf(m)]) : e.day;
+    const norm = (str) => str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     let calMonth = 11; // Default to Dec 2026
     let calYear = 2026;
     let calShowAll = true;
@@ -2669,8 +2710,8 @@
       const query = (calSearch?.value || "").trim().toLowerCase();
       const items = LOCAL_EVENTS.filter((e) => {
         const monthMatch = calShowAll || query || (e.month === calMonth && e.year === calYear);
-        const hay = `${e.title} ${e.location} ${e.desc} ${MONTH_NAMES[e.month]} ${e.day} ${e.year}`.toLowerCase();
-        const searchMatch = !query || hay.includes(query);
+        const hay = norm(`${e.title} ${e.location} ${e.desc} ${e.descEs} ${MONTH_NAMES[e.month]} ${MES_ES[e.month]} ${e.day} ${e.year}`);
+        const searchMatch = !query || hay.includes(norm(query));
         return monthMatch && searchMatch;
       });
 
@@ -2688,12 +2729,12 @@
       calList.innerHTML = items.map((ev) => `
         <div class="cal-event">
           <div class="cal-date-badge">
-            <span class="cal-month">${MONTH_SHORT[ev.month]}</span>
-            <span class="cal-day">${ev.day}</span>
+            <span class="cal-month">${monthShort(ev.month)}</span>
+            <span class="cal-day">${eventDay(ev)}</span>
           </div>
           <div class="cal-info">
             <a class="cal-name" translate="no" href="${ev.url}" target="_blank" rel="noopener noreferrer">${ev.title}</a>
-            <span class="cal-meta">${ev.location} · ${ev.desc}</span>
+            <span class="cal-meta">${eventLocation(ev)} · ${eventDesc(ev)}</span>
           </div>
         </div>
       `).join("");
@@ -2732,7 +2773,7 @@
         card.style.display = reviewsExpanded || idx < INITIAL_REVIEWS ? "" : "none";
       });
       if (toggleReviewsBtn) {
-        toggleReviewsBtn.textContent = reviewsExpanded ? "Show Fewer Reviews" : `Show All ${reviewCards.length} Reviews`;
+        toggleReviewsBtn.textContent = reviewsExpanded ? window.wsText("Show Fewer Reviews","Mostrar menos reseñas") : window.wsText(`Show All ${reviewCards.length} Reviews`,`Ver las ${reviewCards.length} reseñas`);
         toggleReviewsBtn.setAttribute("aria-expanded", String(reviewsExpanded));
       }
     }
@@ -2755,7 +2796,7 @@
 
     if (spaPickMonthEl) {
       spaPickMonthEl.innerHTML = MONTH_NAMES.map(
-        (name, idx) => `<option value="${idx}">${name}</option>`
+        (name, idx) => `<option value="${idx}">${monthLabel(idx)}</option>`
       ).join("");
     }
 
@@ -2772,7 +2813,7 @@
       }
       if (spaPickDayEl) {
         const daysInM = new Date(spaYear, spaMonth + 1, 0).getDate();
-        const opts = ['<option value="">Any day</option>'];
+        const opts = [`<option value="">${window.wsText("Any day","Cualquier día")}</option>`];
         for (let d = 1; d <= daysInM; d++) {
           opts.push(`<option value="${d}">${d}</option>`);
         }
@@ -2814,7 +2855,7 @@
     function renderSpaCalendar() {
       if (!spaGridEl || !spaListEl || !spaLabelEl) return;
       const q = (spaSearchEl?.value || "").trim().toLowerCase();
-      const dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const dow = window.woodlandSpanish() ? ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
       const firstDay = new Date(spaYear, spaMonth, 1).getDay();
       const daysInMonth = new Date(spaYear, spaMonth + 1, 0).getDate();
 
@@ -2840,9 +2881,9 @@
         const isToday = isCurrentRealMonth && d === todayDay;
         const sel = spaSelectedDay === d && !spaShowAll && !q;
         const linksHtml = evs.map((ev) =>
-          `<a class="cal-day-link" translate="no" href="${ev.url}" target="_blank" rel="noopener noreferrer" title="${ev.title} — ${ev.location}">${ev.title}</a>`
+          `<a class="cal-day-link" translate="no" href="${ev.url}" target="_blank" rel="noopener noreferrer" title="${ev.title} — ${eventLocation(ev)}">${ev.title}</a>`
         ).join("");
-        gridHtml += `<div class="cal-day-cell${hasEv ? " has-event" : ""}${isToday ? " today" : ""}${sel ? " selected" : ""}" data-day="${d}" role="button" tabindex="0" aria-label="${MONTH_SHORT[spaMonth]} ${d}, ${spaYear}${hasEv ? `: ${evs.map(e => e.title).join(', ')}` : ''}"><span class="cal-day-num">${d}</span>${linksHtml}</div>`;
+        gridHtml += `<div class="cal-day-cell${hasEv ? " has-event" : ""}${isToday ? " today" : ""}${sel ? " selected" : ""}" data-day="${d}" role="button" tabindex="0" aria-label="${window.woodlandSpanish() ? `${d} de ${monthLabel(spaMonth)} de ${spaYear}` : `${MONTH_SHORT[spaMonth]} ${d}, ${spaYear}`}${hasEv ? `: ${evs.map(e => e.title).join(', ')}` : ''}"><span class="cal-day-num">${d}</span>${linksHtml}</div>`;
       }
       spaGridEl.innerHTML = gridHtml;
       syncDatePickerControls();
@@ -2867,8 +2908,8 @@
       });
 
       const items = LOCAL_EVENTS.filter((e) => {
-        const hay = `${e.title} ${e.location} ${e.desc} ${MONTH_NAMES[e.month]} ${e.day} ${e.year}`.toLowerCase();
-        const searchOk = !q || hay.includes(q);
+        const hay = norm(`${e.title} ${e.location} ${e.desc} ${e.descEs} ${MONTH_NAMES[e.month]} ${MES_ES[e.month]} ${e.day} ${e.year}`);
+        const searchOk = !q || hay.includes(norm(q));
         if (!searchOk) return false;
         if (q) return true;
         if (spaShowAll) return true;
@@ -2883,15 +2924,15 @@
         : "";
 
       spaLabelEl.textContent = q
-        ? `Matching Events (${items.length})`
+        ? window.wsText(`Matching Events (${items.length})`, `Eventos encontrados (${items.length})`)
         : spaSelectedDay !== null
-          ? `${spaSelectedDay} ${MONTH_NAMES[spaMonth]} ${spaYear}`
-          : `${MONTH_NAMES[spaMonth]} ${spaYear}`;
+          ? window.wsText(`${spaSelectedDay} ${MONTH_NAMES[spaMonth]} ${spaYear}`, `${spaSelectedDay} de ${monthLabel(spaMonth)} de ${spaYear}`)
+          : window.wsText(`${MONTH_NAMES[spaMonth]} ${spaYear}`, `${monthLabel(spaMonth)} de ${spaYear}`);
 
       if (!items.length) {
         const hint = spaSelectedDay !== null
-          ? `No events mapped to ${weekdayName}, ${MONTH_SHORT[spaMonth]} ${spaSelectedDay}. Click a highlighted date in ${MONTH_NAMES[spaMonth]}.`
-          : `No events mapped in ${MONTH_NAMES[spaMonth]} ${spaYear}. Use <strong>&larr;</strong> or <strong>&rarr;</strong> to step months.`;
+          ? window.wsText(`No events mapped to ${weekdayName}, ${MONTH_SHORT[spaMonth]} ${spaSelectedDay}. Click a highlighted date in ${MONTH_NAMES[spaMonth]}.`, `No hay eventos registrados para el ${spaSelectedDay} de ${monthLabel(spaMonth)}. Selecciona una fecha resaltada de ${monthLabel(spaMonth)}.`)
+          : window.wsText(`No events mapped in ${MONTH_NAMES[spaMonth]} ${spaYear}. Use <strong>&larr;</strong> or <strong>&rarr;</strong> to step months.`, `No hay eventos registrados en ${monthLabel(spaMonth)} de ${spaYear}. Usa <strong>&larr;</strong> o <strong>&rarr;</strong> para cambiar de mes.`);
         spaListEl.innerHTML = `<div class="cal-event"><div class="cal-info"><span class="cal-meta">${hint}</span></div></div>`;
         return;
       }
@@ -2899,12 +2940,12 @@
       spaListEl.innerHTML = items.map((ev) => `
         <div class="cal-event">
           <div class="cal-date-badge">
-            <span class="cal-month">${MONTH_SHORT[ev.month]}</span>
-            <span class="cal-day">${ev.day}</span>
+            <span class="cal-month">${monthShort(ev.month)}</span>
+            <span class="cal-day">${eventDay(ev)}</span>
           </div>
           <div class="cal-info">
             <a class="cal-name" translate="no" href="${ev.url}" target="_blank" rel="noopener noreferrer">${ev.title}</a>
-            <span class="cal-meta">${ev.location} · ${ev.desc}</span>
+            <span class="cal-meta">${eventLocation(ev)} · ${eventDesc(ev)}</span>
           </div>
         </div>
       `).join("");
@@ -3053,32 +3094,32 @@
       <div class="area-group hidden" data-category="attractions" hidden style="display:none;">
         <div class="area-group-title">Nearby Attractions</div>
         <div class="place-grid">
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🎓</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.owu.edu/" target="_blank" rel="noopener noreferrer">Ohio Wesleyan University</a>
-              <span class="place-meta">~5 miles · Historic campus</span>
+              <span class="place-meta" data-es="~5 millas · Campus histórico">~5 miles · Historic campus</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🦁</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.columbuszoo.org/" target="_blank" rel="noopener noreferrer">Columbus Zoo and Aquarium</a>
-              <span class="place-meta">~10 miles · Wildlife & aquarium</span>
+              <span class="place-meta" data-es="~10 millas · Fauna y acuario">~10 miles · Wildlife & aquarium</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🌲</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://zipzonetours.com/" target="_blank" rel="noopener noreferrer">ZipZone Outdoor Adventures</a>
-              <span class="place-meta">~16 miles · Zipline canopy tours</span>
+              <span class="place-meta" data-es="~16 millas · Recorridos en tirolesa entre árboles">~16 miles · Zipline canopy tours</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🕳️</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.olentangycaverns.com/" target="_blank" rel="noopener noreferrer">Olentangy Caverns</a>
-              <span class="place-meta">~14 miles · Underground caverns & mini golf</span>
+              <span class="place-meta" data-es="~14 millas · Cavernas subterráneas y minigolf">~14 miles · Underground caverns & mini golf</span>
             </div>
           </div>
         </div>
@@ -3086,32 +3127,32 @@
       <div class="area-group hidden" data-category="shopping" hidden style="display:none;">
         <div class="area-group-title">Shopping</div>
         <div class="place-grid">
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🛍️</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.tanger.com/columbus" target="_blank" rel="noopener noreferrer">Tanger Outlets Columbus</a>
-              <span class="place-meta">~14 miles · Outlet mall</span>
+              <span class="place-meta" data-es="~14 millas · Centro comercial de outlets">~14 miles · Outlet mall</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🌉</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.bridgepark.com/directory/" target="_blank" rel="noopener noreferrer">Bridge Park</a>
-              <span class="place-meta">~5 miles · Riverfront shopping & dining</span>
+              <span class="place-meta" data-es="~5 millas · Compras y restaurantes junto al río">~5 miles · Riverfront shopping & dining</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏬</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.shoptuttlecrossing.com/" target="_blank" rel="noopener noreferrer">Tuttle Crossing Mall</a>
-              <span class="place-meta">~18 miles · Shopping mall</span>
+              <span class="place-meta" data-es="~18 millas · Centro comercial">~18 miles · Shopping mall</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🛍️</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://eastontowncenter.com/" target="_blank" rel="noopener noreferrer">Easton Town Center</a>
-              <span class="place-meta">~25 miles · Shopping, dining & entertainment</span>
+              <span class="place-meta" data-es="~25 millas · Compras, restaurantes y entretenimiento">~25 miles · Shopping, dining & entertainment</span>
             </div>
           </div>
         </div>
@@ -3119,25 +3160,25 @@
       <div class="area-group hidden" data-category="wineries" hidden style="display:none;">
         <div class="area-group-title">Wineries</div>
         <div class="place-grid">
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍷</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="http://www.oakandbrazen.com/" target="_blank" rel="noopener noreferrer">The Oak & Brazen Wine Co.</a>
-              <span class="place-meta">~5 miles · 38 E Winter St · Wine & tastings</span>
+              <span class="place-meta" data-es="~5 millas · 38 E Winter St · Vinos y degustaciones">~5 miles · 38 E Winter St · Wine & tastings</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍾</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.openbtldelaware.com/" target="_blank" rel="noopener noreferrer">Open Btl Wine & Spirits</a>
-              <span class="place-meta">~5 miles · 39 E William St · Wine & tastings & patio</span>
+              <span class="place-meta" data-es="~5 millas · 39 E William St · Vinos, degustaciones y patio">~5 miles · 39 E William St · Wine & tastings & patio</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🥂</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="http://www.clo-wine.com/" target="_blank" rel="noopener noreferrer">Clō Wine Gallery & Lounge</a>
-              <span class="place-meta">~5 miles · 27 N Sandusky St · Wine bar & lounge</span>
+              <span class="place-meta" data-es="~5 millas · 27 N Sandusky St · Bar de vinos y salón">~5 miles · 27 N Sandusky St · Wine bar & lounge</span>
             </div>
           </div>
         </div>
@@ -3145,67 +3186,67 @@
       <div class="area-group hidden" data-category="parks" hidden style="display:none;">
         <div class="area-group-title">Fresh Air Fun & Parks</div>
         <div class="place-grid">
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🗿</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.metroparks.net/parks-and-trails/highbanks/" target="_blank" rel="noopener noreferrer">Highbanks Metro Park Earthworks (Adena)</a>
-              <span class="place-meta">~12 miles · Marker 21-21 · Adena burial mounds (800 BCE–100 CE) &amp; Cole Culture enclosure</span>
+              <span class="place-meta" data-es="~12 millas · Marcador 21-21 · Túmulos funerarios de la cultura Adena (800 a. C.–100 d. C.) y recinto de la cultura Cole">~12 miles · Marker 21-21 · Adena burial mounds (800 BCE–100 CE) &amp; Cole Culture enclosure</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🐍</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.ohiohistory.org/visit/browse-historical-sites/serpent-mound/" target="_blank" rel="noopener noreferrer">Serpent Mound</a>
-              <span class="place-meta">Day trip · Peebles, OH · ~1,348-ft effigy earthwork above Ohio Brush Creek</span>
+              <span class="place-meta" data-es="Excursión de un día · Peebles, OH · Terraplén en forma de efigie de unos 1,348 pies sobre Ohio Brush Creek">Day trip · Peebles, OH · ~1,348-ft effigy earthwork above Ohio Brush Creek</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🌿</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.sciototownship.com/" target="_blank" rel="noopener noreferrer">Scioto Township Park & Nature Area</a>
-              <span class="place-meta">~1 mile · Playground, trails, ponds</span>
+              <span class="place-meta" data-es="~1 milla · Área de juegos, senderos y estanques">~1 mile · Playground, trails, ponds</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏞️</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.delawareohio.net/" target="_blank" rel="noopener noreferrer">Blue Limestone Park</a>
-              <span class="place-meta">~4 miles · Quarry lake & trails</span>
+              <span class="place-meta" data-es="~4 millas · Lago de cantera y senderos">~4 miles · Quarry lake & trails</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🌉</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.bridgepark.com/directory/" target="_blank" rel="noopener noreferrer">Bridge Park</a>
-              <span class="place-meta">~5 miles · Riverfront & dining</span>
+              <span class="place-meta" data-es="~5 millas · Paseos junto al río y restaurantes">~5 miles · Riverfront & dining</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🥾</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://preservationparks.com/parks/shale-hollow/" target="_blank" rel="noopener noreferrer">Shale Hollow Park</a>
-              <span class="place-meta">~11 miles · Creek trails & nature center</span>
+              <span class="place-meta" data-es="~11 millas · Senderos junto al arroyo y centro de naturaleza">~11 miles · Creek trails & nature center</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏔️</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.metroparks.net/parks-and-trails/highbanks/" target="_blank" rel="noopener noreferrer">Highbanks Metro Park</a>
-              <span class="place-meta">~12 miles · 100-ft shale bluff, trails & nature center</span>
+              <span class="place-meta" data-es="~12 millas · Acantilado de esquisto de 100 pies, senderos y centro de naturaleza">~12 miles · 100-ft shale bluff, trails & nature center</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🌳</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.cityofdelawareoh.gov/Government/Departments/Parks-Recreation/Park-Locations" target="_blank" rel="noopener noreferrer">Mingo Park</a>
-              <span class="place-meta">~5 miles · 500 E Lincoln Ave · Trails, fields, kayak launch & pool</span>
+              <span class="place-meta" data-es="~5 millas · 500 E Lincoln Ave · Senderos, campos, acceso para kayaks y piscina">~5 miles · 500 E Lincoln Ave · Trails, fields, kayak launch & pool</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🎨</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://boardmanartspark.org/" target="_blank" rel="noopener noreferrer">Boardman Arts Park</a>
-              <span class="place-meta">~6 miles · 154 W William St · Outdoor art & walking paths</span>
+              <span class="place-meta" data-es="~6 millas · 154 W William St · Arte al aire libre y senderos peatonales">~6 miles · 154 W William St · Outdoor art & walking paths</span>
             </div>
           </div>
         </div>
@@ -3213,25 +3254,25 @@
       <div class="area-group hidden" data-category="bars" hidden style="display:none;">
         <div class="area-group-title">Bars & Live Music</div>
         <div class="place-grid">
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🎸</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.roopbrothers.com" target="_blank" rel="noopener noreferrer">Roop Brothers Bar (Roops)</a>
-              <span class="place-meta">~5 miles · Live music (drinks only, no food)</span>
+              <span class="place-meta" data-es="~5 millas · Música en vivo (solo bebidas, sin comida)">~5 miles · Live music (drinks only, no food)</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍺</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.henmick.com/home" target="_blank" rel="noopener noreferrer">Henmick Farm & Brewery</a>
-              <span class="place-meta">~6 miles · Taproom, live music & events</span>
+              <span class="place-meta" data-es="~6 millas · Cervecería, música en vivo y eventos">~6 miles · Taproom, live music & events</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏈</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.scoreboardpubngrill.com" target="_blank" rel="noopener noreferrer">Scoreboard Pub and Grill</a>
-              <span class="place-meta">~6 miles · Sports bar & grill</span>
+              <span class="place-meta" data-es="~6 millas · Bar deportivo y parrilla">~6 miles · Sports bar & grill</span>
             </div>
           </div>
         </div>
@@ -3273,207 +3314,207 @@
           </select>
         </div>
         <div class="place-grid" id="food-grid">
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍕</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://bennyspizza.com/" target="_blank" rel="noopener noreferrer">Benny's Pizza</a>
-              <span class="place-meta">~13 miles · Marysville, OH</span>
+              <span class="place-meta" data-es="~13 millas · Marysville, OH">~13 miles · Marysville, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍕</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.mohiopizza.com/" target="_blank" rel="noopener noreferrer">Mohio Pizza Co</a>
-              <span class="place-meta">~5 miles · Delaware</span>
+              <span class="place-meta" data-es="~5 millas · Delaware">~5 miles · Delaware</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🔥</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.amatoswoodfiredpizza.com/" target="_blank" rel="noopener noreferrer">Amatos</a>
-              <span class="place-meta">~5 miles · Wood-fired pizza</span>
+              <span class="place-meta" data-es="~5 millas · Pizza al horno de leña">~5 miles · Wood-fired pizza</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">⛽</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://supermidway.com/" target="_blank" rel="noopener noreferrer">Midway Market</a>
-              <span class="place-meta">Nearby · Food & gas right down the road</span>
+              <span class="place-meta" data-es="Cerca · Comida y gasolina a poca distancia">Nearby · Food & gas right down the road</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍔</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://bunsrestaurantandbar.com" target="_blank" rel="noopener noreferrer">Buns</a>
-              <span class="place-meta">~5 miles · Iconic downtown Delaware</span>
+              <span class="place-meta" data-es="~5 millas · Emblemático local del centro de Delaware">~5 miles · Iconic downtown Delaware</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍔</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://hamburgerinndiner.com" target="_blank" rel="noopener noreferrer">Hamburger Inn Diner</a>
-              <span class="place-meta">~5 miles · Historic diner, Delaware, OH</span>
+              <span class="place-meta" data-es="~5 millas · Restaurante histórico, Delaware, OH">~5 miles · Historic diner, Delaware, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🧀</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.greatergouda.com/" target="_blank" rel="noopener noreferrer">Greater Gouda</a>
-              <span class="place-meta">~5 miles · Gourmet cheese shop · Delaware, OH</span>
+              <span class="place-meta" data-es="~5 millas · Tienda de quesos gourmet · Delaware, OH">~5 miles · Gourmet cheese shop · Delaware, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍽️</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.missrosebuds.com/" target="_blank" rel="noopener noreferrer">Rosebud's</a>
-              <span class="place-meta">~5 miles · Delaware local favorite</span>
+              <span class="place-meta" data-es="~5 millas · Favorito local de Delaware">~5 miles · Delaware local favorite</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🥞</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://thedelawarediner.com" target="_blank" rel="noopener noreferrer">Delaware Diner</a>
-              <span class="place-meta">~5 miles · Classic diner · Delaware, OH</span>
+              <span class="place-meta" data-es="~5 millas · Restaurante clásico · Delaware, OH">~5 miles · Classic diner · Delaware, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🥩</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.longhornsteakhouse.com/" target="_blank" rel="noopener noreferrer">LongHorn Steakhouse</a>
-              <span class="place-meta">~6 miles · Steaks & grill</span>
+              <span class="place-meta" data-es="~6 millas · Carnes y parrilla">~6 miles · Steaks & grill</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍖</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://hankstxbbq.com" target="_blank" rel="noopener noreferrer">Hank's Texas BBQ</a>
-              <span class="place-meta">~6 miles · Texas-style barbecue · Delaware, OH</span>
+              <span class="place-meta" data-es="~6 millas · Barbacoa al estilo de Texas · Delaware, OH">~6 miles · Texas-style barbecue · Delaware, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🌮</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.google.com/maps/search/?api=1&query=Mi+Cerrito+Delaware+OH" target="_blank" rel="noopener noreferrer">Mi Cerrito</a>
-              <span class="place-meta">~5 miles · Mexican & margaritas</span>
+              <span class="place-meta" data-es="~5 millas · Comida mexicana y margaritas">~5 miles · Mexican & margaritas</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🌯</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.elvaquero.com/" target="_blank" rel="noopener noreferrer">El Vaquero</a>
-              <span class="place-meta">~5 miles · Mexican restaurant</span>
+              <span class="place-meta" data-es="~5 millas · Restaurante mexicano">~5 miles · Mexican restaurant</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍹</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.google.com/maps/search/?api=1&query=Las+Miches+Delaware+OH" target="_blank" rel="noopener noreferrer">Las Miches</a>
-              <span class="place-meta">~5 miles · Mexican & micheladas</span>
+              <span class="place-meta" data-es="~5 millas · Comida mexicana y micheladas">~5 miles · Mexican & micheladas</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍛</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.google.com/maps/search/?api=1&query=Desi+Tadka+Delaware+OH" target="_blank" rel="noopener noreferrer">Desi Tadka</a>
-              <span class="place-meta">~5 miles · Indian restaurant, Delaware, OH</span>
+              <span class="place-meta" data-es="~5 millas · Restaurante indio, Delaware, OH">~5 miles · Indian restaurant, Delaware, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍛</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://sipandspice.fronteats.com/" target="_blank" rel="noopener noreferrer">Sip and Spice</a>
-              <span class="place-meta">~5 miles · Indian restaurant, downtown Delaware</span>
+              <span class="place-meta" data-es="~5 millas · Restaurante indio, centro de Delaware">~5 miles · Indian restaurant, downtown Delaware</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🌺</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.google.com/maps/search/?api=1&query=Ohana+Delaware+OH" target="_blank" rel="noopener noreferrer">Ohana</a>
-              <span class="place-meta">~5 miles · Hawaiian · Delaware, OH</span>
+              <span class="place-meta" data-es="~5 millas · Comida hawaiana · Delaware, OH">~5 miles · Hawaiian · Delaware, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍜</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.ohtyphoon.com" target="_blank" rel="noopener noreferrer">Typhoon</a>
-              <span class="place-meta">~5 miles · Delaware</span>
+              <span class="place-meta" data-es="~5 millas · Delaware">~5 miles · Delaware</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🐉</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.google.com/maps/search/?api=1&query=Dragon+House+Delaware+OH" target="_blank" rel="noopener noreferrer">Dragon House</a>
-              <span class="place-meta">~5 miles · US-23 Delaware</span>
+              <span class="place-meta" data-es="~5 millas · US-23 Delaware">~5 miles · US-23 Delaware</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🥐</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://dhgroup.com/restaurants/der-dutchman-plain-city-oh/" target="_blank" rel="noopener noreferrer">Der Dutchman</a>
-              <span class="place-meta">~25 miles · Bakery & homestyle · Central Ohio</span>
+              <span class="place-meta" data-es="~25 millas · Panadería y comida casera · Centro de Ohio">~25 miles · Bakery & homestyle · Central Ohio</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🥙</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://opa-grill-tavern.placejoys.com" target="_blank" rel="noopener noreferrer">Opa's</a>
-              <span class="place-meta">~5 miles · Delaware</span>
+              <span class="place-meta" data-es="~5 millas · Delaware">~5 miles · Delaware</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍣</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.yokairamenbistro.com" target="_blank" rel="noopener noreferrer">Yokai</a>
-              <span class="place-meta">~5 miles · Delaware, OH</span>
+              <span class="place-meta" data-es="~5 millas · Delaware, OH">~5 miles · Delaware, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🦪</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.thepearlcolumbus.com/" target="_blank" rel="noopener noreferrer">The Pearl</a>
-              <span class="place-meta">~16 miles · Dublin, OH · Seafood & raw bar</span>
+              <span class="place-meta" data-es="~16 millas · Dublin, OH · Mariscos y bar de mariscos crudos">~16 miles · Dublin, OH · Seafood & raw bar</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍀</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.fadopubandkitchen.com/" target="_blank" rel="noopener noreferrer">Fado Pub & Kitchen</a>
-              <span class="place-meta">~16 miles · Dublin, OH · Irish pub & kitchen</span>
+              <span class="place-meta" data-es="~16 millas · Dublin, OH · Pub y cocina irlandesa">~16 miles · Dublin, OH · Irish pub & kitchen</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍣</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.ohoishii.com" target="_blank" rel="noopener noreferrer">Oishi</a>
-              <span class="place-meta">~13 miles · Powell, OH · Japanese & sushi</span>
+              <span class="place-meta" data-es="~13 millas · Powell, OH · Comida japonesa y sushi">~13 miles · Powell, OH · Japanese & sushi</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🧆</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.cafeistanbuldublin.com/" target="_blank" rel="noopener noreferrer">Cafe Istanbul</a>
-              <span class="place-meta">~16 miles · Dublin, OH · Turkish & Mediterranean</span>
+              <span class="place-meta" data-es="~16 millas · Dublin, OH · Comida turca y mediterránea">~16 miles · Dublin, OH · Turkish & Mediterranean</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍕</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.deweyspizza.com/" target="_blank" rel="noopener noreferrer">Dewey's Pizza — Worthington</a>
-              <span class="place-meta">~19 miles · Worthington, OH · Artisan pizza</span>
+              <span class="place-meta" data-es="~19 millas · Worthington, OH · Pizza artesanal">~19 miles · Worthington, OH · Artisan pizza</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍕</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.deweyspizza.com/" target="_blank" rel="noopener noreferrer">Dewey's Pizza — Dublin</a>
-              <span class="place-meta">~17 miles · Dublin, OH · Artisan pizza</span>
+              <span class="place-meta" data-es="~17 millas · Dublin, OH · Pizza artesanal">~17 miles · Dublin, OH · Artisan pizza</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🥗</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.kitchensocial.com/" target="_blank" rel="noopener noreferrer">Kitchen Social</a>
-              <span class="place-meta">~16 miles · Dublin, OH · Bridge Park</span>
+              <span class="place-meta" data-es="~16 millas · Dublin, OH · Bridge Park">~16 miles · Dublin, OH · Bridge Park</span>
             </div>
           </div>
         </div>
@@ -3481,53 +3522,53 @@
       <div class="area-group hidden" data-category="coffee-bakery" hidden style="display:none;">
         <div class="area-group-title">Coffee Shops &amp; Bakeries</div>
         <div class="place-grid">
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">☕</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.google.com/maps/search/?api=1&query=Ciao+Cafe+Delaware+OH" target="_blank" rel="noopener noreferrer">Ciao Cafe</a>
-              <span class="place-meta">~5 miles · Espresso, cappuccino & gelato · Delaware, OH</span>
+              <span class="place-meta" data-es="~5 millas · Espresso, capuchino y helado italiano · Delaware, OH">~5 miles · Espresso, cappuccino & gelato · Delaware, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍫</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.google.com/maps/search/?api=1&query=Choffeys+Coffee+Confections+Delaware+OH" target="_blank" rel="noopener noreferrer">Choffey's Coffee & Confections</a>
-              <span class="place-meta">~5 miles · Coffee & sweets · Delaware, OH</span>
+              <span class="place-meta" data-es="~5 millas · Café y dulces · Delaware, OH">~5 miles · Coffee & sweets · Delaware, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">☕</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.starbucks.com/" target="_blank" rel="noopener noreferrer">Starbucks</a>
-              <span class="place-meta">~5 miles · US-23 by Dragon House · Delaware, OH</span>
+              <span class="place-meta" data-es="~5 millas · US-23 junto a Dragon House · Delaware, OH">~5 miles · US-23 by Dragon House · Delaware, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍪</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://crumblcookies.com/" target="_blank" rel="noopener noreferrer">Crumbl Cookies</a>
-              <span class="place-meta">~5 miles · Gourmet cookies · Delaware, OH</span>
+              <span class="place-meta" data-es="~5 millas · Galletas gourmet · Delaware, OH">~5 miles · Gourmet cookies · Delaware, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍩</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://parlordoughnuts.com/" target="_blank" rel="noopener noreferrer">Parlor Doughnuts</a>
-              <span class="place-meta">~13 miles · Layered craft doughnuts · Powell, OH</span>
+              <span class="place-meta" data-es="~13 millas · Donas artesanales en capas · Powell, OH">~13 miles · Layered craft doughnuts · Powell, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🍩</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.google.com/maps/search/?api=1&query=Glazed+Over+Powell+OH" target="_blank" rel="noopener noreferrer">Glazed Over</a>
-              <span class="place-meta">~13 miles · Donuts, pastries & cakes · Powell, OH</span>
+              <span class="place-meta" data-es="~13 millas · Donas, pasteles y tartas · Powell, OH">~13 miles · Donuts, pastries & cakes · Powell, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🥐</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://dhgroup.com/restaurants/der-dutchman-plain-city-oh/" target="_blank" rel="noopener noreferrer">Der Dutchman</a>
-              <span class="place-meta">~25 miles · Bakery & homestyle · Plain City, OH</span>
+              <span class="place-meta" data-es="~25 millas · Panadería y comida casera · Plain City, OH">~25 miles · Bakery & homestyle · Plain City, OH</span>
             </div>
           </div>
         </div>
@@ -3536,60 +3577,60 @@
       <div class="area-group hidden" data-category="campus" hidden style="display:none;">
         <div class="area-group-title">Campus, Work & Sports / Events</div>
         <div class="place-grid">
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🌱</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://scottsmiraclegro.com/" target="_blank" rel="noopener noreferrer">The Scotts Miracle-Gro Co.</a>
-              <span class="place-meta">~12 miles · Work in town</span>
+              <span class="place-meta" data-es="~12 millas · Trabajo en la ciudad">~12 miles · Work in town</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏭</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://ohio.honda.com/" target="_blank" rel="noopener noreferrer">Honda Marysville Auto Plant (MAP)</a>
-              <span class="place-meta">~19 miles · 24000 Honda Pkwy, Marysville</span>
+              <span class="place-meta" data-es="~19 millas · 24000 Honda Pkwy, Marysville">~19 miles · 24000 Honda Pkwy, Marysville</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏟️</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.osu.edu/" target="_blank" rel="noopener noreferrer">The Ohio State University</a>
-              <span class="place-meta">~23 miles · Tours & game day</span>
+              <span class="place-meta" data-es="~23 millas · Visitas y días de partido">~23 miles · Tours & game day</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏀</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.schottensteincenter.com/" target="_blank" rel="noopener noreferrer">The Schottenstein Center</a>
-              <span class="place-meta">~24 miles · Concerts & sports</span>
+              <span class="place-meta" data-es="~24 millas · Conciertos y deportes">~24 miles · Concerts & sports</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏈</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://ohiostatebuckeyes.com/" target="_blank" rel="noopener noreferrer">Ohio Stadium</a>
-              <span class="place-meta">~25 miles · The Horseshoe</span>
+              <span class="place-meta" data-es="~25 millas · The Horseshoe">~25 miles · The Horseshoe</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">⚽</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.historiccrewstadium.com/" target="_blank" rel="noopener noreferrer">Historic Crew Stadium</a>
-              <span class="place-meta">~26 miles · Events & concerts</span>
+              <span class="place-meta" data-es="~26 millas · Eventos y conciertos">~26 miles · Events & concerts</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏒</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.nationwidearena.com/" target="_blank" rel="noopener noreferrer">Nationwide Arena</a>
-              <span class="place-meta">~27 miles · Blue Jackets & shows</span>
+              <span class="place-meta" data-es="~27 millas · Blue Jackets y espectáculos">~27 miles · Blue Jackets & shows</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">⚽</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://lowerfieldcbus.com/" target="_blank" rel="noopener noreferrer">Lower.com Field</a>
-              <span class="place-meta">~28 miles · Columbus Crew</span>
+              <span class="place-meta" data-es="~28 millas · Columbus Crew">~28 miles · Columbus Crew</span>
             </div>
           </div>
         </div>
@@ -3597,74 +3638,74 @@
       <div class="area-group hidden" data-category="downtown" hidden style="display:none;">
         <div class="area-group-title">Downtown Columbus</div>
         <div class="place-grid">
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🖼️</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.columbusmuseum.org/" target="_blank" rel="noopener noreferrer">Columbus Museum of Art</a>
-              <span class="place-meta">~30 miles · Galleries, sculptures &amp; courtyard</span>
+              <span class="place-meta" data-es="~30 millas · Galerías, esculturas y patio">~30 miles · Galleries, sculptures &amp; courtyard</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🌺</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.fpconservatory.org/" target="_blank" rel="noopener noreferrer">Franklin Park Conservatory</a>
-              <span class="place-meta">~30 miles · Botanical gardens</span>
+              <span class="place-meta" data-es="~30 millas · Jardines botánicos">~30 miles · Botanical gardens</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🎨</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://shortnorth.org/" target="_blank" rel="noopener noreferrer">Short North Arts District</a>
-              <span class="place-meta">~30 miles · Galleries &amp; dining</span>
+              <span class="place-meta" data-es="~30 millas · Galerías y restaurantes">~30 miles · Galleries &amp; dining</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏛️</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://columbusconventions.com/" target="_blank" rel="noopener noreferrer">Greater Columbus Convention Ctr</a>
-              <span class="place-meta">~30 miles · Downtown</span>
+              <span class="place-meta" data-es="~30 millas · Centro de la ciudad">~30 miles · Downtown</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🔬</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://cosi.org/" target="_blank" rel="noopener noreferrer">COSI</a>
-              <span class="place-meta">~30 miles · Science center &amp; planetarium</span>
+              <span class="place-meta" data-es="~30 millas · Centro de ciencias y planetario">~30 miles · Science center &amp; planetarium</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🌌</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.otherworld.com/" target="_blank" rel="noopener noreferrer">Otherworld</a>
-              <span class="place-meta">~28 miles · Immersive art museum · Columbus, OH</span>
+              <span class="place-meta" data-es="~28 millas · Museo de arte inmersivo · Columbus, OH">~28 miles · Immersive art museum · Columbus, OH</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🎭</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.capa.com/" target="_blank" rel="noopener noreferrer">Ohio Theatre &amp; CAPA</a>
-              <span class="place-meta">~30 miles · Symphony, Broadway &amp; historic stage</span>
+              <span class="place-meta" data-es="~30 millas · Sinfónica, Broadway y escenario histórico">~30 miles · Symphony, Broadway &amp; historic stage</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🧺</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://northmarket.org/" target="_blank" rel="noopener noreferrer">North Market Downtown</a>
-              <span class="place-meta">~29 miles · Local vendors, bakeries &amp; lunch</span>
+              <span class="place-meta" data-es="~29 millas · Comercios locales, panaderías y almuerzos">~29 miles · Local vendors, bakeries &amp; lunch</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏒</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.nationwidearena.com/" target="_blank" rel="noopener noreferrer">Nationwide Arena</a>
-              <span class="place-meta">~27 miles · Blue Jackets &amp; concerts · Arena District</span>
+              <span class="place-meta" data-es="~27 millas · Blue Jackets y conciertos · Arena District">~27 miles · Blue Jackets &amp; concerts · Arena District</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">⛲</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.sciotomile.com/" target="_blank" rel="noopener noreferrer">Scioto Mile Promenade &amp; Fountain</a>
-              <span class="place-meta">~29 miles · Riverfront paths, interactive fountain &amp; skyline views</span>
+              <span class="place-meta" data-es="~29 millas · Senderos junto al río, fuente interactiva y vistas urbanas">~29 miles · Riverfront paths, interactive fountain &amp; skyline views</span>
             </div>
           </div>
         </div>
@@ -3672,32 +3713,32 @@
       <div class="area-group hidden" data-category="airports" hidden style="display:none;">
         <div class="area-group-title">Local Airports</div>
         <div class="place-grid">
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🛫</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://flycolumbus.com/" target="_blank" rel="noopener noreferrer">John Glenn Columbus Int'l (CMH)</a>
-              <span class="place-meta">~28–33 mi SE · ~35–50 min drive</span>
+              <span class="place-meta" data-es="~28–33 millas al SE · ~35–50 min en auto">~28–33 mi SE · ~35–50 min drive</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🛬</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.rome2rio.com/s/Delaware-OH-USA/Columbus-Rickenbacker-Apt-Airport-LCK" target="_blank" rel="noopener noreferrer">Rickenbacker Int'l (LCK)</a>
-              <span class="place-meta">~38 mi SE · ~55 min drive</span>
+              <span class="place-meta" data-es="~38 millas al SE · ~55 min en auto">~38 mi SE · ~55 min drive</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🛩️</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.airnav.com/airport/KMRT" target="_blank" rel="noopener noreferrer">Union County Airport — Marysville (KMRT)</a>
-              <span class="place-meta">~18–22 mi W · ~25–30 min drive</span>
+              <span class="place-meta" data-es="~18–22 millas al O · ~25–30 min en auto">~18–22 mi W · ~25–30 min drive</span>
             </div>
           </div>
-                  <div class="place-card" translate="no">
+                  <div class="place-card">
             <div class="place-thumb">🛫</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.cityofdelawareoh.gov/Government/Departments/Airport" target="_blank" rel="noopener noreferrer">Delaware Municipal Airport (KDLZ)</a>
-              <span class="place-meta">~5–8 mi NE · General aviation &amp; charter</span>
+              <span class="place-meta" data-es="~5–8 millas al NE · Aviación general y vuelos chárter">~5–8 mi NE · General aviation &amp; charter</span>
             </div>
           </div>
 </div>
@@ -3705,88 +3746,88 @@
       <div class="area-group hidden" data-category="national" hidden style="display:none;">
         <div class="area-group-title">Ohio Events</div>
         <div class="place-grid">
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">⛳</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.thememorialtournament.com/" target="_blank" rel="noopener noreferrer">The Memorial Tournament</a>
-              <span class="place-meta">May 31–Jun 6, 2027 · PGA Tour · Muirfield Village, Dublin (~15 mi)</span>
+              <span class="place-meta" data-es="31 may.–6 jun. 2027 · PGA Tour · Muirfield Village, Dublin (~15 millas)">May 31–Jun 6, 2027 · PGA Tour · Muirfield Village, Dublin (~15 mi)</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏇</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.littlebrownjug.com/" target="_blank" rel="noopener noreferrer">Little Brown Jug</a>
-              <span class="place-meta">Sep 2027 · Harness racing · Delaware County Fairgrounds (~6 mi)</span>
+              <span class="place-meta" data-es="Sep. 2027 · Carreras de trotones · Delaware County Fairgrounds (~6 millas)">Sep 2027 · Harness racing · Delaware County Fairgrounds (~6 mi)</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏋️</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.arnoldsports.com/" target="_blank" rel="noopener noreferrer">Arnold Sports Festival</a>
-              <span class="place-meta">Mar 4–7, 2027 · Multi-sport expo · Columbus (~28 mi)</span>
+              <span class="place-meta" data-es="4–7 mar. 2027 · Exposición multideportiva · Columbus (~28 millas)">Mar 4–7, 2027 · Multi-sport expo · Columbus (~28 mi)</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🎸</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://sonictemplefestival.com/" target="_blank" rel="noopener noreferrer">Sonic Temple Art & Music Festival</a>
-              <span class="place-meta">May 13–16, 2027 · Rock & metal festival · Columbus (~28 mi)</span>
+              <span class="place-meta" data-es="13–16 may. 2027 · Festival de rock y metal · Columbus (~28 millas)">May 13–16, 2027 · Rock & metal festival · Columbus (~28 mi)</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🎨</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.delawareartsfestival.org/" target="_blank" rel="noopener noreferrer">Delaware Arts Festival</a>
-              <span class="place-meta">May 15–16, 2027 · Juried arts & crafts · Downtown Delaware (~5 mi)</span>
+              <span class="place-meta" data-es="15–16 may. 2027 · Exposición de arte y artesanía con jurado · Centro de Delaware (~5 millas)">May 15–16, 2027 · Juried arts & crafts · Downtown Delaware (~5 mi)</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🎨</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.columbusartsfestival.org/" target="_blank" rel="noopener noreferrer">Columbus Arts Festival</a>
-              <span class="place-meta">Early Jun 2027 · Riverfront fine arts · Downtown Columbus (~30 mi)</span>
+              <span class="place-meta" data-es="Principios de jun. 2027 · Bellas artes junto al río · Centro de Columbus (~30 millas)">Early Jun 2027 · Riverfront fine arts · Downtown Columbus (~30 mi)</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🎲</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://originsgamefair.com/" target="_blank" rel="noopener noreferrer">Origins Game Fair</a>
-              <span class="place-meta">Jun 2027 · Tabletop & RPG convention · Columbus (~28 mi)</span>
+              <span class="place-meta" data-es="Jun. 2027 · Convención de juegos de mesa y de rol · Columbus (~28 millas)">Jun 2027 · Tabletop & RPG convention · Columbus (~28 mi)</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🎡</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.ohiostatefair.com/" target="_blank" rel="noopener noreferrer">Ohio State Fair</a>
-              <span class="place-meta">Jul 28–Aug 8, 2027 · Concerts & midway · Ohio Expo Center (~26 mi)</span>
+              <span class="place-meta" data-es="28 jul.–8 ago. 2027 · Conciertos y feria de atracciones · Ohio Expo Center (~26 millas)">Jul 28–Aug 8, 2027 · Concerts & midway · Ohio Expo Center (~26 mi)</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🚴</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.pelotonia.org/" target="_blank" rel="noopener noreferrer">Pelotonia</a>
-              <span class="place-meta">Early Aug 2027 · Cycling fundraiser · Central Ohio (~26 mi)</span>
+              <span class="place-meta" data-es="Principios de ago. 2027 · Evento ciclista benéfico · Centro de Ohio (~26 millas)">Early Aug 2027 · Cycling fundraiser · Central Ohio (~26 mi)</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🐴</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.quartercongress.com/" target="_blank" rel="noopener noreferrer">All American Quarter Horse Congress</a>
-              <span class="place-meta">Sep 24–Oct 23, 2027 · Equestrian showcase · Ohio Expo Center (~26 mi)</span>
+              <span class="place-meta" data-es="24 sep.–23 oct. 2027 · Exhibición ecuestre · Ohio Expo Center (~26 millas)">Sep 24–Oct 23, 2027 · Equestrian showcase · Ohio Expo Center (~26 mi)</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🐎</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://www.equineaffaire.com/" target="_blank" rel="noopener noreferrer">Equine Affaire</a>
-              <span class="place-meta">Apr 2027 · Ohio Expo Center, Columbus (~26 mi)</span>
+              <span class="place-meta" data-es="Abr. 2027 · Ohio Expo Center, Columbus (~26 millas)">Apr 2027 · Ohio Expo Center, Columbus (~26 mi)</span>
             </div>
           </div>
-          <div class="place-card" translate="no">
+          <div class="place-card">
             <div class="place-thumb">🏈</div>
             <div class="place-body">
               <a translate="no" class="place-name" href="https://ohiostatebuckeyes.com/" target="_blank" rel="noopener noreferrer">Ohio State Buckeyes Football Home Games</a>
-              <span class="place-meta">Sep–Nov 2027 · Ohio Stadium, Columbus (~25 mi)</span>
+              <span class="place-meta" data-es="Sep.–nov. 2027 · Ohio Stadium, Columbus (~25 millas)">Sep–Nov 2027 · Ohio Stadium, Columbus (~25 mi)</span>
             </div>
           </div>
         </div>
@@ -4298,6 +4339,7 @@
       }
 
       function applyLanguage(lang, flag, shortLabel, reloadIfReset = true) {
+        const previousLang = window.woodlandLanguage();
         if (flagEl && flag) flagEl.textContent = flag;
         if (labelEl && shortLabel) labelEl.textContent = shortLabel;
         options.forEach((opt) => {
@@ -4308,6 +4350,11 @@
         document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
 
 
+        if (lang !== previousLang && (lang === "es" || previousLang === "es")) {
+          setCookie("googtrans", `/en/${lang}`);
+          location.reload();
+          return;
+        }
         if (lang === "en") {
           setCookie("googtrans", "/en/en");
           const combo = document.querySelector(".goog-te-combo");
@@ -4353,7 +4400,7 @@
 
       // Restore saved label on reload
       try {
-        const saved = localStorage.getItem("woodland_lang");
+        const saved = window.woodlandLanguage();
         const match = saved && options.find((o) => o.dataset.lang === saved);
         if (match && saved !== "en") {
           document.documentElement.setAttribute("dir", saved === "ar" ? "rtl" : "ltr");
@@ -4403,23 +4450,56 @@
       if (!board || !panel) return;
 
       const SVG_ART = {
-        hawk: `<img src="quiz_hawk.jpg" alt="Hawk quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        deer: `<img src="quiz_deer.jpg" alt="Deer mother and fawn quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        plants: `<img src="quiz_plants.jpg" alt="Banana plants, roses, and hydrangeas quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        koi: `<img src="quiz_koi.jpg" alt="Koi pond quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        woodland: `<img src="quiz_woodland.jpg" alt="Raccoons, opossums, and woodpecker quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        frogs: `<img src="quiz_frogs.jpg" alt="Frogs quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
-        squirrels: `<img src="quiz_squirrels.jpg" alt="Squirrels quiz illustration" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`
+        hawk: `<img src="quiz_hawk.jpg" alt="${window.wsText("Hawk quiz illustration","Ilustración de un halcón")}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        deer: `<img src="quiz_deer.jpg" alt="${window.wsText("Deer mother and fawn quiz illustration","Ilustración de una cierva y su cervatillo")}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        plants: `<img src="quiz_plants.jpg" alt="${window.wsText("Banana plants, roses, and hydrangeas quiz illustration","Ilustración de plataneros, rosas y hortensias")}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        koi: `<img src="quiz_koi.jpg" alt="${window.wsText("Koi pond quiz illustration","Ilustración del estanque de koi")}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        woodland: `<img src="quiz_woodland.jpg" alt="${window.wsText("Raccoons, opossums, and woodpecker quiz illustration","Ilustración de mapaches, zarigüeyas y un pájaro carpintero")}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        frogs: `<img src="quiz_frogs.jpg" alt="${window.wsText("Frogs quiz illustration","Ilustración de ranas")}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`,
+        squirrels: `<img src="quiz_squirrels.jpg" alt="${window.wsText("Squirrels quiz illustration","Ilustración de ardillas")}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#e8e5d5;border:2px solid #1b221e;border-radius:10px;box-shadow:3px 3px 0 #1b221e;display:block;" />`
       };
 
+      const QUIZ_FACTS_ES = {
+  "Hawks have ultra-sharp vision and strong curved talons so they can spot movement from far above and swoop in.": "Los halcones tienen una vista muy aguda y garras curvas y fuertes para detectar movimiento desde las alturas y lanzarse en picada.",
+  "Rising warm air (thermals) lifts broad hawk wings so they can circle and scan the yard.": "Las corrientes de aire cálido elevan las alas anchas del halcón para que pueda planear en círculos y observar el terreno.",
+  "Hawks grip branches and prey with strong talons designed for perching and catching.": "Los halcones se sujetan a las ramas y atrapan presas con sus fuertes garras.",
+  "High perches give hawks an unobstructed view over meadows, ponds, and tree lines.": "Las perchas altas les permiten observar sin obstáculos los prados, estanques y árboles.",
+  "A curved, pointed beak helps raptors eat cleanly.": "Un pico curvo y puntiagudo ayuda a las rapaces a alimentarse.",
+  "A doe keeps her fawn hidden in tall grass or brush; white spots look like sunbeams filtering through leaves.": "La cierva oculta a su cría entre la hierba alta o los arbustos; sus manchas blancas parecen rayos de sol entre las hojas.",
+  "Deer are crepuscular—most active at dawn and dusk while nibbling leaves, twigs, and acorns.": "Los ciervos son crepusculares: están más activos al amanecer y al atardecer, cuando comen hojas, ramitas y bellotas.",
+  "A mother deer is called a doe, and her young are called fawns.": "La hembra adulta se llama cierva y sus crías, cervatillos.",
+  "White-tailed deer raise and flick their tails like a signal flag when startled.": "Los ciervos de cola blanca levantan y agitan la cola como señal de alerta.",
+  "Deer eat leaves, buds, acorns, clover, and garden greens.": "Los ciervos comen hojas, brotes, bellotas, trébol y plantas del jardín.",
+  "More acidic soil (lower pH) often nudges bigleaf hydrangeas toward blue, while less acidic/alkaline soil leans pink. Banana plants love warmth, and roses thrive in sunny spots.": "Los suelos más ácidos suelen favorecer las flores azules de las hortensias de hoja grande, mientras que los menos ácidos o alcalinos favorecen las rosas. Los plataneros prefieren el calor y las rosas, el sol.",
+  "Banana plants grow fast in warm weather; their big leaves naturally split a bit so wind passes through without snapping the stem.": "Los plataneros crecen rápidamente con el calor. Sus grandes hojas se rasgan naturalmente para dejar pasar el viento sin romper el tallo.",
+  "Botanically called prickles, those sharp growths help deter nibbling animals.": "Estas estructuras puntiagudas, llamadas aguijones en botánica, disuaden a los animales que mordisquean las plantas.",
+  "Through photosynthesis, green leaves turn sunlight, water, and air into energy.": "Mediante la fotosíntesis, las hojas verdes utilizan la luz solar, el agua y el aire para producir alimento.",
+  "Hydrangeas are loved for lush mophead or lacecap clusters that brighten shady and partly sunny beds.": "Las hortensias son apreciadas por sus exuberantes racimos redondos o aplanados que alegran los jardines parcialmente soleados y sombreados.",
+  "Koi are cold-blooded: as water cools, their metabolism slows down. In warm months they eat pellets, algae, plants, and insects; in winter they rest low.": "Los koi son de sangre fría: su metabolismo se ralentiza al enfriarse el agua. En verano comen alimento granulado, algas, plantas e insectos; en invierno descansan en el fondo.",
+  "Koi extract dissolved oxygen from pond water through their gills.": "Los koi extraen el oxígeno disuelto del agua a través de sus branquias.",
+  "Even when surface ice forms, deeper water stays above freezing so koi can overwinter safely.": "Aunque se forme hielo en la superficie, el agua profunda permanece por encima del punto de congelación, lo que permite a los koi pasar el invierno.",
+  "Barbels are sensory feelers that help koi sift through pond edges for food.": "Las barbillas son órganos sensoriales que ayudan a los koi a buscar alimento en los bordes del estanque.",
+  "Red-headed woodpeckers have bold crimson heads and strong beaks. Raccoons use nimble front paws like little hands, and opossums are North America's only marsupials.": "Los pájaros carpinteros de cabeza roja tienen cabezas carmesí y picos fuertes. Los mapaches usan sus ágiles patas delanteras como manos y las zarigüeyas son los únicos marsupiales de Norteamérica.",
+  "Opossums carry and nurse young in a pouch, much like kangaroos.": "Las zarigüeyas llevan y amamantan a sus crías en una bolsa, como los canguros.",
+  "A dark eye mask and ringed tail are classic raccoon markings.": "El antifaz oscuro alrededor de los ojos y la cola anillada son rasgos típicos de los mapaches.",
+  "Stiff tail feathers prop them against bark while their reinforced beaks tap for insects.": "Las plumas rígidas de la cola los sostienen contra la corteza mientras golpean con sus picos reforzados para buscar insectos.",
+  "Frogs are amphibians and can take in water and some oxygen through their skin, so staying moist keeps them healthy.": "Las ranas son anfibios y pueden absorber agua y algo de oxígeno a través de la piel; mantenerse húmedas las ayuda a estar sanas.",
+  "Tadpoles swim with tails and gills before growing legs and lungs.": "Los renacuajos nadan con cola y branquias antes de desarrollar patas y pulmones.",
+  "Powerful back legs let frogs jump onto lily pads and banks in a single bound.": "Las potentes patas traseras permiten a las ranas saltar de un solo impulso a nenúfares y orillas.",
+  "Frogs help keep garden insect populations balanced.": "Las ranas ayudan a mantener el equilibrio de las poblaciones de insectos del jardín.",
+  "A squirrel's tail acts like a rudder and counterweight on branches, and can wrap around its body like a blanket.": "La cola de la ardilla actúa como timón y contrapeso en las ramas y puede envolver su cuerpo como una manta.",
+  "Caching acorns and nuts helps squirrels get through winter—and missed nuts sometimes sprout new oaks!": "Guardar bellotas y nueces ayuda a las ardillas a sobrevivir el invierno; las nueces olvidadas a veces se convierten en nuevos robles.",
+  "Curved claws and flexible ankles let squirrels scamper up trunks and even headfirst down.": "Las garras curvas y los tobillos flexibles permiten a las ardillas subir por los troncos e incluso bajar cabeza abajo.",
+  "A drey is a woven bundle of twigs and leaves tucked into tree branches.": "Un nido de ardilla es un conjunto de ramitas y hojas entretejidas, colocado entre las ramas de un árbol."
+};
       const QUIZ_I18N = {
         es: {
-          title: "Quiz de Naturaleza",
-          hint: "Toca cualquiera de las 4 secciones del cuadrado para responder un quiz.",
+          title: "Cuestionario de naturaleza",
+          hint: "Toca cualquiera de las 4 secciones para responder una pregunta.",
           score: "Puntuación",
           newRound: "Nueva ronda",
           close: "Cerrar",
-          quizLabel: "Quiz",
+          quizLabel: "Pregunta",
           niceJob: "¡Bien hecho! ",
           goodTry: "¡Buen intento! ",
           topics: {
@@ -5017,7 +5097,7 @@
 
       function getCurrentQuizLang() {
         try {
-          const s = localStorage.getItem("woodland_lang") || "en";
+          const s = window.woodlandLanguage();
           return s.split("-")[0];
         } catch (_) {
           return "en";
@@ -5546,8 +5626,8 @@
           panel.hidden = true;
           selectedIdx = null;
           board.innerHTML = `
-            <div class="kids-congrats-screen" role="status" aria-label="Good Job! Congratulations! All 4 Nature Quizzes completed.">
-              <img src="quiz-congrats.jpg" alt="Good Job! Congratulations! All 4 Nature Quizzes Completed" />
+            <div class="kids-congrats-screen" role="status" aria-label="${window.wsText("Good Job! Congratulations! All 4 Nature Quizzes completed.","¡Felicidades! Has respondido correctamente las cuatro preguntas.")}">
+              ${window.woodlandSpanish() ? `<div style="display:grid;place-content:center;text-align:center;padding:24px;color:#1f4535;font-size:clamp(1.2rem,4vw,2rem);font-weight:700;">¡Felicidades!<br>Has acertado las cuatro preguntas.</div>` : `<img src="quiz-congrats.jpg" alt="Good Job! Congratulations! All 4 Nature Quizzes Completed" />`}
             </div>
           `;
           return;
@@ -5556,8 +5636,8 @@
           panel.hidden = true;
           selectedIdx = null;
           board.innerHTML = `
-            <div class="kids-congrats-screen" role="status" aria-label="Try again! Tap New Round to play Nature Quiz again.">
-              <img src="quiz-try-again.jpg" alt="Nature Quiz Try Again" />
+            <div class="kids-congrats-screen" role="status" aria-label="${window.wsText("Try again! Tap New Round to play Nature Quiz again.","¡Inténtalo de nuevo! Toca Nueva ronda para volver a jugar.")}">
+              ${window.woodlandSpanish() ? `<div style="display:grid;place-content:center;text-align:center;padding:24px;color:#1f4535;font-size:clamp(1.2rem,4vw,2rem);font-weight:700;">¡Buen intento!<br>Toca Nueva ronda para volver a jugar.</div>` : `<img src="quiz-try-again.jpg" alt="Nature Quiz Try Again" />`}
             </div>
           `;
           return;
@@ -5565,9 +5645,9 @@
         board.innerHTML = currentRound.map((item, idx) => {
           const isSolved = solvedIds.has(item.id);
           const isSelected = selectedIdx === idx;
-          const label = `Quiz #${idx + 1}`;
+          const label = `${window.woodlandSpanish() ? "Pregunta" : "Quiz"} #${idx + 1}`;
           return `
-            <button type="button" class="kids-quad-btn${isSolved ? " solved" : ""}${isSelected ? " selected" : ""}" data-idx="${idx}" aria-pressed="${isSelected}" aria-label="${label}: ${item.title}">
+            <button type="button" class="kids-quad-btn${isSolved ? " solved" : ""}${isSelected ? " selected" : ""}" data-idx="${idx}" aria-pressed="${isSelected}" aria-label="${label}: ${locQuizTitle(item)}">
               <span class="kids-quad-badge">${isSolved ? `✓ ${label}` : label}</span>
               <span class="kids-quad-art">${item.art}</span>
               <span class="kids-quad-title">${locQuizTitle(item)}</span>
@@ -5615,12 +5695,12 @@
                 updateScore();
                 renderBoard();
               }
-              const _ql = QUIZ_I18N[getCurrentQuizLang()]; factEl.textContent = (_ql ? _ql.niceJob : "Nice job! ") + item.fact;
+              const _ql = QUIZ_I18N[getCurrentQuizLang()]; factEl.textContent = (_ql ? _ql.niceJob : "Nice job! ") + (window.woodlandSpanish() ? (QUIZ_FACTS_ES[item.fact] || item.fact) : item.fact);
             } else {
               optBtn.classList.add("wrong");
               const rightBtn = optionsEl.querySelector(`[data-opt="${item.answer}"]`);
               rightBtn?.classList.add("correct");
-              const _ql = QUIZ_I18N[getCurrentQuizLang()]; factEl.textContent = (_ql ? _ql.goodTry : "Good try! ") + item.fact;
+              const _ql = QUIZ_I18N[getCurrentQuizLang()]; factEl.textContent = (_ql ? _ql.goodTry : "Good try! ") + (window.woodlandSpanish() ? (QUIZ_FACTS_ES[item.fact] || item.fact) : item.fact);
               if (currentRound.length === 4 && answeredIds.size === 4 && solvedIds.size < 4) {
                 renderBoard();
                 return;
@@ -5893,7 +5973,7 @@
       toggleReviewsBtn.parentElement.style.display = "none";
     }
   </script>
-  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+  
 
 <script>
     (function() {
@@ -5930,8 +6010,9 @@
       const totalCount = cards.length;
 
       function scoreCard(card, query) {
-        const text = (card.textContent || "").toLowerCase();
-        const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const text = ((card.textContent || "") + " " + (card.querySelector(".place-meta")?.dataset.en || "") + " " + (card.querySelector(".place-meta")?.dataset.es || "")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+        const aliases = {hamburguesa:"burger",hamburguesas:"burger",barbacoa:"bbq",carne:"steak",carnes:"steak",mexicana:"mexican",mexicano:"mexican",picante:"spicy",india:"indian",indio:"indian",desayuno:"breakfast",panaderia:"bakery",postre:"dessert",postres:"dessert",dulces:"dessert",pastel:"pie",tarta:"pie"};
+        const terms = query.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/\s+/).filter(Boolean).map(t=>aliases[t]||t);
         if (!terms.length) return 0;
         let score = 0;
         for (const t of terms) {
@@ -5955,7 +6036,7 @@
             c.style.order = "";
           });
           if (statusEl) {
-            statusEl.textContent = `Showing all ${totalCount} food spots in category order. Type a craving above to sort by best match.`;
+            statusEl.textContent = window.wsText(`Showing all ${totalCount} food spots in category order. Type a craving above to sort by best match.`, `Mostrando los ${totalCount} restaurantes en orden de categoría. Escribe lo que se te antoja para ordenarlos por coincidencia.`);
           }
           return;
         }
@@ -5969,7 +6050,7 @@
             c.style.order = "";
           });
           if (statusEl) {
-            statusEl.textContent = `No exact match for "${query}" — showing all ${totalCount} food spots.`;
+            statusEl.textContent = window.wsText(`No exact match for "${query}" — showing all ${totalCount} food spots.`, `No hay coincidencias exactas para "${query}". Mostrando los ${totalCount} restaurantes.`);
           }
           return;
         }
@@ -5982,7 +6063,7 @@
           m.card.style.order = String(rank);
         });
         if (statusEl) {
-          statusEl.textContent = `Showing ${matches.length} match${matches.length === 1 ? "" : "es"} for "${query}".`;
+          statusEl.textContent = window.wsText(`Showing ${matches.length} match${matches.length === 1 ? "" : "es"} for "${query}".`, `${matches.length} coincidencia${matches.length === 1 ? "" : "s"} para "${query}".`);
         }
       }
 
@@ -5993,7 +6074,7 @@
       });
       document.querySelectorAll(".craving-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
-          const val = chip.dataset.craving || "";
+          const val = window.woodlandSpanish() ? (chip.dataset.cravingEs || chip.dataset.craving || "") : (chip.dataset.craving || "");
           if (input) input.value = val;
           applyCraving(val);
         });
@@ -6189,8 +6270,8 @@
   var dropBtn = document.getElementById("quick-attractions-btn");
   if (!btn) return;
 
-  btn.setAttribute("aria-label", "Jump to top of site");
-  btn.textContent = "↑ Top";
+  btn.setAttribute("aria-label", window.wsText("Jump to top of site","Volver al inicio de la página"));
+  btn.textContent = window.wsText("↑ Top","↑ Inicio");
 
   function syncVisibility() {
     btn.classList.toggle("visible", window.scrollY > 420);
@@ -6344,6 +6425,14 @@
         { src: "Flower_029.jpeg", fallback: "", cat: "flowers", title: "Flower #29", caption: "Sanctuary garden bloom", placeholderOnly: false }
       ];
 
+      if (window.woodlandSpanish()) {
+        const captions = {"Wooded stone patio fire pit & lounge chairs":"Brasero de piedra y tumbonas en patio arbolado","Shaded stone path along the backyard garden":"Sendero de piedra sombreado junto al jardín trasero","Outdoor dining table & red umbrella beside the house":"Mesa de comedor al aire libre y sombrilla roja junto a la casa","Wide patio view with lounge seating & wooded backdrop":"Vista amplia del patio con asientos y árboles al fondo","Outdoor dining set & garden view under the red umbrella":"Comedor al aire libre y vista al jardín bajo la sombrilla roja","Exterior & driveway approach":"Exterior y acceso para vehículos","Entryway & interior view":"Entrada y vista interior","Bedroom suite":"Suite con dormitorio","Bath & vanity":"Baño y tocador","Double vanity & mirror":"Tocador doble y espejo","Dining & living space":"Comedor y sala de estar","Guest bedroom":"Dormitorio de invitados","Soaking tub & bath":"Bañera profunda y baño","Bedroom with window view":"Dormitorio con vista por la ventana","Loft & bunk/twin area":"Altillo y zona de literas y camas individuales","Interior view":"Vista interior","Koi pond aquatic garden":"Jardín acuático con estanque de koi","Indoor swim spa wellness room":"Sala de bienestar con spa de natación cubierto","Sanctuary garden bloom":"Flor del jardín del santuario"};
+        const titles = {"Patio Fire Pit":"Brasero del patio","Garden Walkway":"Sendero del jardín","Patio Dining":"Comedor en el patio","Backyard Patio":"Patio trasero","Umbrella Table":"Mesa con sombrilla"};
+        PHOTOS.forEach(p => {
+          p.title = titles[p.title] || p.title.replace(/^House #/,"Casa n.º ").replace(/^Koi & Fish #/,"Koi y peces n.º ").replace(/^Swim Spa #/,"Spa de natación n.º ").replace(/^Flower #/,"Flor n.º ");
+          p.caption = captions[p.caption] || p.caption;
+        });
+      }
       const PALETTES = {
         exterior: ["#294a39", "#7c8d77", "#f8f7f2"],
         spa:      ["#1d392c", "#5b7c6d", "#fff8cf"],
@@ -6402,7 +6491,7 @@
 
         grid.innerHTML = visibleEntries.map(({ p, i }, seqIdx) => {
           const seqNum = seqIdx + 1;
-          const displayTitle = p.cat === "flowers" ? `Flower #${seqNum}` : p.title;
+          const displayTitle = p.cat === "flowers" ? `${window.wsText("Flower #","Flor n.º ")}${seqNum}` : p.title;
           const ariaLabel = `${displayTitle}: ${p.caption}`;
           return `
             <button type="button" class="gallery-tile" data-idx="${i}" aria-label="${ariaLabel}">
@@ -6418,8 +6507,8 @@
         const visible = PHOTOS.filter((p) => activeFilter === "all" || p.cat === activeFilter).length;
         if (countEl) {
           countEl.textContent = activeFilter === "all"
-            ? `32 actual photos`
-            : `${visible} photos in this category`;
+            ? window.wsText("32 actual photos","32 fotos reales")
+            : window.wsText(`${visible} photos in this category`, `${visible} fotos en esta categoría`);
         }
 
         grid.querySelectorAll(".gallery-tile").forEach((tile) => {
@@ -6433,9 +6522,9 @@
         const list = getActiveList();
         lbStrip.innerHTML = list.map(({ p, i }, seqIdx) => {
           const seqNum = seqIdx + 1;
-          const displayTitle = p.cat === "flowers" ? `Flower #${seqNum}` : p.title;
+          const displayTitle = p.cat === "flowers" ? `${window.wsText("Flower #","Flor n.º ")}${seqNum}` : p.title;
           return `
-            <button type="button" class="ws-lb-thumb${i === currentIdx ? " active" : ""}" data-idx="${i}" aria-label="View ${displayTitle}">
+            <button type="button" class="ws-lb-thumb${i === currentIdx ? " active" : ""}" data-idx="${i}" aria-label="${window.wsText("View","Ver")} ${displayTitle}">
               <img src="${getPhotoSrc(p, i)}" alt="${displayTitle}" loading="lazy" onerror="this.style.opacity='0.25';" />
             </button>
           `;
@@ -6470,7 +6559,7 @@
         const pos = Math.max(0, list.findIndex((entry) => entry.i === currentIdx));
         const { p, i } = list[pos];
         const seqNum = pos + 1;
-        const displayTitle = p.cat === "flowers" ? `Flower #${seqNum}` : p.title;
+        const displayTitle = p.cat === "flowers" ? `${window.wsText("Flower #","Flor n.º ")}${seqNum}` : p.title;
         zoomed = false;
         lbImg.classList.remove("zoomed");
         lbZoom?.classList.remove("active");
@@ -6830,10 +6919,11 @@
         var info = WEATHER_MAP[code] || ["🌤️", "Current"];
         if (iconEl) iconEl.textContent = info[0];
         tempEl.textContent = temp + "°F";
-        condEl.textContent = info[1];
+        const esWeather = {"Clear":"Despejado","Mostly Clear":"Mayormente despejado","Partly Cloudy":"Parcialmente nublado","Overcast":"Nublado","Foggy":"Niebla","Rime Fog":"Niebla helada","Light Drizzle":"Llovizna ligera","Drizzle":"Llovizna","Heavy Drizzle":"Llovizna intensa","Light Rain":"Lluvia ligera","Rain":"Lluvia","Heavy Rain":"Lluvia intensa","Freezing Rain":"Lluvia helada","Light Snow":"Nieve ligera","Snow":"Nieve","Heavy Snow":"Nieve intensa","Snow Grains":"Granos de nieve","Rain Showers":"Chubascos","Heavy Showers":"Chubascos intensos","Snow Showers":"Chubascos de nieve","Thunderstorm":"Tormenta eléctrica","T-Storm w/ Hail":"Tormenta con granizo","Severe T-Storm":"Tormenta eléctrica intensa","Current":"Actual"};
+        condEl.textContent = window.wsText(info[1], esWeather[info[1]] || "Actual");
       })
       .catch(function() {
-        condEl.textContent = "Unavailable";
+        condEl.textContent = window.wsText("Unavailable","No disponible");
       });
   }
 
@@ -6879,7 +6969,7 @@
       current.appendChild(logo.cloneNode(true));
     }
     var span = document.createElement("span");
-    span.textContent = label;
+    span.textContent = href ? label : window.wsText(label,"Elige una plataforma de reservas…");
     current.appendChild(span);
 
     if (launchBtn) {
@@ -6887,7 +6977,7 @@
         launchBtn.style.display = "none";
       } else {
         launchBtn.href = href;
-        launchBtn.textContent = "OPEN " + label.toUpperCase() + " →";
+        launchBtn.textContent = window.wsText("OPEN ","ABRIR ") + label.toUpperCase() + " →";
         launchBtn.style.display = "inline-flex";
       }
     }
@@ -6926,5 +7016,69 @@
 })();
 </script>
 
+<script id="woodland-spanish-static">
+(function () {
+  if (!window.woodlandSpanish()) return;
+  function lock(el) { el.setAttribute("translate","no"); el.classList.add("notranslate"); }
+  document.querySelectorAll(".place-meta[data-es]").forEach(el => { el.dataset.en = el.textContent; lock(el); el.textContent = el.dataset.es; });
+
+  const categories = {"attractions":"Atracciones cercanas","shopping":"Compras","wineries":"Bodegas","parks":"Actividades al aire libre y parques","bars":"Bares y música en vivo","food":"Restaurantes y comida","coffee-bakery":"Cafeterías y panaderías","campus":"Campus, trabajo y deportes","downtown":"Centro de Columbus","airports":"Aeropuertos locales","national":"Eventos de Ohio","all":"Mostrar todos los lugares"};
+  function set(selector, value) { document.querySelectorAll(selector).forEach(el=>{lock(el); el.textContent=value;}); }
+  function attr(selector, name, value) { document.querySelectorAll(selector).forEach(el=>el.setAttribute(name,value)); }
+  for (const [key,label] of Object.entries(categories)) {
+    set('#quick-attractions-menu [data-filter="'+key+'"]', label);
+    set('.area-group[data-category="'+key+'"] .area-group-title', label);
+  }
+  set('#quick-attractions-menu a[href="#kids-quiz-game"]',"Cuestionario de naturaleza");
+  set('#local-area .section-divider h2',"Ubicaciones y distancias");
+  set('#local-area-close-btn',"Cerrar");
+  set("label[for=craving-input]","¿Qué se te antoja?");
+  set("#craving-clear","Restablecer");
+  attr("#craving-input","placeholder","p. ej., comida mexicana, pizza, barbacoa, hamburguesas, desayuno, postres...");
+  attr("#craving-input","aria-label","¿Qué se te antoja?");
+  attr(".craving-chips","aria-label","Sugerencias rápidas");
+  const chips = {"pizza":["Pizza","pizza"],"burger":["Hamburguesas","hamburguesas"],"bbq steak":["Barbacoa y carnes","barbacoa carne"],"mexican margaritas":["Comida mexicana","mexicana margaritas"],"spicy indian":["Picante / comida india","picante india"],"breakfast diner":["Desayuno / restaurante","desayuno"],"bakery dessert pie":["Panadería y dulces","panadería postres"]};
+  document.querySelectorAll(".craving-chip").forEach(el=>{const data=chips[el.dataset.craving]; if(data){lock(el);el.textContent=data[0];el.dataset.cravingEs=data[1];}});
+  set("#craving-status","Mostrando todos los restaurantes. Escribe lo que se te antoja para ordenarlos por coincidencia.");
+  const reviews=document.getElementById("toggle-reviews"); if(reviews){const count=document.querySelectorAll("#reviews .review").length;reviews.textContent=`Ver las ${count} reseñas`;}
+  attr("#gallery .gallery-filters","aria-label","Filtrar fotos de la propiedad");
+  set("#events-title h2","Calendario de eventos");
+  set("#events-calendar-section .cal-bleed-inner > .meta","Busca eventos de 2026–2027 por fecha o palabra clave.");
+  set(".cal-date-picker-label","Ir a cualquier fecha");
+  set("#spa-cal-all","TODOS");
+  attr(".cal-date-picker","aria-label","Ir a cualquier fecha");
+  attr("#spa-pick-day","aria-label","Seleccionar día");
+  attr("#spa-pick-month","aria-label","Seleccionar mes");
+  attr("#spa-pick-year","aria-label","Seleccionar año");
+  attr("#spa-cal-prev","aria-label","Mes anterior");
+  attr("#spa-cal-next","aria-label","Mes siguiente");
+  attr("#spa-cal-all","aria-label","Mostrar todos los eventos");
+  attr("#spa-cal-grid","aria-label","Calendario mensual");
+  attr("#spa-cal-search","placeholder","Buscar eventos de 2026–2027, golf, carreras, festivales...");
+  attr("#spa-cal-search","aria-label","Buscar");
+  set('[data-sky="day"]',"Día");set('[data-sky="eve"]',"Atardecer");set('[data-sky="night"]',"Noche");
+  attr(".hero-sky-choices","aria-label","Elegir momento del día");
+  document.querySelectorAll("#spa-events-calendar,#craving-status,#craving-input,#ws-gallery-grid,#gallery-count,#ws-lb-caption,#ws-lb-strip,#ws-lb-img,#hero-weather-cond,#avail-dd-current,#avail-launch-btn,#toggle-reviews,#menu-top-btn").forEach(lock);
+  attr("#ws-lightbox","aria-label","Visor de fotos de la propiedad");
+  set("#ws-lb-close","✕ Cerrar");set("#ws-lb-play","Presentación");set("#ws-lb-zoom","Ampliar");
+  attr("#ws-lb-close","aria-label","Cerrar visor de fotos");attr("#ws-lb-prev","aria-label","Foto anterior");attr("#ws-lb-next","aria-label","Foto siguiente");attr("#ws-lb-strip","aria-label","Tira de fotos");
+  set('[data-gfilter="all"]',"Todas (32)");set('[data-gfilter="exterior"]',"Casa y exteriores");set('[data-gfilter="spa"]',"Spa de natación y estanque");set('[data-gfilter="rooms"]',"Habitaciones y altillo");set('[data-gfilter="flowers"]',"Flores (11)");
+  const historyItems = [["Fundación de Delaware y manantiales de azufre","Delaware, OH · Fundada en 1808","Trazada en 1808 por Moses Byxbe y Henry Baldwin alrededor de manantiales minerales de azufre, Delaware se convirtió en una histórica ciudad universitaria junto al río, con Ohio Wesleyan University como institución central."],["Corredor de Klondike Road","Oeste del condado de Delaware","Situada en el borde rural occidental del condado de Delaware, entre los valles de los ríos Olentangy y Scioto, Klondike Road está a pocos minutos de Bellpoint, del patrimonio galés de Radnor y de cruces históricos de los ríos."],["Rutas en auto desde Klondike Rd","Itinerarios patrimoniales","Ruta A (~2,5 h): Klondike Rd → SR 257 South → Bellpoint → Lucy Depp Settlement → O'Shaughnessy Reservoir → centro de Delaware. Ruta B (~3 h): patrimonio presidencial y de las tropas USCT de la Guerra Civil. Ruta C (~4,5 h): Highbanks Earthworks, Africa Rd y Newark Earthworks."],["Rutherford B. Hayes Birthplace","17 E. William St, Delaware","Lugar de nacimiento del 19.º presidente de Estados Unidos (4 de octubre de 1822), con una estatua conmemorativa en William St y Sandusky St."],["Camp Delaware (marcador 2-21)","Río Olentangy / S. Sandusky St","Establecido en 1862; en 1863 sirvió como importante campamento de reunión y entrenamiento de reclutas afroamericanos de la Unión, incluido el 127.º OVI (5.º USCT)."],["Templar Hall (Douglass y Sherman)","Distrito comercial del centro","Conmemora el discurso de Frederick Douglass del 6 de junio de 1856 en el tercer piso de Templar Hall, donde también habló el general William Tecumseh Sherman."],["University Hall y Gray Chapel","Ohio Wesleyan University","Terminado en 1893 en arenisca de Amherst con un campanario de 148 pies, cerca del manantial natural Sulphur Spring, donde Hayes conoció a Lucy Webb."],["Old City Hall y Opera House","Centro de Delaware","Inaugurado en 1882, con una torre de reloj de 92 pies y una sala de ópera de 1,050 asientos en el segundo piso."],["Pluggy's Town y los cofundadores","Olentangy Bluffs y Courthouse Sq.","Honra la aldea del jefe mingo Pluggy de la década de 1770 (unos 300 habitantes) y a los cofundadores Moses Byxbe y Henry Baldwin."],["Harrison Trail y Gooding House (marcador 17-21)","US-23 / corredor del Olentangy","Ruta de suministros de la Guerra de 1812 vinculada al general William Henry Harrison, junto a la taberna de diligencias Gooding de 1827, conocida como \"The Halfway House\"."],["Pioneer Radio Telescope — \"The Big Ear\" (marcador 1-21)","Zona de Olentangy River Rd","Lugar del observatorio de la Universidad Estatal de Ohio del Dr. John D. Kraus, que registró la señal \"Wow!\" en 1977."],["Highbanks Earthworks (marcador 21-21)","9466 Columbus Pike, Lewis Center","Contiene túmulos de la cultura Adena (800 a. C.–100 d. C.) y un recinto de tierra de la cultura Cole del período Woodland tardío (800–1300 d. C.)."],["Lucy Depp Park (marcador 20-21) y Africa Community (marcador 6-21)","Sur del condado de Delaware / Orange Twp.","Conmemora el asentamiento de Abraham Depp de la década de 1830 y las paradas del Ferrocarril Subterráneo junto al río Scioto y Alum Creek."],["Patrimonio galés de Radnor (marcador 11-21) y Bellpoint (marcador 16-21)","Noroeste del condado de Delaware","Destaca el asentamiento galés de Radnor de 1803, su pórtico funerario y Bellpoint, en la confluencia del río Scioto y Mill Creek."],["Sunbury Town Hall (marcador 9-21)","Sunbury Square","Construido en 1868, es un punto central de una histórica plaza de estilo Nueva Inglaterra y antigua estación de diligencias."],["Olentangy Caverns y refugio indígena","Condado de Delaware · Cerca de Klondike Rd y US-23","Sistema natural de cavernas de piedra caliza en el valle del Olentangy (a unas 14 millas de la propiedad), asociado en la tradición local con el refugio de los wyandot y otros pueblos indígenas antes de su desarrollo turístico."],["Cultura Adena y sus constructores (c. 800 a. C.–100 d. C.)","Centro y sur de Ohio · Tradición Woodland","Constructores indígenas del período Woodland temprano que levantaron túmulos funerarios cónicos, recintos circulares de tierra y sitios ceremoniales por todo el valle de Ohio, y elaboraron figuras de mica, tablillas grabadas y adornos de cobre."],["Conexión Hopewell y Newark Earthworks","Newark, OH (~42 millas al E · Sitio UNESCO)","Continúa las tradiciones anteriores de construcción en tierra del período Woodland con recintos geométricos monumentales (Octagon y Great Circle, c. 100 a. C.–400 d. C.) alineados con ciclos lunares y solares."],["Harding Presidential Library y Tomb","Marion, OH (~22 millas al N)","Monumento circular griego de mármol blanco que alberga al presidente Warren G. Harding y a la primera dama Florence Harding."],["Worthington Historic District","Worthington, OH (~18 millas al S)","Trazado en 1803, con aceras de ladrillo y Orange Johnson House de 1811."],["Franklinton y Camp Chase","Columbus, OH (~30 millas al S)","Asentamiento fundacional del centro de Ohio de 1797 y lugar de un cementerio de la Guerra Civil de la Unión y la Confederación."],["Newark Earthworks (UNESCO) y Bellefontaine","Newark (~42 millas al E) · Bellefontaine (~45 millas al O)","Construcciones geométricas de tierra de la cultura Hopewell (100 a. C.–400 d. C.) y la calle de concreto más antigua de Estados Unidos (Court Ave, 1891)."]];
+  document.querySelectorAll("#history-section .history-item").forEach((el,i)=>{
+    const pack=historyItems[i]; if(!pack)return;
+    ["strong",".history-loc","p"].forEach((sel,j)=>{const child=el.querySelector(sel);if(child){lock(child);child.textContent=pack[j];}});
+  });
+  set("#history-section h2","Historia: Delaware, Ohio y el corredor de Klondike Road");
+  set("#history-section .meta","Marcadores históricos, recorridos patrimoniales y contexto local de la guía Delaware County Historic Markers Guide.");
+  set("#history-close-btn","Cerrar");
+  ["Klondike y Delaware","Centro (0–5 millas)","Condado y marcadores (5–15 millas)","Adena y Serpent Mound","Región y rutas"].forEach((label,i)=>{const el=document.querySelectorAll(".history-tab")[i];if(el){lock(el);el.textContent=label;}});
+  attr("#history-section","aria-label","Historia de Delaware, Ohio y Klondike Road");
+  attr(".history-tabs","aria-label","Temas históricos");
+  const quiz = document.getElementById("kids-quiz-game");
+  if (quiz) { lock(quiz); quiz.setAttribute("aria-label","Cuestionario de naturaleza sobre fauna y jardín"); }
+  document.getElementById("kids-quad-board")?.setAttribute("aria-label","Cuatro secciones del cuestionario");
+})();
+</script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body>
 </html>
