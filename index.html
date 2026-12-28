@@ -2276,6 +2276,25 @@
     }
 
   
+    /* Koi pond introduction beneath the main hero */
+    .hero-koi-intro {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 20px 6px;
+      text-align: left;
+    }
+    .hero-koi-intro h2 {
+      margin: 0 0 4px;
+      font: 600 clamp(20px, 3vw, 26px)/1.2 var(--serif);
+      color: var(--green);
+    }
+    .hero-koi-intro p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
     /* Horizontal utility bar below the hero image: Weather | Language | Sky Time */
     .hero-utility-bar-wrap {
       max-width: 1080px;
@@ -2438,6 +2457,11 @@
     </div>
   </section>
 
+  <section class="hero-koi-intro" aria-labelledby="hero-koi-title">
+    <h2 id="hero-koi-title">Private Koi Pond</h2>
+    <p id="hero-koi-description">A serene boulder-lined aquatic garden to reflect, unwind, and connect with nature.</p>
+  </section>
+
   <div class="hero-utility-bar-wrap" id="hero-utility-bar">
     <div class="hero-utility-bar">
       <div class="lang-switcher" id="lang-switcher" aria-label="Language selector">
@@ -2536,7 +2560,7 @@
       <article class="showcase-card">
         <img src="koi.jpg" alt="Private koi pond surrounded by stone and greenery at the vacation rental" loading="lazy" decoding="async" />
         <h3>Private Koi Pond</h3>
-        <p>A serene aquatic garden to reflect, unwind, and connect with nature.</p>
+        <p id="showcase-koi-description">A serene boulder-lined aquatic garden to reflect, unwind, and connect with nature.</p>
       </article>
       <article class="showcase-card">
         <img src="swim_spa.jpg" alt="Private indoor swim spa in a warm cedar room in Delaware, Ohio" loading="lazy" decoding="async" />
@@ -7129,6 +7153,8 @@
   function attr(selector, name, value) { document.querySelectorAll(selector).forEach(el=>el.setAttribute(name,value)); }
   set(".hero-eyebrow","Casa vacacional privada · Delaware, Ohio · Cerca de Columbus, Ohio");
   set(".hero-desc","Descubre una casa vacacional privada en Delaware, Ohio, con spa de natación cubierto, estanque de koi y patio arbolado. Alquila nuestra casa para una escapada relajante cerca de Columbus.");
+  set("#hero-koi-title","Estanque privado de koi");
+  set("#hero-koi-description, #showcase-koi-description","Un sereno jardín acuático bordeado de grandes rocas para reflexionar, relajarse y conectar con la naturaleza.");
   set("#rental-booking-title","Alquila nuestra casa");
   set("#rental-booking-description","Encuéntranos en Airbnb. Reserva tu casa vacacional a través de Evolve.");
   set("#gallery .section-divider h2","Galería de la casa vacacional");
