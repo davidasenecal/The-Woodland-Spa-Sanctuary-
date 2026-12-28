@@ -2902,7 +2902,7 @@
 
     renderCalendar();
 
-    // Show first 4 reviews by default to keep mobile scrolling light
+    // Show first 6 reviews by default to keep mobile scrolling light
     const reviewCards = Array.from(document.querySelectorAll("#reviews .review"));
     const toggleReviewsBtn = document.getElementById("toggle-reviews");
     const INITIAL_REVIEWS = 6;
@@ -4202,12 +4202,222 @@
     <div id="reviews" style="display:block;visibility:visible;scroll-margin-top: calc(var(--header-h) + 22px);">
     <div class="section-divider"><h2>Guest Reviews</h2></div>
     <section class="card" id="reviews-card">
-      <p class="meta" style="margin-top:-0.4rem;">118+ guest reviews across platforms · Selected verified 5-star guest reviews.</p>
+      <p class="meta" id="reviews-count-meta" style="margin-top:-0.4rem;">118 guest reviews and ratings · Most recent first</p>
       <div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+        <article class="review">
+          <div class="review-head"><span>Heidi</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Reviewed Nov 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>This was an amazing choice for a family gathering of 11. Spacious and comfortable! We hosted Thanksgiving and were able to make all the traditional meal items with no problem. The table was perfect for us all and for the games that followed. Our host was helpful when questions arose and quickly solved technology issues we were having. The spa was used on a daily basis. We all agreed to come back again !</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Heidi</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Nov 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Me and my family loved every thing about this house down to the art on the wall definitely stay here again go to meet the owners and very nice ppl thk you for making our first family vacation the best ever</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Jodie</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Nov 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Completely perfect in every way!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Joshua</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Oct 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>We had a wonderful time here celebrating our anniversary! The house was absolutely beautiful! My husband and I really enjoyed and appreciated the beautiful the koi pond. The swim spa was great. Definitely an amazing stay.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Nicholas</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Oct 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>was great!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Shelby</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Oct 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>So beautiful!!! Felt like staying at a resort</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Laura</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Oct 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>The location was beautiful. The picture were accurate, however the sleeping accommodations were off compared to what we were expecting. We had a group of 10 and the number of sleeping arrangements were with 2 people per bed or using each couch and chair...which made it weird so we sent two staff to a hotel so they felt comfortable. There were also a few uneven areas...walking from the master suite bathroom to the bedroom there a inch and a half step up. It&#39;s not mark and very unnoticeable until you kick the step and stumble into the room. I honestly thought I broke two or three toes. The showers and spa were AMAZING.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Christi</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Sep 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Romina’s house is amazing! The pictures are exactly how the house is inside and out… it is clean, comfortable, spacious, very relaxing and perfect for our girls trip – party of five. The kitchen and bathrooms are stocked with anything you would need. The beds are very comfortable, outside area is so peaceful, and the Jacuzzi swim tub is cherry on the top.
+Romina is quick to respond and has thought of everything to make our stay feel like home… we did not want to leave! Highly recommend!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Ben</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Sep 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Excellent location and experience. What a beautiful home and decorated so elegantly! Perfectly stocked with everything you want and need for an amazing stay. Excellent instructions and responsive hosts.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Andrew</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Sep 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>We enjoyed our stay. It will be a place we return to as wew make trips back to the area. Good spot for a family time. We had a fire in the firepit, grilled out and had a relaxing, good time. Plenty of space. Clean and well stocked. Thank you!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Michael</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Aug 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>What a great house and host! Perfect if you are heading to the zoo. I 100% recommend this house.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Trey</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Reviewed Aug 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>It was a very nice house in a very nice area! Had a blast!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Amy</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jul 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>This is an absolutely beautiful home. The owner is very responsive and answered texts
+Within 15 minutes. The ambiance is so unique and so pretty you can just sit for hours gazing at the furniture and pictures inside, or the beautiful flower garden and koi pond outside.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Adam</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jul 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Romina’s place was distinctive, quiet, and very well put together. The interior design had real character, the koi pond added to the setting, and our kids loved the house—especially the large jacuzzi tub.
+It’s an easy drive to the Columbus Zoo, shopping, restaurants, and other top attractions, though downtown and the major suburbs are still about 20–25 minutes away.
+The house had everything we needed for a comfortable stay, including a well-equipped kitchen, comfortable beds, and plenty of thoughtful touches.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Jonel</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jul 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Came here for a family vacation to the zoo. Perfect location. We felt welcomed. Host had a welcome basket of goodies waiting for us. There was an information binder on things in the house along with local things nearby. The artwork and decor was beautiful. We had a wonderful time. It was very peaceful sitting outside also. The house was very roomy for the eight of us. We did not feel like we were tripping over each other. Plenty of space. Several bathroom amenities made the bathing experience enjoyable. Finally, the swim spa was delightful for relaxing and exercising. It was an added bonus to our stay.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Patti Ann</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jul 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Worked very well for families. Master bedroom for grandparents, two accommodations with two distinct sleeping areas for parents and children. Note master bedroom and bath didn’t have windows as it’s built into a hillside. It didn’t bother me at all- nice and dark for sleeping.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Ride M.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Stayed Jul 2026</div>
+          <p class="meta" style="margin:0;">Rating only · No written comment</p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Michael C.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Stayed Jul 2026</div>
+          <p class="meta" style="margin:0;">Rating only · No written comment</p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Timothy</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jun 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>House was amazing. Beautiful inside and outside surroundings. Set up was great for large or small groups with lots of room inside and out. Will definitely be back to stay if we are in the area again.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Venkateshwaran</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jun 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Romina was an exceptional host, and the place was simply breathtaking. It was nestled amidst nature, offering a serene and peaceful atmosphere. [booking platform] provided all the necessary amenities, including spacious bedrooms that were perfect for families. The outdoor space was an excellent spot to relax and unwind, and the spa was an added bonus. We had the pleasure of staying there during our wedding week and it was an amazing experience. Our family had a wonderful time and we were able to unwind after a hectic week of planning and preparing for our wedding. We would definitely recommend this place to anyone looking for a quiet and comfortable stay that’s close to nature and the city if needed.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Brandon S.</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Stayed Jun 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful setting. Swim spa was super nice. Lots of extras in the kitchen. Baths well stocked as well. The only complaint were the pillows were too hard for our liking. For those of you with little ones.... the stairs aren&#39;t really suitable for typical baby gates. Lots of room to spread out.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Jessica</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Reviewed May 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>We had a good stay and felt the house worked well for our group of adults and children. The outdoor space was great and the swim spa was fantastic. We also appreciated the provided cleaning supplies, dish soap, and laundry pods.
+A few issues kept this from being a 5-star stay. The kitchen was missing several basic items for meal prep, including cutting boards, a peeler, and usable knives. The cookware was also heavily scratched and should be replaced. We encountered an ant problem in the kitchen, and the WiFi only worked well in certain areas of the house. There were also fewer bath and pool towels than expected based on the listing. The refrigerator water/ice dispenser was not working, despite a note at the fridge stating it was disclosed in the listing (we were unable to find that information). Finally, there were numerous strong air fresheners throughout the house that several members of our group found extremely overwhelming. Overall, a good stay with great outdoor amenities</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Hannah</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed May 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautifully and artfully decorated, spacious and clean, plenty of information available and accessible. I spent two months looking for an [booking platform] in the 4hr radius which met my rather picky requirements and was not disappointed! Everybody who came gave the place two thumbs up!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Sean</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed May 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Me and my buddies got the place for a nice relaxing place to lay our heads after each night at our music festival it was just the perfect quite retreat from the wild crazy loud fun we had at sonic temple each night! Thank you for welcoming us into your beautiful house it was an incredible stay and we hope to be able to stay again when we come back!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Lisa</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed May 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful setting!! Swim spa was awesome.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Melissa</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Apr 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>The place was absolutely beautiful and peaceful! Can’t wait to return.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Krishna</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Apr 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Great place to stay, host was so nice and helpful in giving local recommendations!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Corinne P.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Stayed Apr 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful, clean and well stocked home in a peaceful setting! We thoroughly enjoyed our stay and were pleasantly surprised at how secluded it felt while still having groceries, gas etc close by. Things like spices, paper towels/TP, cooking needs, towels were all stocked. If you plan to visit the zoo, it was a charming drive along the river- took us maybe 20 min to get there. I’m in PT for a shoulder injury so the swim spa was an excellent way to get some light exercise in. Host was responsive and helpful throughout our stay as well! We are hoping to have reason to visit Columbus in the future so we can stay here again!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Ryan</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Mar 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Amazing host and house loved the property and hospitality and gifts they left for us definitely staying there again in the near future!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Hannah</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Feb 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Loved our weekend stay here, very clean and the host was nice!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Viktoriia</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jan 2026</div>
+          <p style="margin:0;white-space:pre-line;"><em>Our Christmas holidays were wonderful thanks to Romina&#39;s house. My friends and I had everything we needed to just relax and not worry about anything. The inside is spacious and stylishly furnished (a little riddle from us to future guests: try to find a wolf in the house; just one, not two). Special thanks for the Christmas tree! If you are looking for a house to just have a good time together, then you should definitely try this option. For example, we stocked up on food beforehand, didn&#39;t go anywhere and during the days we just enjoyed a warm stay in the house with all the necessary amenities, and even the public hot tub and the private one also! We definitely recommend it and maybe we will come back again someday!</em></p>
+        </article>
         <article class="review">
           <div class="review-head"><span>Stephanie</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
           <div class="review-sub">Stayed Dec 2025</div>
           <p style="margin:0;"><em>Everything you need for a lovely getaway! Beds are super comfortable, plenty of space for a family, close to downtown Delaware (try Ciao cappuccino and gelato), quiet and wonderful.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Sherry</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Dec 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>The host provided an excellent stay for our family. The setting was perfect for creating lasting memories. The home was welcoming and warm, and the host seemed to think of every detail. We immediately felt at ease upon arrival and the home was clean and well decorated for guests. I am picky about where I stay, and this was definitely worth the price point. The kitchen had all of the amenities we needed and then some. The beds were comfortable and the seating throughout the home provided a wonderful opportunity to gather and connect. The layout of the home is perfect for a get away and the surroundings are peaceful. The swim spa/hot tub was a unique experience and it was clean, well-maintained, and spacious. Thank you for providing a wonderful experience!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Cody</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Dec 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>Wonderful stay in a. Immaculate home!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>James</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Dec 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>We had a great stay. Very clean and comfortable.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Luke</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Dec 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>It was a nice place. The swim spa was very nice. The host lives right beside the house. The house was adequately equipped. Would be a great place to stay if you want to go to the Columbus Zoo.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Allison</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Nov 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>We celebrated my 45th Birthday and it was perfect. The home is very spacious and beautiful! The huge hot tub / swim spa was the biggest swim spa than I have ever seen. We will definitely be booking another long weekend very soon! Thank You for sharing your home with us.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Lynnea</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Nov 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>I am grateful we found this place! The host was exceptionally thoughtful and helpful. When we needed assistance with anything, the host came to our rescue right away. I did not personally have the opportunity to enjoy the swim spa or the bathroom bathtub with jets... if we come back, I will definitely make time for them! With any [booking platform], bring ice and water; however, this home has an icemaker and filtered water. There are nice black makeup towels as well, which are always a great touch! The home felt like a home away from home! The home was very comfortable. Highly recommend! My family made lots of memories here! Thank you for a wonderful stay!!!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Gina</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Nov 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful house!! Loved every minute of our stay!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Timothy</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Oct 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>Our stay here was amazing! The house and garden are so gorgeous. We took our daughters, aged 10 and 5, and they had so much fun between the swim spa, the bathtubs and showers, the koi pond, and playing hide and seek. It was just what we needed. It is very quiet, and Romina is a wonderful host. She was very sweet and responded to any questions very quick. Even though she lives on site, we didn’t see her during our stay, and she even offered to come show us how to operate the swim spa. 10/10 recommend. You will love it!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Lisa</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Oct 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>The home was absolutely stunning! Romina was helpful and friendly. It was a very relaxing peaceful stay for our family. We thoroughly enjoyed the swim spa as well!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Denise</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Reviewed Oct 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>The swim spa was awesome! We enjoyed our stay and had a very relaxing time.</em></p>
         </article>
         <article class="review">
           <div class="review-head"><span>Marilyn</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
@@ -4222,10 +4432,30 @@
           <div class="reply"><strong>Management Response:</strong> Glad the home and location worked so well for the stay.</div>
         </article>
         <article class="review">
+          <div class="review-head"><span>Erin</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Sep 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>Everything was as described in the listing. Host was very responsive. We enjoy our stay here!</em></p>
+        </article>
+        <article class="review">
           <div class="review-head"><span>Chancie</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
           <div class="review-sub">Stayed Aug 2025</div>
           <p style="margin:0;"><em>Beautiful house! Comfortably slept my family, amazing showers, fast and helpful host responses.</em></p>
           <div class="reply"><strong>Management Response:</strong> Glad the home fit the family well and responses were helpful.</div>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Ronald</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Aug 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>Romina was a great host. The house was beautiful and perfect for our multi family vacation. the drive to the Columbus Zoo and Zoombezi Bay was very easy as it avoids highways and was a straight shot when you left the driveway. the house was stocked with everything needed to do our meals.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Wilfred</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jul 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>Enjoyed our stay. The place is as described and as shown in the photos. Owner, Romina, is very responsive and cares about the guests. A nice secluded place, yet not too far from Dublin which has great restaurants and breweries. Kids loved the swim spa. Hope to stay again!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Tony K.</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Stayed Jul 2025</div>
+          <p class="meta" style="margin:0;">Rating only · No written comment</p>
         </article>
         <article class="review">
           <div class="review-head"><span>Janet</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
@@ -4234,15 +4464,368 @@
           <p style="margin:0;"><em>Great place. Kids loved the koi pond and swim spa.</em></p>
         </article>
         <article class="review">
+          <div class="review-head"><span>Shawn</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jun 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>Great long weekend, clean and a great place to relax. My daughters loved the bunk beds and the swim spa. Would definitely say again</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Matt</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jun 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>The place was very nice and as described. The owner does live on site, but isn&#39;t an issue. The only problem with the whole stay wasn&#39;t a problem with the home, but the power was out in the whole area when I arrived, but the owner met me in the driveway when I pulled in and told me it just went out, she also gave me the option to cancel for a full refund and go elsewhere. I decided to just go grab some things at the store and eat dinner. The power was back on when I got back and the the rest of the stay was great. The hot tub is amazing!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Gloria</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed May 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>We absolutely loved staying there! I call it my “Secret Garden”. It was beautiful and secluded. The owner Romina was so sweet and I enjoyed meeting her. I truly hope to visit there again. I highly recommend this beautiful home!!!!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Michaela</span><span class="stars" aria-label="3 out of 5 stars">★★★☆☆ 3/5</span></div>
+          <div class="review-sub">Reviewed May 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>Looked like a great listing at first. Was clean but everything was DIY. Hot Water heater broke and the owner at first was reluctant to call someone to fix it but eventually did and we had to fix to find a solution ourselves due to someone only able to come and look at why it’s broken and not fix it. Huge house, but banister was broken and held by a bungee cord, stair railing broken, and missing rods for stairs all when we checked in. In listing says owner is on site in a guest house which is fine but wasn’t that weekend but her son was on property in an above garage apartment that was not disclosed to us. Owner did compensate and gave us alternatives as best they could. We had reserved another house in the area through evolve and they canceled 3 days before even when having it reserved for 6 months. Due to the owner selling it. Evolve did not let us know so we found this place through Evolve as well. Glad we had a clean place to stay but not the best experience unfortunately.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Jeffrey U.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-title">Great Place!</div>
+          <div class="review-sub">Stayed May 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>This place was amazing.. very comfortable reasonable priced.. owner was very friendly and helpful with contacting her for questions. Prompt response.. highly recommend and if I get a chance again I would definitely stay again.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Samantha</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Reviewed Apr 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>Place was amazing the first steps in. There was a counter in the kitchen that had the welcome book, snacks, and towels for the hot tub. This was a great place for 8 people with enough space no one was on top of each other. The showers and tub were awesome. There were basic spices and cooking items in the kitchen including a Keurig (my daughter loved it and make her hot coco). The amore in the main bathroom had plenty of items in case you forgot shampoo (which they had bottles), lotion, pain meds, stomach meds, etc. The place is secluded but about 10 minutes from a grocery store or gas station. The Columbus Zoo is about 15 minutes away and well worth it.
+The hot tub is in the garage which was hard to find at first. And it is huge!!! 5 people fit no problem at all.
+The owner lives on-site but was scarce during out time there so we didn&#39;t even notice.
+We would love to stay again!!</em></p>
+        </article>
+        <article class="review">
           <div class="review-head"><span>Nicole</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
           <div class="review-title">Great Family Stay near Columbus!</div>
           <div class="review-sub">Stayed Mar 2025</div>
           <p style="margin:0;"><em>Wonderful home, exactly as listed. Great communication with property owner. Would stay here again.</em></p>
           <div class="reply"><strong>Management Response:</strong> Thank you Nicole for your positive feedback! Hope to see you again in the future!</div>
         </article>
+        <article class="review">
+          <div class="review-head"><span>Brandon</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Mar 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>We always love staying here. Thank you again Romina! We&#39;ll see you next time!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Jodi L.</span><span class="stars" aria-label="3 out of 5 stars">★★★☆☆ 3/5</span></div>
+          <div class="review-title">Nice Home, but you need to know...</div>
+          <div class="review-sub">Stayed Mar 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>The location, home and communication were all great. Things I think people should know before booking though, is that the family and their dogs stay in another building on the property which is close to the home. We have not had this experience before so we were a little caught off guard. My teen daughter got scared because she could hear one of the family members in the garage while she was in &quot;her&quot; bedroom. You will pass the family members at times in the driveway and the dogs will bark at you when you walk to the spa located in the garage. We looked out a bedroom window to see the dogs doing their business in the back yard. Lastly, the spa is very nice, but it is in the garage and there is only room for 2 chairs next to it. It is not a space where multiple people can hang out like we were expecting unless everyone is in the spa. Overall, we enjoyed our stay, but these were the things that we weren&#39;t expecting and feel others should know and consider before booking.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Margaret</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Feb 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>Loved our stay! The kids enjoyed it and the adults found it relaxing. Swim spa is great! Very unique place. Would stay again.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Brandon</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Feb 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>My team and I regularly come to the area for work. This place is always our first choice.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Laura H.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-title">Fabulous Girls Weekend</div>
+          <div class="review-sub">Stayed Feb 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>The house was perfect for a weekend getaway for 4 girlfriends. The kitchen was well appointed and the bedrooms were perfect and beds very comfortable. The swim spa was divine. We will definitely come back.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Stephanie</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jan 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>We enjoyed our stay. Family friendly and spacious- everyone enjoyed the hot tub.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>LESTER M.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-title">Wedding weekend Delaware</div>
+          <div class="review-sub">Stayed Jan 2025</div>
+          <p style="margin:0;white-space:pre-line;"><em>The house was great location for our needs. Communication with the host was very easy and the response was timely and friendly. We will definitely use this property if we return to the area.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Kara</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Dec 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>The place was awesome and we had a blast, will definitely be coming back!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Allison M.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-title">Fantastic stay that offers the best of rural and urban in Cbus</div>
+          <div class="review-sub">Stayed Dec 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>I cannot say enough about how amazing our stay was. Romina (and the management company) were helpful and made everything so wonderful. Romina found out we were traveling with my children, including one who is still of the age for Santa, and left christmas decorations up which just helped nail the vibe I was hoping for while visiting my hometown. This is the first time I&#39;ve stayed in a [booking platform] where everything was 100% accurate to the listing and pictures. I will absolutely be staying again if available the next time we come up.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Rosco S.</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-title">Very spacious unique property with charm and warm.</div>
+          <div class="review-sub">Stayed Nov 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>The home appeared just as is pictured in the listing. It had great ‘first blush’ appearance. A little disappointed that the filtered water filter had not been replaced and there was only one roll of toilet paper in each bathroom and one roll of paper towels in the kitchen. The dishwasher also had a foul Oder.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Katherine M</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Oct 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>Really cool house, perfect for a quick getaway. Plenty to do in Delaware, such a charming town! Had everything we needed and then some, and the owner was super responsive and easy to work with.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Charlene</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Oct 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>It was a VERY beautiful home. I wouldn&#39;t go if you&#39;re looking for any thing close by to do. (about 30 min drive to Columbus) but it was just what we were looking for rest and relaxation. cozy and comfortable. we are definitely planing to rebook another stay in the future.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Jeffery Allen</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Sep 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful setting. Lovely, spacious house with interesting and unique decor. Gorgeous koi pond. Awesome hot tub. Host was responsive and kind. We didn’t get to hang out in the house much due to all of the activities we had in town, but we wish we could have! We would definitely stay there again!!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Brandon</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Sep 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>Everything was great! Thank you!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Brandon</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Sep 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>Our stay was great! Thank you!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Julia</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Reviewed Sep 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>This is a beautiful home and location. Some of our favorites were the lack of cell reception to unplug, the swim spa, and the large kitchen with enough space for 7 of us to eat dinner together.
+Some of our gripes were only having 1 shower due to 1 needing maintenance- this is a big deal with 7 people (especially when we all need to rinse off before the swim spa) and was not communicated to us prior. The listing includes 3 bathrooms, and the pictures showed 2 showers.
+Another issue we had was the cleaning fee of $258 for 2 nights, but still having a chore list prior to check out. I understand helping the cleaning crew, but maybe then the cleaning fee should be decreased.
+Overall, a nice, relaxing stay was had.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Timur</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Stayed Sep 2024</div>
+          <p class="meta" style="margin:0;">Rating only · No written comment</p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Rachel</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-title">Nice House</div>
+          <div class="review-sub">Stayed Aug 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>The house is very spacious and nice, beautiful nature surrounding the property. The hot tub was a great bonus!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Tina M.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-title">Zoo trip</div>
+          <div class="review-sub">Stayed Aug 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>Had an amazing time.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Corinne</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jul 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>We had a wonderful stay! It was the perfect little getaway for our family to spend time together. The location was peaceful and relaxing. The amenities of the home made everyone feel special in one way or another.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Heidi</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Reviewed Jul 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>The owner was very responsive and communicated well.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Mercedes</span><span class="stars" aria-label="1 out of 5 stars">★☆☆☆☆ 1/5</span></div>
+          <div class="review-sub">Reviewed Jul 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>Half ass clean job is how we walked into the place. And no privacy to the spa.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Danyel</span><span class="stars" aria-label="3 out of 5 stars">★★★☆☆ 3/5</span></div>
+          <div class="review-sub">Reviewed Jul 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>The house is gorgeous &amp; it smelled so nice when we first walked in. Unfortunately, there was an insect problem. There were at least 50 centipedes in the kitchen, bathroom, &amp; dining room; both dead and alive. They even got into our clothes in the bathroom. There was also a spider infestation bc the back side door doesn’t have glass, it’s just open. We got spray to kill the spiders. Also, there was not enough forks for our family of 4. We had to do dishes multiple times. I felt for the price we paid it should’ve been clean. Also, I felt we shouldn’t have needed to strip beds &amp; towels &amp; bring it all down into the laundry room. It left me wondering what the cleaning fee covered. I’m sorry, but I wouldn’t stay again. Also, there’s no lights in the spa room &amp; it’s a very small space. The home needs repairs, but it could be absolutely gorgeous. I was disappointed. There were uncovered electrical outlets as well, not a great space for kids.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Lauren</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jun 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>We had a great experience at this [booking platform]. It was quiet and peaceful. We loved the koa fish pond, hot tub, and my kids really loved the bunk bed.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Geno</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed May 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>It was a beautiful place to stay and my family thoroughly enjoyed the house and its many comfy spaces to sit and read also the bunk bed was a huge hit with the kiddos. Only 8 min to delaware and under 30 to the Columbus zoo. Thank you so much for hoasting us during our trip to Delaware</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Lexa</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Apr 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>This was a great house in a peaceful wooded setting, but still close to destinations such as the Columbus Zoo. I appreciated that the house included details like linens/towels, shampoo/conditioner, and a well stocked kitchen, which not all houses do. These things made for an easy stay. The swim spa was amazing and the whole group loved it.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>T.J.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Apr 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>Nice place, beautiful bathrooms very peaceful</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Tiffany</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Apr 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>This was a perfect get away</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Miles</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Feb 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful home! Friendly owner! Swim spa was great and clean!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Lisa D.</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-title">Colorful and Artistic</div>
+          <div class="review-sub">Stayed Feb 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>The home and outdoor living areas were adorned with art and was beautiful in every way. The bathrooms were luxurious! The swimming hot tub was perfect for relaxation. We had a wonderful weekend there and look forward to a return trip.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Shelby</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jan 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>This was a lovely, spacious home. The host graciously left food and prosecco for us. We visited the weekend of NYE. Delicious and so thoughtful. Hosts were on site next door and friendly.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Michael</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jan 2024</div>
+          <p style="margin:0;white-space:pre-line;"><em>Our only issue was with the cookware.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Denneil</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Reviewed Dec 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>House was beautiful. SwimSpa was great, loved the showers. Beds were very comfortable. I would stay here again because it was a beautiful home with so many upgraded features!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Nic</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Dec 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Place was amazing</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Jessica</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Nov 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful place. We loved the Koi pond and heated bathroom floors. There was plenty of room and they stock it with literally anything you could need. The chips and goldfish crackers were a hit with the kids. Thank you for a great stay!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Amber</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Reviewed Nov 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful location. Easy check in. Responsive host.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Chris</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Oct 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Thank you for a wonderful stay. Your home is beautiful and amazing. The fountain is a beautiful sound and the plants are gorgeous. Stars through trees and the sounds of nature. What a place!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Pam</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Oct 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>This clean home is very unique with a lovely courtyard and huge hot tub to relax in. Don’t hesitate to book you’ll have a really nice time. We truly enjoyed ourselves.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Kimberly</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Oct 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Wonderful place to stay, peaceful, great for a girl&#39;s weekend and we loved the large, warm hot tub! Host communication was great!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Taylor</span><span class="stars" aria-label="1 out of 5 stars">★☆☆☆☆ 1/5</span></div>
+          <div class="review-sub">Reviewed Oct 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>The home &quot;COULD &quot; have been beautiful. However, we heard mice in walls ALL NIGHT. Next morning, we saw mice running in kitchen! Evolve and owner still charged us 90% of stay, even though we called to cancel, due to mice and germs!! Refused to refund more, including cleaning fees and [booking platform] fees! Do not attempt to stay here!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Taja</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Sep 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>The house was beautiful! It was such a peaceful stay, and I will definitely return.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Nick</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Sep 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Had a wonderful stay. Like staying at a resort. Recommend to anyone.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Sheria</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Stayed Sep 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful property host was very nice. Best [booking platform] we have stayed at this far. The only downside was that there were mice in the house, but other than that our stay was nice.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Michael</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Aug 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Property was absolutely beautiful. The owner was awesome, can wait to stay again.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Michael</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Aug 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful place to stay!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Mark</span><span class="stars" aria-label="4 out of 5 stars">★★★★☆ 4/5</span></div>
+          <div class="review-sub">Reviewed Aug 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>The stay was nice and the house was big enough for our family not to to feel cramped and were able relax and not feel cramped.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Ankaier</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Aug 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful home</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Cynthia</span><span class="stars" aria-label="3 out of 5 stars">★★★☆☆ 3/5</span></div>
+          <div class="review-sub">Reviewed Aug 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Check in and out was easy. Host is on the property on a separate building. She gave us a lot of privacy and is very friendly! The home was very clean there was enough towels and toiletries enough places to sleep, enough sitting areas to watch tv or enjoy the outdoors.
+The “crib” is actually a small floor level rocking moses basket, not what I expected. My 6 month old didn’t fit in it. All the dishes were all over the place and in my opinion not enough to host 8 people eating home cooked meals.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>John</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jul 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>My girlfriend, her daughter and I stayed the weekend at this beautiful home. We had a gracious host with zero problems during our stay. The outside sitting areas were a delight. We&#39;ve already talked about staying again someday. 5 Stars for this magical home. Go see it for yourself.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Michael</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jul 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful property and awesome owner! Staying again next week!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Nick And Evelyn</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jul 2023</div>
+          <p style="margin:0;white-space:pre-line;"><em>Nice quiet location. Enjoyed our stay!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Beth</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jun 2022</div>
+          <p style="margin:0;white-space:pre-line;"><em>This home is beautiful!!! The setting is peaceful and inviting as is the home itself. Every bed is comfortable and the great artwork is fun to look at. The owner&#39;s notebook of instructions is incredibly helpful. This is not just a home, it is a vacation spot... with the incredible master suite shower and tub, spa, outdoor living space, etc. We thoroughly enjoyed our stay and hope to be back again.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Casey</span><span class="stars" aria-label="3 out of 5 stars">★★★☆☆ 3/5</span></div>
+          <div class="review-sub">Reviewed Jun 2022</div>
+          <p style="margin:0;white-space:pre-line;"><em>Great location for the Memorial Tournament!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Heather</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Apr 2022</div>
+          <p style="margin:0;white-space:pre-line;"><em>This is a spectacular home. The swim spa was so relaxing. The master bath with large tub and walk in shower was the perfect way to start and end the day. The kitchen was stocked with all the essentials and the outdoor area had plenty of seating including a firepit.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Julie</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Mar 2022</div>
+          <p style="margin:0;white-space:pre-line;"><em>We loved this home! The location was perfect for what we needed and we felt pampered there. When we walked in the music started playing and we immediately relaxed. The beds and pillows are the most comfortable we have “ever” slept on. The artwork and ambience was just perfect. The rainfall shower heads felt amazing too. The hot tub was the best we’ve ever seen and used, it was very relaxing to soak in it after two very busy days with our son’s rehearsal and wedding.It was raining or we would have enjoyed being outdoors more at the koi pond or fire pit. We saw deer everyday we were there. The home was clean and all of the furniture was wonderful too.
+Romina was an exceptional host and we hope to come and visit again soon.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Jody</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Feb 2022</div>
+          <p style="margin:0;white-space:pre-line;"><em>Wonderful property, it felt very luxurious and private. Definitely will be back!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Andrus</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Feb 2022</div>
+          <p style="margin:0;white-space:pre-line;"><em>The home was beautiful and very clean, the hot tub was amazing and everything we needed for breakfast was available not to mention you even have seasoning And cooking oil, the pictures can’t explain how beautiful the home is and the grocery stores were only about 10 minutes away! Also when I had a question the host was quick to respond. Definitely a amazing getaway</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Najma</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Feb 2022</div>
+          <p style="margin:0;white-space:pre-line;"><em>Everything was amazing. It was beautiful.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Michelle</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Jan 2022</div>
+          <p style="margin:0;white-space:pre-line;"><em>Beautiful home! Was everything that it was described! I definitely recommend this.</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Tia</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-title">Beautiful house! Very nice host! Best rental I’ve been in, especially the hot tub!!!!!</div>
+          <div class="review-sub">Stayed Jan 2022</div>
+          <p style="margin:0;white-space:pre-line;"><em>Don’t think twice just book it!</em></p>
+        </article>
+        <article class="review">
+          <div class="review-head"><span>Jared &amp; Danielle</span><span class="stars" aria-label="5 out of 5 stars">★★★★★ 5/5</span></div>
+          <div class="review-sub">Reviewed Dec 2021</div>
+          <p style="margin:0;white-space:pre-line;"><em>My sisters and I thoroughly enjoyed our stay at this lovely property! Love the beautiful, lush Monstera &amp; Fiddle Leaf plant that greet you at the front door. Beautiful finishes and all of the kitchen, bed and bath necessities are provided with many unexpected extras. Both showers are amazing with good water pressure . The Wellness Spa is awesome and located in the detached garage that is almost attached.. literally 3 feet between the house and the garage. Big flat screen smart tv and Alexa on main level and another flat screen with Roku in the upstairs landing/nook- all devices were easy to play your movies and music on. The perfect blend of privacy and security! Instacart, DoorDash and UberEats all deliver here! Romina was an awesome host and made our stay memorable and was very quick with responding to phone calls or texts! We plan to return for another annual sister getaway!!</em></p>
+        </article>
       </div>
       <div style="margin-top:1rem;text-align:center;">
-        <button type="button" class="cal-btn" id="toggle-reviews" aria-expanded="false">Show All 6 Reviews</button>
+        <button type="button" class="cal-btn" id="toggle-reviews" aria-expanded="false">Show All 118 Reviews</button>
       </div>
     </section>
     </div>
@@ -6162,6 +6745,7 @@
       toggleReviewsBtn.addEventListener("click", () => {
         reviewsExpanded = !reviewsExpanded;
         syncReviews();
+        if (!reviewsExpanded) document.getElementById("reviews")?.scrollIntoView({block:"start",behavior:"smooth"});
       });
     } else if (toggleReviewsBtn) {
       toggleReviewsBtn.parentElement.style.display = "none";
@@ -7158,6 +7742,7 @@
   const chips = {"pizza":["Pizza","pizza"],"burger":["Hamburguesas","hamburguesas"],"bbq steak":["Barbacoa y carnes","barbacoa carne"],"mexican margaritas":["Comida mexicana","mexicana margaritas"],"spicy indian":["Picante / comida india","picante india"],"breakfast diner":["Desayuno / restaurante","desayuno"],"bakery dessert pie":["Panadería y dulces","panadería postres"]};
   document.querySelectorAll(".craving-chip").forEach(el=>{const data=chips[el.dataset.craving]; if(data){lock(el);el.textContent=data[0];el.dataset.cravingEs=data[1];}});
   set("#craving-status","Mostrando todos los restaurantes. Escribe lo que se te antoja para ordenarlos por coincidencia.");
+  set("#reviews-count-meta","118 reseñas y calificaciones de huéspedes · Más recientes primero");
   const reviews=document.getElementById("toggle-reviews"); if(reviews){const count=document.querySelectorAll("#reviews .review").length;reviews.textContent=`Ver las ${count} reseñas`;}
   attr("#gallery .gallery-filters","aria-label","Filtrar fotos de la propiedad");
   set("#events-title h2","Calendario de eventos");
