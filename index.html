@@ -2902,23 +2902,6 @@
 
     renderCalendar();
 
-    // Show first 6 reviews by default to keep mobile scrolling light
-    const reviewCards = Array.from(document.querySelectorAll("#reviews .review"));
-    const toggleReviewsBtn = document.getElementById("toggle-reviews");
-    const INITIAL_REVIEWS = 6;
-    let reviewsExpanded = false;
-
-    function syncReviews() {
-      if (!reviewCards.length) return;
-      reviewCards.forEach((card, idx) => {
-        card.style.display = reviewsExpanded || idx < INITIAL_REVIEWS ? "" : "none";
-      });
-      if (toggleReviewsBtn) {
-        toggleReviewsBtn.textContent = reviewsExpanded ? window.wsText("Show Fewer Reviews","Mostrar menos reseñas") : window.wsText(`Show All ${reviewCards.length} Reviews`,`Ver las ${reviewCards.length} reseñas`);
-        toggleReviewsBtn.setAttribute("aria-expanded", String(reviewsExpanded));
-      }
-    }
-
     // Real-time 7-day month grid + searchable Events Calendar mapped to local & national events
     const spaGridEl = document.getElementById("spa-cal-grid");
     const spaListEl = document.getElementById("spa-cal-list");
@@ -6740,6 +6723,27 @@ Romina was an exceptional host and we hope to come and visit again soon.</em></p
     })();
 
 
+
+  </script>
+  <script>
+  (function initGuestReviews(){
+    // Show first 6 reviews by default to keep mobile scrolling light
+    const reviewCards = Array.from(document.querySelectorAll("#reviews .review"));
+    const toggleReviewsBtn = document.getElementById("toggle-reviews");
+    const INITIAL_REVIEWS = 6;
+    let reviewsExpanded = false;
+
+    function syncReviews() {
+      if (!reviewCards.length) return;
+      reviewCards.forEach((card, idx) => {
+        card.style.display = reviewsExpanded || idx < INITIAL_REVIEWS ? "" : "none";
+      });
+      if (toggleReviewsBtn) {
+        toggleReviewsBtn.textContent = reviewsExpanded ? window.wsText("Show Fewer Reviews","Mostrar menos reseñas") : window.wsText(`Show All ${reviewCards.length} Reviews`,`Ver las ${reviewCards.length} reseñas`);
+        toggleReviewsBtn.setAttribute("aria-expanded", String(reviewsExpanded));
+      }
+    }
+
     if (reviewCards.length > INITIAL_REVIEWS && toggleReviewsBtn) {
       syncReviews();
       toggleReviewsBtn.addEventListener("click", () => {
@@ -6750,6 +6754,7 @@ Romina was an exceptional host and we hope to come and visit again soon.</em></p
     } else if (toggleReviewsBtn) {
       toggleReviewsBtn.parentElement.style.display = "none";
     }
+  })();
   </script>
   
 
@@ -7743,7 +7748,8 @@ Romina was an exceptional host and we hope to come and visit again soon.</em></p
   document.querySelectorAll(".craving-chip").forEach(el=>{const data=chips[el.dataset.craving]; if(data){lock(el);el.textContent=data[0];el.dataset.cravingEs=data[1];}});
   set("#craving-status","Mostrando todos los restaurantes. Escribe lo que se te antoja para ordenarlos por coincidencia.");
   set("#reviews-count-meta","118 reseñas y calificaciones de huéspedes · Más recientes primero");
-  const reviews=document.getElementById("toggle-reviews"); if(reviews){const count=document.querySelectorAll("#reviews .review").length;reviews.textContent=`Ver las ${count} reseñas`;}
+  document.querySelectorAll("#reviews .review .meta").forEach(el=>{if(el.textContent.trim()==="Rating only · No written comment"){lock(el);el.textContent="Solo calificación · Sin comentario escrito";}});
+  const reviews=document.getElementById("toggle-reviews"); if(reviews){const count=document.querySelectorAll("#reviews .review").length;reviews.textContent=reviews.getAttribute("aria-expanded")==="true"?"Mostrar menos reseñas":`Ver las ${count} reseñas`;}
   attr("#gallery .gallery-filters","aria-label","Filtrar fotos de la propiedad");
   set("#events-title h2","Calendario de eventos");
   set("#events-calendar-section .cal-bleed-inner > .meta","Busca eventos de 2026–2027 por fecha o palabra clave.");
