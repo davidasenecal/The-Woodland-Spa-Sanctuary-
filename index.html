@@ -397,14 +397,6 @@
       color: #f4f7f9;
       text-align: left;
     }
-    .hero-eyebrow {
-      margin: 14px 0 0;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(235, 241, 245, 0.84);
-    }
     .hero-content h1 {
       margin: 0 0 12px;
       max-width: 16ch;
@@ -412,24 +404,17 @@
       letter-spacing: -0.02em;
       color: #ffffff;
     }
-    .hero-short-description {
+    .hero-content .hero-subheadline {
       margin: 0;
       max-width: 46ch;
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: rgba(245, 248, 250, 0.94);
+      font: 500 clamp(22px, 3vw, 29px)/1.23 var(--serif);
+      color: rgba(245, 248, 250, 0.96);
     }
     .hero-editorial-intro {
       width: min(100% - 48px, 1080px);
       margin: 0 auto;
       padding: 26px 0 12px;
       text-align: left;
-    }
-    .hero-editorial-intro .hero-subheadline {
-      margin: 0 0 12px;
-      max-width: 46ch;
-      font: 500 clamp(22px, 3vw, 29px)/1.23 var(--serif);
-      color: var(--green);
     }
     .hero-editorial-intro .hero-desc {
       margin: 0;
@@ -2455,15 +2440,13 @@
   <section class="hero" id="hero-photo" aria-label="The Woodland Spa Sanctuary vacation rental exterior">
     <div class="hero-content">
       <h1>Where quiet luxury meets the woods…</h1>
-      <p class="hero-short-description" id="hero-short-description">Rent our home for a relaxing getaway near Columbus.</p>
-      <p class="hero-eyebrow">Private Vacation Rental · Delaware, Ohio · Near Columbus, Ohio</p>
+      <h2 class="hero-subheadline" id="hero-intro-title">Secluded woodland calm with effortless city access.</h2>
     </div>
   </section>
 
-  <section class="hero-editorial-intro" aria-labelledby="hero-intro-title">
-    <h2 class="hero-subheadline" id="hero-intro-title">Secluded woodland calm with effortless city access.</h2>
+  <div class="hero-editorial-intro">
     <p class="hero-desc" id="hero-intro-description">Nestled in a peaceful wooded setting in Delaware, Ohio, The Woodland Spa Sanctuary blends rustic stone-and-timber architecture with spa-inspired comfort. Spend mornings beside the koi pond, afternoons on the shaded stone patio, and evenings unwinding in the heated indoor swim spa.</p>
-  </section>
+  </div>
 
   <div class="hero-utility-bar-wrap" id="hero-utility-bar">
     <div class="hero-utility-bar">
@@ -7154,8 +7137,6 @@
   const categories = {"attractions":"Atracciones cercanas","shopping":"Compras","wineries":"Bodegas","parks":"Actividades al aire libre y parques","bars":"Bares y música en vivo","food":"Restaurantes y comida","coffee-bakery":"Cafeterías y panaderías","campus":"Campus, trabajo y deportes","downtown":"Centro de Columbus","airports":"Aeropuertos locales","national":"Eventos de Ohio","all":"Mostrar todos los lugares"};
   function set(selector, value) { document.querySelectorAll(selector).forEach(el=>{lock(el); el.textContent=value;}); }
   function attr(selector, name, value) { document.querySelectorAll(selector).forEach(el=>el.setAttribute(name,value)); }
-  set(".hero-eyebrow","Casa vacacional privada · Delaware, Ohio · Cerca de Columbus, Ohio");
-  set("#hero-short-description","Alquila nuestra casa para una escapada relajante cerca de Columbus.");
   set("#hero-intro-title","La tranquilidad de un bosque apartado con fácil acceso a la ciudad.");
   set("#hero-intro-description","Enclavado en un entorno boscoso y tranquilo en Delaware, Ohio, The Woodland Spa Sanctuary combina la arquitectura rústica de piedra y madera con la comodidad de un spa. Disfruta las mañanas junto al estanque de koi, las tardes en el patio de piedra a la sombra y las noches relajándote en el spa de natación cubierto y climatizado.");
   set("#showcase-koi-description","Un sereno jardín acuático bordeado de grandes rocas para reflexionar, relajarse y conectar con la naturaleza.");
